@@ -437,6 +437,7 @@ a:hover { color: var(--text); }
 .belief-card,
 .prayer,
 .disciple-card,
+.app-card,
 .contact-card,
 .video-empty,
 .video-frame {
@@ -767,6 +768,116 @@ a:hover { color: var(--text); }
 }
 .disciple-note .ref { display: inline; margin-left: 0.3rem; }
 
+/* ---------- Apps ---------- */
+.app-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--card-gap);
+}
+.app-grid noscript { display: contents; }
+.app-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  padding: var(--card-pad);
+  transition: transform var(--motion-card) var(--ease-card), box-shadow var(--motion-card) var(--ease-card), border-color var(--motion-card) var(--ease-card);
+}
+.app-card:hover {
+  transform: translateY(var(--lift-card));
+  border-color: var(--card-hover-line);
+  box-shadow: var(--shadow);
+}
+.app-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-logo);
+  background: var(--tile);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  color: var(--tile-ink);
+  flex: none;
+}
+.app-icon svg {
+  width: 58%;
+  height: 58%;
+  display: block;
+}
+.app-icon-mono {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.app-card h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  color: var(--card-title);
+  margin: 0 0 var(--space-3);
+}
+.app-card > p {
+  font-size: var(--fs-card);
+  line-height: var(--lh-card);
+  color: var(--card-body);
+  margin: 0 0 var(--space-5);
+  flex-grow: 1;
+}
+.app-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+.app-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--raised);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-pill);
+  font-weight: var(--fw-pill);
+  letter-spacing: var(--track-pill);
+  text-transform: var(--pill-transform);
+}
+.app-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.app-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--pill-bg);
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: var(--fs-pill);
+  font-weight: var(--fw-pill);
+  letter-spacing: var(--track-pill);
+  text-transform: var(--pill-transform);
+  transition: transform var(--motion-btn) var(--ease-btn), border-color var(--motion-btn) var(--ease-btn), color var(--motion-btn) var(--ease-btn);
+}
+.app-links a:hover {
+  border-color: var(--accent);
+  color: var(--link);
+  transform: translateY(var(--lift-btn));
+}
+
 /* ---------- Videos ---------- */
 .videos-section { background: var(--videos-bg); }
 .video-layout { display: grid; gap: var(--space-6); }
@@ -1034,7 +1145,8 @@ html[data-theme="illuminated"] .hero-layout { text-align: center; }
 html[data-theme="illuminated"] .hero-title { max-width: 16ch; margin-left: auto; margin-right: auto; }
 html[data-theme="parchment"] .hero-break,
 html[data-theme="revival"] .hero-break { display: none; }
-html[data-theme="illuminated"] .disciple-card::before {
+html[data-theme="illuminated"] .disciple-card::before,
+html[data-theme="illuminated"] .app-card::before {
   content: "";
   position: absolute;
   top: 0; left: 0; right: 0;
@@ -1190,6 +1302,7 @@ html[data-theme="parchment"] .group-rule { display: none; }
 html[data-theme="parchment"] .group-head { border-top: 1px solid var(--line); padding-top: 18px; align-items: baseline; }
 html[data-theme="parchment"] .nav-links a[aria-current="true"] { font-weight: 700; }
 html[data-theme="parchment"] .disciple-links { border-top: 1px solid var(--line-soft); padding-top: 16px; }
+html[data-theme="parchment"] .app-card-foot { border-top: 1px solid var(--line-soft); padding-top: 16px; }
 html[data-theme="parchment"] .video-layout { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
 
 html[data-theme="revival"] {
@@ -1434,7 +1547,12 @@ html[data-theme="parchment"] .disciple-card-top {
 @media (min-width: 761px) {
   .disciple-grid.cols-2 { grid-template-columns: 1fr 1fr; }
   .disciple-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .app-grid { grid-template-columns: 1fr 1fr; }
   html[data-theme="illuminated"] .video-layout { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+}
+
+@media (min-width: 1100px) {
+  .app-grid { grid-template-columns: 1fr 1fr 1fr; }
 }
 
 @media (max-width: 1180px) {
@@ -1554,7 +1672,7 @@ html[data-theme="parchment"] .disciple-card-top {
     transition: none !important;
   }
   .reveal { opacity: 1; transform: none; }
-  .btn:hover, .disciple-card:hover, .step:hover, .belief-card:hover, .disciple-links a:hover {
+  .btn:hover, .disciple-card:hover, .app-card:hover, .step:hover, .belief-card:hover, .disciple-links a:hover, .app-links a:hover {
     transform: none;
   }
   html[data-theme="revival"] .hero-clip-frame { transform: none; }
@@ -1596,6 +1714,7 @@ html[data-theme="parchment"] .disciple-card-top {
                     <li><a href="#salvation">Salvation</a></li>
                     <li><a href="#beliefs">What We Believe</a></li>
                     <li><a href="#videos">Videos</a></li>
+                    <li><a href="#apps">Apps</a></li>
                     <li><a href="#discipleship">Discipleship</a></li>
                     <li><a href="#connect">Connect</a></li>
                 </ul>
@@ -2129,6 +2248,26 @@ html[data-theme="parchment"] .disciple-card-top {
         </div>
     </section>
 
+    <section id="apps" class="apps-section section">
+        <div class="container">
+            <div class="section-head">
+                <p class="section-kicker">On your phone</p>
+                <h2>Apps</h2>
+            </div>
+            <p class="section-sub">Ministry apps in development. None are released yet, so there are no store links.</p>
+            <div class="app-grid" id="app-grid">
+                <noscript>
+                    <article class="app-card"><span class="app-icon app-icon-mono" role="img" aria-label="All Glory to God Ministries app">AG</span><h3>All Glory to God Ministries app</h3><p>The ministry, the Gospel, discipleship and videos in your pocket.</p><div class="app-card-foot"><span class="app-badge">Coming soon</span></div></article>
+                    <article class="app-card"><span class="app-icon app-icon-mono" role="img" aria-label="Bible Mobile Game">BG</span><h3>Bible Mobile Game</h3><p>A Bible game for your phone.</p><div class="app-card-foot"><span class="app-badge">Coming soon</span></div></article>
+                    <article class="app-card"><span class="app-icon app-icon-mono" role="img" aria-label="Fasting and Communion App">FC</span><h3>Fasting and Communion App</h3><p>Guidance and tracking for fasting and communion.</p><div class="app-card-foot"><span class="app-badge">Coming soon</span></div></article>
+                    <article class="app-card"><span class="app-icon app-icon-mono" role="img" aria-label="Dan 222 App">222</span><h3>Dan 222 App</h3><p>Coming to iPhone and Android.</p><div class="app-card-foot"><span class="app-badge">Coming soon</span></div></article>
+                    <article class="app-card"><span class="app-icon app-icon-mono" role="img" aria-label="Ultimate Treasure Hunt App">TH</span><h3>Ultimate Treasure Hunt App</h3><p>A treasure hunt adventure app.</p><div class="app-card-foot"><span class="app-badge">Coming soon</span></div></article>
+                    <article class="app-card"><span class="app-icon app-icon-mono" role="img" aria-label="V-Edit">VE</span><h3>V-Edit</h3><p>A video editing app.</p><div class="app-card-foot"><span class="app-badge">Coming soon</span></div></article>
+                </noscript>
+            </div>
+        </div>
+    </section>
+
     <section id="discipleship" class="discipleship section">
         <div class="container">
             <div class="section-head disc-intro">
@@ -2420,6 +2559,66 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
     const VIDEO_CLIPS = [];
     const FEATURED_CLIP = null;
 
+    /* Apps: flip status to "available" and add real store URLs when an app ships.
+       Shape: { name, description, status: "coming-soon" | "available", monogram, glyph, appStore, googlePlay }
+       Leave store URLs empty until the listing is live. Do not add placeholder links. */
+    const APPS = [
+      {
+        name: "All Glory to God Ministries app",
+        description: "The ministry, the Gospel, discipleship and videos in your pocket.",
+        status: "coming-soon",
+        monogram: "AG",
+        glyph: "cross",
+        appStore: "",
+        googlePlay: ""
+      },
+      {
+        name: "Bible Mobile Game",
+        description: "A Bible game for your phone.",
+        status: "coming-soon",
+        monogram: "BG",
+        glyph: "book",
+        appStore: "",
+        googlePlay: ""
+      },
+      {
+        name: "Fasting and Communion App",
+        description: "Guidance and tracking for fasting and communion.",
+        status: "coming-soon",
+        monogram: "FC",
+        glyph: "cup",
+        appStore: "",
+        googlePlay: ""
+      },
+      {
+        name: "Dan 222 App",
+        description: "Coming to iPhone and Android.",
+        status: "coming-soon",
+        monogram: "222",
+        glyph: "",
+        appStore: "",
+        googlePlay: ""
+      },
+      {
+        name: "Ultimate Treasure Hunt App",
+        description: "A treasure hunt adventure app.",
+        status: "coming-soon",
+        monogram: "TH",
+        glyph: "compass",
+        appStore: "",
+        googlePlay: ""
+      },
+      {
+        name: "V-Edit",
+        description: "A video editing app.",
+        status: "coming-soon",
+        monogram: "VE",
+        glyph: "film",
+        appStore: "",
+        googlePlay: ""
+      }
+    ];
+
     (function () {
       "use strict";
       var THEME_DEFAULTS = { illuminated: "dark", parchment: "light", revival: "dark" };
@@ -2516,6 +2715,7 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
         "after-salvation": "#salvation",
         beliefs: "#beliefs",
         videos: "#videos",
+        apps: "#apps",
         discipleship: "#discipleship",
         connect: "#connect"
       };
@@ -2536,11 +2736,90 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
           if (id === "top") setActive("");
           else if (navMap[id]) setActive(navMap[id]);
         }, { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.25, 0.5] });
-        ["top","good-person-test","gospel","evidence","salvation","after-salvation","beliefs","videos","discipleship","connect"].forEach(function (id) {
+        ["top","good-person-test","gospel","evidence","salvation","after-salvation","beliefs","videos","apps","discipleship","connect"].forEach(function (id) {
           var el = document.getElementById(id);
           if (el) spy.observe(el);
         });
       }
+
+      var APP_GLYPHS = {
+        cross: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="14.2" y="4" width="3.6" height="24" rx="1.2" fill="currentColor"/><rect x="8" y="11.2" width="16" height="3.6" rx="1.2" fill="currentColor"/></svg>',
+        book: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 7.5c3.2-1.4 6.4-1.4 10 0v18c-3.6-1.4-6.8-1.4-10 0V7.5zm20 0c-3.2-1.4-6.4-1.4-10 0v18c3.6-1.4 6.8-1.4 10 0V7.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+        cup: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 8h14l-1.4 10.2A5.2 5.2 0 0 1 16.5 23h-1A5.2 5.2 0 0 1 10.4 18.2L9 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 26h8M16 23v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+        compass: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.8 12.2 17.4 17.4 12.2 19.8 14.6 14.6z" fill="currentColor"/></svg>',
+        film: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="8" width="20" height="16" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8v16M22 8v16M6 13h4M6 19h4M22 13h4M22 19h4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+      };
+
+      function storeUrl(value) {
+        return typeof value === "string" && /^https:\/\//i.test(value.trim()) ? value.trim() : "";
+      }
+
+      function renderApps() {
+        var grid = document.getElementById("app-grid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        APPS.forEach(function (app) {
+          var card = document.createElement("article");
+          card.className = "app-card reveal";
+          card.setAttribute("data-status", app.status === "available" ? "available" : "coming-soon");
+
+          var icon = document.createElement("span");
+          icon.className = "app-icon";
+          icon.setAttribute("role", "img");
+          icon.setAttribute("aria-label", app.name);
+          if (app.glyph && APP_GLYPHS[app.glyph]) {
+            icon.innerHTML = APP_GLYPHS[app.glyph];
+          } else {
+            icon.classList.add("app-icon-mono");
+            icon.textContent = app.monogram || "";
+          }
+
+          var title = document.createElement("h3");
+          title.textContent = app.name;
+
+          var desc = document.createElement("p");
+          desc.textContent = app.description;
+
+          var foot = document.createElement("div");
+          foot.className = "app-card-foot";
+
+          var apple = storeUrl(app.appStore);
+          var play = storeUrl(app.googlePlay);
+          if (app.status === "available" && (apple || play)) {
+            var links = document.createElement("div");
+            links.className = "app-links";
+            if (apple) {
+              var a1 = document.createElement("a");
+              a1.href = apple;
+              a1.target = "_blank";
+              a1.rel = "noopener";
+              a1.textContent = "App Store";
+              links.appendChild(a1);
+            }
+            if (play) {
+              var a2 = document.createElement("a");
+              a2.href = play;
+              a2.target = "_blank";
+              a2.rel = "noopener";
+              a2.textContent = "Google Play";
+              links.appendChild(a2);
+            }
+            foot.appendChild(links);
+          } else {
+            var badge = document.createElement("span");
+            badge.className = "app-badge";
+            badge.textContent = "Coming soon";
+            foot.appendChild(badge);
+          }
+
+          card.appendChild(icon);
+          card.appendChild(title);
+          card.appendChild(desc);
+          card.appendChild(foot);
+          grid.appendChild(card);
+        });
+      }
+      renderApps();
 
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var revealEls = document.querySelectorAll(".reveal");
