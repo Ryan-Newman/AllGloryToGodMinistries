@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="illuminated" data-mode="dark">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="All Glory to God Ministries — the good news of salvation through Jesus Christ. Learn the steps to be saved and follow our ministry." />
-    <meta name="theme-color" content="#1b1340" />
+    <meta name="theme-color" content="#0A0907" />
     <title>All Glory to God Ministries</title>
 
     <!-- Open Graph / social sharing -->
@@ -12,343 +12,1565 @@
     <meta property="og:description" content="The good news of salvation through Jesus Christ." />
     <meta property="og:type" content="website" />
 
+    <script>
+    (function () {
+      try {
+        var themes = { illuminated: "dark", parchment: "light", revival: "dark" };
+        var theme = localStorage.getItem("agtg-theme");
+        if (!themes[theme]) theme = "illuminated";
+        var stored = localStorage.getItem("agtg-mode");
+        var mode = stored === "light" || stored === "dark" ? stored : themes[theme];
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.setAttribute("data-mode", mode);
+        document.documentElement.style.colorScheme = mode;
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "illuminated");
+        document.documentElement.setAttribute("data-mode", "dark");
+      }
+    })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
-        /* =========================================================
-           All Glory to God Ministries — styles (inlined)
-           Palette: black & gold (professional)
-           ========================================================= */
+/* All Glory to God Ministries — token-driven themes */
 
-        :root {
-            --indigo-900: #050505;
-            --indigo-800: #0b0b0b;
-            --indigo-700: #131313;
-            --purple-600: #1a1712;
-            --gold: #d4af37;
-            --gold-bright: #f3d77c;
-            --gold-deep: #b8922e;
-            --cream: #f5f1e6;
-            --cream-soft: #c7c0ad;
-            --panel: rgba(255, 255, 255, 0.035);
-            --panel-line: rgba(212, 175, 55, 0.28);
-            --ink: #0a0a0a;
-            --shadow: rgba(0, 0, 0, 0.6);
-            --serif-display: "Cinzel", Georgia, serif;
-            --serif-body: "EB Garamond", "Cormorant Garamond", Georgia, serif;
-            --serif-script: "Cormorant Garamond", Georgia, serif;
-            --maxw: 1080px;
-        }
+*, *::before, *::after { box-sizing: border-box; }
 
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            margin: 0;
-            font-family: var(--serif-body);
-            font-size: 1.18rem;
-            line-height: 1.75;
-            color: var(--cream);
-            background: radial-gradient(circle at 50% -10%, rgba(212, 175, 55, 0.16), transparent 42%), radial-gradient(circle at 85% 110%, rgba(212, 175, 55, 0.08), transparent 45%), linear-gradient(180deg, #000000 0%, var(--indigo-800) 45%, #000000 120%);
-            background-attachment: fixed;
-            overflow-x: hidden;
-        }
-        .container { width: min(var(--maxw), 90%); margin: 0 auto; }
-        a { color: var(--gold-bright); text-decoration: none; transition: color 0.2s ease; }
-        a:hover { color: var(--cream); }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+}
 
-        .rays { position: fixed; inset: -20% 0 auto 0; height: 1000vh; pointer-events: none; z-index: 0; background: conic-gradient(from 180deg at 50% 0%, transparent 0deg, rgba(246, 221, 154, 0.06) 12deg, transparent 24deg, rgba(246, 221, 154, 0.05) 36deg, transparent 48deg, rgba(246, 221, 154, 0.06) 60deg, transparent 72deg); opacity: 0.9; }
+html[data-theme] { color-scheme: dark; }
+html[data-mode="light"] { color-scheme: light; }
 
-        .site-header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px); background: rgba(0, 0, 0, 0.82); border-bottom: 1px solid var(--panel-line); }
-        .nav { display: flex; align-items: center; justify-content: space-between; width: min(var(--maxw), 92%); margin: 0 auto; padding: 0.85rem 0; }
-        .brand { display: flex; align-items: center; gap: 0.6rem; color: var(--cream); }
-        .brand-mark { width: 30px; height: 30px; flex: none; }
-        .brand-name { font-family: var(--serif-display); font-weight: 600; letter-spacing: 0.04em; font-size: 1.05rem; }
-        .nav-links { display: flex; gap: 1.8rem; list-style: none; margin: 0; padding: 0; }
-        .nav-links a { font-family: var(--serif-display); font-size: 0.86rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cream-soft); }
-        .nav-links a:hover { color: var(--gold-bright); }
-        .nav-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: 0; cursor: pointer; padding: 6px; }
-        .nav-toggle span { width: 26px; height: 2px; background: var(--gold); transition: transform 0.3s ease, opacity 0.3s ease; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: hidden;
+}
 
-        .hero { position: relative; z-index: 1; min-height: 92vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 5rem 1.5rem 3rem; }
-        .hero-inner { max-width: 760px; }
-        .hero-eyebrow { font-family: var(--serif-display); letter-spacing: 0.32em; text-transform: uppercase; font-size: 0.78rem; color: var(--gold); margin-bottom: 1.2rem; }
-        .hero-title { font-family: var(--serif-display); font-weight: 700; font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.05; margin: 0 0 1.5rem; background: linear-gradient(100deg, var(--gold-deep) 18%, var(--gold) 32%, #fff6d8 50%, var(--gold-bright) 60%, var(--gold-deep) 82%); background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 26px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 30px rgba(212, 175, 55, 0.22)); animation: goldShimmer 7s linear infinite, titleWipe 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-        .hero-verse { font-family: var(--serif-script); font-style: italic; font-size: 1.4rem; line-height: 1.6; color: var(--cream-soft); max-width: 620px; margin: 0 auto 2.4rem; }
-        .ref { display: block; font-style: normal; font-size: 0.95rem; color: var(--gold); margin-top: 0.6rem; letter-spacing: 0.05em; }
-        .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-        .btn { display: inline-block; font-family: var(--serif-display); font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.9rem 1.8rem; border-radius: 999px; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
-        .btn-primary { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: var(--indigo-900); box-shadow: 0 8px 26px rgba(232, 200, 122, 0.35); }
-        .btn-primary:hover { transform: translateY(-2px); color: var(--indigo-900); box-shadow: 0 12px 34px rgba(232, 200, 122, 0.5); }
-        .btn-clear { border: 1px solid rgba(232, 200, 122, 0.6); color: var(--cream); }
-        .btn-clear:hover { background: rgba(232, 200, 122, 0.12); transform: translateY(-2px); color: var(--cream); }
-        .scroll-cue { margin-top: 3rem; font-size: 2rem; color: var(--gold); animation: bounce 2s infinite; }
-        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
-        @keyframes goldShimmer { to { background-position: 220% center; } }
-        @keyframes titleWipe { from { clip-path: inset(0 100% 0 0); opacity: 0; transform: translateY(14px); } to { clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); } }
+img, svg, video { max-width: 100%; }
+[hidden] { display: none !important; }
+button, select, a { font: inherit; }
+a { color: var(--link); text-underline-offset: 4px; }
+a:hover { color: var(--text); }
 
-         /* ---------- Discipleship ---------- */
-        .disciple-group {
-            max-width: 1040px;
-            margin: 0 auto 3.2rem;
-        }
+:focus { outline: none; }
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
 
-        .group-title {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            justify-content: center;
-            font-family: var(--serif-display);
-            font-weight: 600;
-            font-size: clamp(1.15rem, 2.4vw, 1.5rem);
-            color: var(--gold-bright);
-            text-align: center;
-            margin: 0 0 1.6rem;
-            letter-spacing: 0.03em;
-        }
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius-btn);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
 
-            .group-title::before,
-            .group-title::after {
-                content: "";
-                height: 1px;
-                flex: 1 1 0;
-                max-width: 90px;
-                background: linear-gradient(90deg, transparent, var(--panel-line), transparent);
-            }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
-        .disciple-grid {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1.4rem;
-        }
+.container {
+  width: min(var(--container), calc(100% - (var(--pad-x) * 2)));
+  margin: 0 auto;
+}
 
-        .disciple-card {
-            display: flex;
-            flex-direction: column;
-            flex: 1 1 290px;
-            max-width: 340px;
-            background: var(--panel);
-            border: 1px solid var(--panel-line);
-            border-top: 3px solid var(--gold);
-            border-radius: 14px;
-            padding: 1.8rem 1.6rem 1.5rem;
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-        }
+.section {
+  position: relative;
+  z-index: 1;
+  padding: var(--section-y) 0;
+  scroll-margin-top: var(--header-h);
+}
 
-            .disciple-card:hover {
-                transform: translateY(-5px);
-                border-color: var(--gold);
-                box-shadow: 0 16px 40px var(--shadow);
-            }
+.section-head { text-align: center; margin-bottom: var(--space-6); }
+.section-kicker {
+  font-family: var(--font-ui);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-eyebrow);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--kicker);
+  margin: 0 0 var(--space-3);
+}
+.section-head h2 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-h2);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--track-h2);
+  color: var(--heading);
+  margin: 0;
+}
+.section-sub {
+  text-align: center;
+  color: var(--muted);
+  font-family: var(--font-verse);
+  font-style: italic;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  max-width: 46rem;
+  margin: var(--space-4) auto var(--space-8);
+}
 
-        .disciple-logo {
-            position: relative;
-            display: grid;
-            place-items: center;
-            width: 72px;
-            height: 72px;
-            margin-bottom: 1.1rem;
-            border-radius: 16px;
-            background: var(--cream);
-            border: 1px solid var(--panel-line);
-            box-shadow: 0 6px 18px var(--shadow);
-            overflow: hidden;
-            font-family: var(--serif-display);
-            font-weight: 700;
-            font-size: 1.7rem;
-            letter-spacing: 0.02em;
-            color: var(--ink);
-        }
+/* ---------- Header / nav ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--header-line);
+  backdrop-filter: blur(12px);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--header-h);
+  width: min(1440px, calc(100% - 32px));
+  margin: 0 auto;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--text);
+  text-decoration: none;
+  min-width: 0;
+}
+.brand-mark { width: var(--brand-mark); height: var(--brand-mark); flex: none; }
+.brand-name {
+  font-family: var(--font-brand);
+  font-weight: var(--fw-brand);
+  font-size: var(--fs-brand);
+  letter-spacing: var(--track-brand);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-name .brand-accent { color: var(--brand-accent); }
 
-            .disciple-logo::before {
-                content: attr(data-mono);
-                position: absolute;
-                z-index: 0;
-            }
+.nav-drawer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: var(--nav-gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-links a {
+  font-family: var(--font-ui);
+  font-size: var(--fs-nav);
+  font-weight: var(--fw-nav);
+  letter-spacing: var(--track-nav);
+  text-transform: var(--nav-transform);
+  color: var(--muted);
+  text-decoration: none;
+  padding: var(--space-2) 0;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+.nav-links a:hover,
+.nav-links a[aria-current="true"] {
+  color: var(--nav-active);
+  border-bottom-color: var(--nav-active-line);
+}
 
-            .disciple-logo img {
-                position: relative;
-                z-index: 1;
-                width: 100%;
-                height: 100%;
-                object-fit: contain;
-                padding: 12px;
-                background: var(--cream);
-            }
-            /* Monogram badges (for sites without a usable favicon) */
-            .disciple-logo.mono {
-                background: linear-gradient(135deg, var(--gold-deep), var(--gold), var(--gold-bright));
-                color: var(--ink);
-                border-color: transparent;
-            }
-            /* Wide banner logo (for horizontal/header-style logos) */
-            .disciple-logo.wide {
-                width: 100%;
-                max-width: 215px;
-                height: 62px;
-            }
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.theme-select,
+.mode-toggle,
+.nav-toggle,
+.prayer-btn {
+  min-height: 44px;
+}
+.theme-select {
+  appearance: none;
+  background: var(--raised);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  padding: 0 var(--space-3);
+  min-width: 8.4rem;
+  max-width: 9.6rem;
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+}
+.mode-toggle,
+.nav-toggle {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--toggle-border);
+  border-radius: var(--radius-toggle);
+  background: var(--toggle-bg);
+  color: var(--toggle-ink);
+  cursor: pointer;
+}
+.nav-toggle { display: none; }
+.nav-toggle .icon-close { display: none; }
+.site-header.menu-open .nav-toggle .icon-menu { display: none; }
+.site-header.menu-open .nav-toggle .icon-close { display: block; }
+.icon { width: 20px; height: 20px; display: block; }
+.icon[hidden] { display: none !important; }
+.prayer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-btn);
+  background: var(--prayer-bg);
+  color: var(--prayer-ink);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: var(--fs-btn);
+  font-weight: var(--fw-btn);
+  letter-spacing: var(--track-btn);
+  text-transform: var(--btn-transform);
+  white-space: nowrap;
+}
+.prayer-btn:hover { color: var(--prayer-ink); filter: brightness(1.06); }
 
-                .disciple-logo.wide img {
-                    padding: 8px 12px;
-                }
+.menu-extras { display: none; }
 
-        .disciple-card h3 {
-            font-family: var(--serif-display);
-            font-size: 1.2rem;
-            color: var(--gold-bright);
-            margin: 0 0 0.2rem;
-            line-height: 1.3;
-        }
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  z-index: 1;
+  padding: var(--hero-y) 0 var(--hero-yb);
+  background: var(--hero-bg);
+}
+.hero-layout {
+  width: min(var(--container), calc(100% - (var(--pad-x) * 2)));
+  margin: 0 auto;
+}
+.hero-eyebrow {
+  font-family: var(--font-ui);
+  font-size: var(--fs-hero-eye);
+  font-weight: var(--fw-eyebrow);
+  letter-spacing: var(--track-hero-eye);
+  text-transform: uppercase;
+  color: var(--hero-eye);
+  margin: 0 0 var(--space-5);
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--track-display);
+  color: var(--hero-title);
+  margin: 0;
+}
+.hero-title .god-word { color: var(--god-word); font-style: var(--god-style); }
+.hero-lead {
+  display: none;
+  color: var(--muted);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  max-width: 32rem;
+  margin: var(--space-5) 0 0;
+}
+.hero-rule {
+  width: 72px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.8;
+  margin: var(--space-6) auto;
+  border: 0;
+}
+.hero-verse {
+  font-family: var(--font-verse);
+  font-style: italic;
+  font-weight: var(--fw-verse);
+  font-size: var(--fs-verse);
+  line-height: var(--lh-verse);
+  color: var(--text);
+  max-width: 42rem;
+  margin: 0 auto;
+}
+.hero-verse .ref,
+.ref {
+  display: block;
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: var(--fs-ref);
+  letter-spacing: var(--track-ref);
+  color: var(--accent);
+  margin-top: var(--space-3);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+  margin-top: var(--space-8);
+}
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  justify-content: center;
+  margin-top: var(--space-5);
+}
+.hero-links a {
+  color: var(--link);
+  text-decoration: underline;
+  padding: var(--space-2) 0;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-btn);
+  font-family: var(--font-ui);
+  font-size: var(--fs-btn);
+  font-weight: var(--fw-btn);
+  letter-spacing: var(--track-btn);
+  text-transform: var(--btn-transform);
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform var(--motion-btn) var(--ease-btn), background var(--motion-btn) var(--ease-btn), border-color var(--motion-btn) var(--ease-btn), color var(--motion-btn) var(--ease-btn), box-shadow var(--motion-btn) var(--ease-btn);
+}
+.btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--on-accent);
+  box-shadow: var(--btn-glow);
+}
+.btn-primary:hover { color: var(--on-accent); transform: translateY(var(--lift-btn)); }
+.btn-secondary {
+  background: var(--btn-secondary-bg);
+  color: var(--text);
+  border-color: var(--btn-secondary-line);
+}
+.btn-secondary:hover { color: var(--text); border-color: var(--accent); transform: translateY(var(--lift-btn)); }
 
-        .disciple-tag {
-            font-family: var(--serif-display);
-            font-size: 0.72rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin: 0 0 0.9rem;
-        }
+.hero-verse-panel,
+.hero-clip,
+.hero-chips { display: none; }
 
-        .disciple-card > p:not(.disciple-tag) {
-            font-size: 1rem;
-            color: var(--cream-soft);
-            margin: 0 0 1.3rem;
-            flex-grow: 1;
-        }
+.verse-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  padding: var(--space-8) var(--space-7);
+  position: relative;
+  box-shadow: var(--shadow);
+}
+.verse-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 28px;
+  width: 56px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 0 0 4px 4px;
+}
+.verse-mark {
+  font-family: var(--font-display);
+  font-size: var(--fs-quote);
+  line-height: 0.6;
+  color: var(--accent);
+  height: 40px;
+}
+.verse-panel blockquote {
+  margin: 0;
+  font-family: var(--font-verse);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--fs-verse-panel);
+  line-height: 1.3;
+}
+.verse-panel .ref { color: var(--plum, var(--accent)); }
 
-        .disciple-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-        }
+/* ---------- Cards / content ---------- */
+.scripture-card,
+.step,
+.belief-card,
+.prayer,
+.disciple-card,
+.contact-card,
+.video-empty,
+.video-frame {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+.scripture-card {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: var(--space-8) clamp(var(--space-5), 5vw, var(--space-8));
+  position: relative;
+}
+.scripture-card p { margin: 0 0 var(--space-5); }
+.scripture-card .lead { font-size: var(--fs-lead); }
+.scripture-card strong { color: var(--heading); font-weight: 600; }
+.dropcap {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 4.2rem;
+  line-height: 0.8;
+  padding: 0.3rem 0.6rem 0 0;
+  color: var(--accent);
+}
+.closing-line {
+  text-align: center;
+  font-family: var(--font-verse);
+  font-style: italic;
+  font-size: var(--fs-verse);
+  color: var(--heading);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-5);
+  margin-top: var(--space-6) !important;
+}
 
-            .disciple-links a {
-                font-family: var(--serif-display);
-                font-size: 0.78rem;
-                letter-spacing: 0.04em;
-                padding: 0.45rem 0.95rem;
-                border-radius: 999px;
-                border: 1px solid var(--panel-line);
-                color: var(--cream);
-                transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-            }
+.quiz-question { margin-bottom: var(--space-5); }
+.quiz-btn {
+  background: var(--btn-primary-bg);
+  color: var(--on-accent);
+  border: none;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  margin: var(--space-2) var(--space-2) var(--space-2) 0;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: var(--fs-btn);
+  font-weight: var(--fw-btn);
+  letter-spacing: var(--track-btn);
+  text-transform: var(--btn-transform);
+}
+.status { font-weight: 600; color: var(--heading); margin: var(--space-4) 0; }
+.source { font-size: 0.95rem; color: var(--muted); margin-top: var(--space-2); font-style: italic; }
+.hidden { display: none !important; }
+.scripture { color: var(--muted); }
 
-                .disciple-links a:hover {
-                    transform: translateY(-2px);
-                    border-color: var(--gold);
-                    color: var(--gold-bright);
-                }
+.steps {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 58rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--card-gap);
+}
+.step {
+  position: relative;
+  padding: var(--space-8) var(--space-5) var(--space-6);
+  text-align: center;
+  transition: transform var(--motion-card) var(--ease-card), box-shadow var(--motion-card) var(--ease-card), border-color var(--motion-card) var(--ease-card);
+}
+.step:hover { transform: translateY(var(--lift-card)); border-color: var(--accent); box-shadow: var(--shadow); }
+.step-num {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: 50%;
+}
+.step h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  color: var(--heading);
+  margin: var(--space-2) 0 var(--space-3);
+}
+.step p { margin: 0 0 var(--space-4); color: var(--muted); }
+.step-ref,
+.belief-ref {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: var(--fs-tag);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
 
-                .disciple-links a.give {
-                    background: linear-gradient(135deg, var(--gold), var(--gold-bright));
-                    color: var(--ink);
-                    border-color: transparent;
-                    font-weight: 600;
-                }
+.prayer {
+  max-width: 48rem;
+  margin: var(--space-8) auto 0;
+  text-align: center;
+  padding: var(--space-8) clamp(var(--space-5), 5vw, var(--space-8));
+}
+.prayer h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  color: var(--heading);
+  margin: 0 0 var(--space-4);
+}
+.prayer-text {
+  font-family: var(--font-verse);
+  font-style: italic;
+  font-size: var(--fs-verse);
+  line-height: 1.7;
+  color: var(--text);
+}
+.prayer-note { color: var(--muted); margin-top: var(--space-5); }
 
-                    .disciple-links a.give:hover {
-                        color: var(--ink);
-                        box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
-                    }
+.belief-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--card-gap);
+}
+.belief-card {
+  padding: var(--space-6);
+  border-left: 3px solid var(--accent);
+  transition: transform var(--motion-card) var(--ease-card), box-shadow var(--motion-card) var(--ease-card), border-color var(--motion-card) var(--ease-card);
+}
+.belief-card:hover { transform: translateY(var(--lift-card)); box-shadow: var(--shadow); }
+.belief-card h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  color: var(--heading);
+  margin: 0 0 var(--space-3);
+  line-height: 1.3;
+}
+.belief-card p { color: var(--muted); margin: 0 0 var(--space-4); }
+.belief-ref { border-top: 1px solid var(--line-soft); padding-top: var(--space-3); }
 
-        .disciple-note {
-            max-width: 720px;
-            margin: 3rem auto 0;
-            text-align: center;
-            font-size: 0.92rem;
-            font-style: italic;
-            color: rgba(199, 192, 173, 0.75);
-        }
+/* ---------- Discipleship ---------- */
+.disc-intro { margin-bottom: var(--space-6); }
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: var(--filter-justify);
+  margin-bottom: var(--space-8);
+}
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-chip);
+  border: 1px solid var(--line);
+  background: var(--chip-bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-chip);
+  font-weight: var(--fw-chip);
+  letter-spacing: var(--track-chip);
+  text-transform: var(--chip-transform);
+  cursor: pointer;
+}
+.filter-chip[aria-pressed="true"] {
+  background: var(--chip-on-bg);
+  color: var(--chip-on-ink);
+  border-color: var(--chip-on-bg);
+}
+.disciple-group { margin: 0 0 var(--space-8); }
+.disciple-group[hidden] { display: none; }
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+.group-title {
+  font-family: var(--font-group);
+  font-weight: var(--fw-h3);
+  font-size: var(--fs-h3);
+  letter-spacing: var(--track-h3);
+  color: var(--text);
+  margin: 0;
+}
+.group-head { flex-wrap: wrap; }
+.group-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line), transparent);
+  border: 0;
+}
+.group-count {
+  font-family: var(--font-ui);
+  font-size: var(--fs-tag);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.disciple-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--card-gap);
+}
+.disciple-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  padding: var(--card-pad);
+  transition: transform var(--motion-card) var(--ease-card), box-shadow var(--motion-card) var(--ease-card), border-color var(--motion-card) var(--ease-card);
+}
+.disciple-card:hover {
+  transform: translateY(var(--lift-card));
+  border-color: var(--card-hover-line);
+  box-shadow: var(--shadow);
+}
+.disciple-band { display: none; }
+.disciple-logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-logo);
+  background: var(--tile);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--tile-ink);
+  flex: none;
+}
+.disciple-logo::before {
+  content: attr(data-mono);
+  position: absolute;
+  z-index: 0;
+}
+.disciple-logo img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10px;
+  background: var(--tile);
+}
+.disciple-logo.wide {
+  width: 100%;
+  max-width: 215px;
+  height: 62px;
+}
+.disciple-card h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  color: var(--card-title);
+  margin: 0 0 var(--space-1);
+}
+.disciple-tag {
+  font-family: var(--font-ui);
+  font-size: var(--fs-tag);
+  letter-spacing: var(--track-tag);
+  text-transform: uppercase;
+  color: var(--tag);
+  margin: 0 0 var(--space-4);
+}
+.disciple-card-body > p:not(.disciple-tag), .disciple-card > p:not(.disciple-tag) {
+  font-size: var(--fs-card);
+  line-height: var(--lh-card);
+  color: var(--card-body);
+  margin: 0 0 var(--space-5);
+  flex-grow: 1;
+}
+.disciple-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.disciple-links a,
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--pill-bg);
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: var(--fs-pill);
+  font-weight: var(--fw-pill);
+  letter-spacing: var(--track-pill);
+  text-transform: var(--pill-transform);
+  transition: transform var(--motion-btn) var(--ease-btn), border-color var(--motion-btn) var(--ease-btn), color var(--motion-btn) var(--ease-btn);
+}
+.disciple-links a:hover,
+.pill:hover {
+  border-color: var(--accent);
+  color: var(--link);
+  transform: translateY(var(--lift-btn));
+}
+.disciple-links a.give,
+.pill.give {
+  background: var(--give-bg);
+  color: var(--give-ink);
+  border-color: transparent;
+  font-weight: 600;
+}
+.disciple-links a.give:hover { color: var(--give-ink); }
+.disciple-note {
+  max-width: 46rem;
+  margin: var(--space-8) auto 0;
+  text-align: center;
+  font-style: italic;
+  color: var(--muted);
+}
+.disciple-note .ref { display: inline; margin-left: 0.3rem; }
 
-            .disciple-note .ref {
-                display: inline;
-                margin-left: 0.3rem;
-            }
+/* ---------- Videos ---------- */
+.videos-section { background: var(--videos-bg); }
+.video-layout { display: grid; gap: var(--space-6); }
+.video-frame,
+.video-empty {
+  padding: var(--player-pad);
+  border-radius: var(--radius-player);
+}
+.video-empty-stage,
+.hero-clip-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-video);
+  overflow: hidden;
+  background: var(--player-stage);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: var(--space-6);
+}
+.video-empty-stage h3,
+.hero-clip-stage h3 {
+  font-family: var(--font-display);
+  color: var(--player-ink);
+  margin: 0 0 var(--space-3);
+}
+.video-empty-stage p,
+.hero-clip-stage p { color: var(--player-muted); margin: 0; max-width: 28rem; }
+.video-player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: var(--radius-video);
+}
+.video-meta h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  margin: var(--space-4) 0 var(--space-2);
+}
+.video-meta p { color: var(--muted); }
+.video-side {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+}
+.video-side h3 {
+  font-family: var(--font-ui);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--kicker);
+  margin: 0 0 var(--space-3);
+}
+.clip-list { list-style: none; margin: 0; padding: 0; }
+.clip-list button {
+  width: 100%;
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+  color: var(--text);
+  padding: var(--space-3) 0;
+  cursor: pointer;
+  min-height: 44px;
+}
+.clip-thumb {
+  width: 96px;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-thumb);
+  background: var(--player-stage);
+  flex: none;
+}
 
+/* ---------- Connect ---------- */
+.social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+.social-card {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+.social-card svg { width: 18px; height: 18px; fill: currentColor; }
+.contact-card { max-width: 36rem; margin: 0 auto; padding: var(--card-pad); }
+html[data-theme="revival"] .contact-card { padding: var(--card-pad); }
+html[data-theme="revival"] .contact-card .disciple-logo {
+  position: relative;
+  top: auto;
+  left: auto;
+  margin-bottom: var(--space-4);
+  border-width: 1px;
+}
 
-        .section { position: relative; z-index: 1; padding: 5.5rem 0; }
-        .section-head { display: flex; align-items: center; justify-content: center; gap: 1.2rem; margin-bottom: 0.6rem; }
-        .section-head h2 { font-family: var(--serif-display); font-weight: 600; font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 0; text-align: center; background: linear-gradient(100deg, var(--gold-deep) 20%, var(--gold) 38%, #fff6d8 50%, var(--gold-bright) 62%, var(--gold-deep) 80%); background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: goldShimmer 7s linear infinite; clip-path: inset(0 100% 0 0); opacity: 0; transition: clip-path 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.9s ease; }
-        .section-head.in h2 { clip-path: inset(0 0 0 0); opacity: 1; }
-        .ornament { color: var(--gold); font-size: 1.1rem; opacity: 0; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.9s ease; }
-        .section-head .ornament:first-child { transform: translateX(34px) scale(0.4); }
-        .section-head .ornament:last-child { transform: translateX(-34px) scale(0.4); }
-        .section-head.in .ornament { opacity: 0.85; transform: translateX(0) scale(1); }
-        .section-sub { text-align: center; color: var(--cream-soft); font-style: italic; font-size: 1.15rem; max-width: 640px; margin: 0.4rem auto 3rem; }
+/* ---------- Footer ---------- */
+.site-footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: var(--space-8) var(--pad-x);
+  border-top: 1px solid var(--line);
+}
+.footer-mark { width: 46px; height: 46px; margin: 0 auto var(--space-2); display: block; }
+.footer-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--text);
+  margin: 0 0 var(--space-3);
+}
+.footer-verse {
+  font-family: var(--font-verse);
+  font-style: italic;
+  color: var(--muted);
+  margin: 0 0 var(--space-4);
+}
+.footer-copy { font-size: 0.9rem; color: var(--muted); margin: 0; }
 
-        .scripture-card { max-width: 800px; margin: 0 auto; background: linear-gradient(180deg, rgba(247, 241, 227, 0.07), rgba(247, 241, 227, 0.03)); border: 1px solid rgba(232, 200, 122, 0.28); border-radius: 18px; padding: 3rem clamp(1.5rem, 5vw, 3.5rem); box-shadow: 0 20px 60px var(--shadow); position: relative; }
-        .scripture-card::before, .scripture-card::after { content: "✦"; position: absolute; color: var(--gold); opacity: 0.5; font-size: 1.1rem; }
-        .scripture-card::before { top: 1rem; left: 1.2rem; }
-        .scripture-card::after { bottom: 1rem; right: 1.2rem; }
-        .scripture-card p { margin: 0 0 1.4rem; }
-        .scripture-card .lead { font-size: 1.25rem; }
-        .scripture-card strong { color: var(--gold-bright); font-weight: 600; }
-        .dropcap { float: left; font-family: var(--serif-display); font-size: 4.2rem; line-height: 0.8; padding: 0.3rem 0.6rem 0 0; color: var(--gold); }
-        .closing-line { text-align: center; font-family: var(--serif-script); font-style: italic; font-size: 1.35rem; color: var(--gold-bright); border-top: 1px solid rgba(232, 200, 122, 0.25); padding-top: 1.6rem; margin-top: 2rem !important; }
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-rise));
+  transition: opacity var(--motion-reveal) var(--ease-reveal), transform var(--motion-reveal) var(--ease-reveal);
+}
+.reveal.visible { opacity: 1; transform: none; }
 
-        /* Quiz-specific styles matching theme */
-        .quiz-question { margin-bottom: 1.5rem; }
-        .quiz-btn { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: var(--indigo-900); border: none; padding: 0.7rem 1.6rem; margin: 0.4rem 0.5rem 0.4rem 0; border-radius: 999px; cursor: pointer; font-family: var(--serif-display); font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-        .quiz-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4); }
-        .status { font-weight: 600; color: var(--gold-bright); margin: 1rem 0; }
-        .source { font-size: 0.9rem; color: var(--cream-soft); margin-top: 0.5rem; font-style: italic; }
-        .hidden { display: none; }
+/* =========================================================
+   THEME TOKENS
+   ========================================================= */
 
-        .steps { list-style: none; margin: 0 auto; padding: 0; max-width: 920px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.4rem; }
-        .step { position: relative; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 16px; padding: 2.4rem 1.6rem 1.8rem; text-align: center; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
-        .step:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 16px 40px var(--shadow); }
-        .step-num { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); width: 46px; height: 46px; display: grid; place-items: center; font-family: var(--serif-display); font-weight: 700; font-size: 1.2rem; color: var(--indigo-900); background: linear-gradient(135deg, var(--gold), var(--gold-bright)); border-radius: 50%; box-shadow: 0 6px 18px rgba(232, 200, 122, 0.4); }
-        .step h3 { font-family: var(--serif-display); font-size: 1.3rem; margin: 0.4rem 0 0.7rem; color: var(--gold-bright); }
-        .step p { font-size: 1.05rem; margin: 0 0 1rem; color: var(--cream-soft); }
-        .step-ref { font-family: var(--serif-display); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+html[data-theme="illuminated"] {
+  --font-display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-body: "EB Garamond", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-verse: "Cormorant Garamond", Georgia, serif;
+  --font-ui: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-brand: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-group: "Cinzel", "Trajan Pro", Georgia, serif;
+  --container: 1200px;
+  --pad-x: 40px;
+  --section-y: 96px;
+  --header-h: 72px;
+  --hero-y: 88px;
+  --hero-yb: 72px;
+  --card-gap: 24px;
+  --card-pad: 28px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --radius-card: 16px;
+  --radius-player: 18px;
+  --radius-logo: 14px;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+  --radius-chip: 999px;
+  --radius-control: 10px;
+  --radius-toggle: 999px;
+  --radius-panel: 16px;
+  --radius-video: 12px;
+  --radius-thumb: 8px;
+  --player-pad: 10px;
+  --logo-size: 60px;
+  --brand-mark: 34px;
+  --fs-display: 80px; --lh-display: 1.04; --fw-display: 700; --track-display: 0.01em;
+  --fs-h2: 48px; --lh-h2: 1.10; --fw-h2: 600; --track-h2: 0;
+  --fs-h3: 22px; --fw-h3: 600; --track-h3: 0.04em;
+  --fs-h4: 20px; --lh-h4: 1.25;
+  --fs-verse: 26px; --lh-verse: 1.50; --fw-verse: 500;
+  --fs-body: 19px; --lh-body: 1.65;
+  --fs-card: 18px; --lh-card: 1.60;
+  --fs-lead: 21px; --lh-lead: 1.50;
+  --fs-eyebrow: 12px; --fw-eyebrow: 500; --track-eyebrow: 0.28em;
+  --fs-hero-eye: 13px; --track-hero-eye: 0.32em;
+  --fs-nav: 12.5px; --fw-nav: 600; --track-nav: 0.08em; --nav-transform: uppercase;
+  --fs-btn: 13.5px; --fw-btn: 600; --track-btn: 0.08em; --btn-transform: uppercase;
+  --fs-brand: 16px; --fw-brand: 600; --track-brand: 0.04em;
+  --fs-tag: 11.5px; --track-tag: 0.08em;
+  --fs-chip: 12px; --fw-chip: 500; --track-chip: 0.06em; --chip-transform: uppercase;
+  --fs-pill: 12px; --fw-pill: 500; --track-pill: 0.06em; --pill-transform: uppercase;
+  --fs-ui: 12.5px;
+  --fs-ref: 14px; --track-ref: 0.12em;
+  --nav-gap: 8px;
+  --filter-justify: center;
+  --focus-width: 3px; --focus-offset: 2px;
+  --motion-btn: 180ms; --ease-btn: cubic-bezier(0.2, 0, 0, 1); --lift-btn: -2px;
+  --motion-card: 220ms; --ease-card: cubic-bezier(0.2, 0, 0, 1); --lift-card: -4px;
+  --motion-reveal: 600ms; --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1); --reveal-rise: 16px;
+  --motion-menu: 240ms;
+  --motion-theme: 200ms;
+  --cross-ray: #b8922e;
+  --cross-fill: #f3d77c;
+  --player-ink: #F5EFE1;
+  --player-muted: #C8BFA9;
+}
 
-        .prayer { max-width: 760px; margin: 3.5rem auto 0; text-align: center; background: linear-gradient(180deg, rgba(232, 200, 122, 0.12), rgba(232, 200, 122, 0.04)); border: 1px solid rgba(232, 200, 122, 0.35); border-radius: 18px; padding: 2.6rem clamp(1.5rem, 5vw, 3rem); }
-        .prayer h3 { font-family: var(--serif-display); font-size: 1.5rem; color: var(--gold-bright); margin: 0 0 1.2rem; }
-        .prayer-text { font-family: var(--serif-script); font-style: italic; font-size: 1.3rem; line-height: 1.7; color: var(--cream); }
-        .prayer-note { font-size: 1.02rem; color: var(--cream-soft); margin-top: 1.4rem; }
+html[data-theme="illuminated"][data-mode="dark"] {
+  --bg: #0A0907; --surface: #14120E; --raised: #1D1A14;
+  --text: #F5EFE1; --muted: #C8BFA9; --accent: #E3C15A; --on-accent: #0A0907;
+  --link: #F0D27A; --line: rgba(227,193,90,0.32); --line-soft: rgba(227,193,90,0.16);
+  --nav-bg: rgba(10,9,7,0.86); --glow: rgba(227,193,90,0.14);
+  --tile: #F5F1E6; --tile-ink: #0A0A0A;
+  --shadow: 0 18px 44px rgba(0,0,0,0.55);
+  --focus: #F3D77C;
+  --heading: #E3C15A; --kicker: #C8BFA9; --hero-title: #E3C15A; --hero-eye: #E3C15A;
+  --god-word: #E3C15A; --god-style: normal;
+  --header-line: rgba(227,193,90,0.32);
+  --nav-active: #E3C15A; --nav-active-line: #E3C15A;
+  --prayer-bg: #E3C15A; --prayer-ink: #0A0907;
+  --toggle-bg: transparent; --toggle-border: rgba(227,193,90,0.32); --toggle-ink: #E3C15A;
+  --btn-primary-bg: linear-gradient(135deg, #E3C15A, #F3D77C);
+  --btn-secondary-bg: transparent; --btn-secondary-line: #E3C15A;
+  --btn-glow: 0 8px 24px rgba(227,193,90,0.14);
+  --hero-bg: radial-gradient(ellipse at 50% 0%, rgba(227,193,90,0.14), transparent 60%);
+  --videos-bg: #1D1A14;
+  --player-stage: radial-gradient(circle at 50% 40%, #2a2416 0%, #0b0a08 70%);
+  --chip-bg: transparent; --chip-on-bg: #E3C15A; --chip-on-ink: #0A0907;
+  --pill-bg: transparent; --give-bg: #E3C15A; --give-ink: #0A0907;
+  --card-title: #E3C15A; --card-body: #F5EFE1; --tag: #C8BFA9;
+  --card-hover-line: #E3C15A;
+  --brand-accent: #F5EFE1;
+}
 
-        .belief-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.4rem; max-width: 980px; margin: 0 auto; }
-        .belief-card { background: var(--panel); border: 1px solid var(--panel-line); border-left: 3px solid var(--gold); border-radius: 14px; padding: 1.8rem 1.6rem 1.5rem; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
-        .belief-card:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 14px 36px var(--shadow); }
-        .belief-card h3 { font-family: var(--serif-display); font-size: 1.22rem; color: var(--gold-bright); margin: 0 0 0.7rem; line-height: 1.3; }
-        .belief-card p { font-size: 1.05rem; color: var(--cream-soft); margin: 0 0 1rem; }
-        .belief-ref { display: block; font-family: var(--serif-display); font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold); border-top: 1px solid rgba(232, 200, 122, 0.18); padding-top: 0.8rem; }
+html[data-theme="illuminated"][data-mode="light"] {
+  --bg: #FBF7EE; --surface: #FFFFFF; --raised: #F3ECDD;
+  --text: #1B1710; --muted: #5A5142; --accent: #7A5A12; --on-accent: #FFFFFF;
+  --link: #6E5010; --line: rgba(122,90,18,0.38); --line-soft: rgba(122,90,18,0.18);
+  --nav-bg: rgba(251,247,238,0.9); --glow: rgba(184,146,46,0.16);
+  --tile: #F5F1E6; --tile-ink: #0A0A0A;
+  --shadow: 0 14px 34px rgba(60,45,10,0.12);
+  --focus: #7A5A12;
+  --heading: #7A5A12; --kicker: #5A5142; --hero-title: #7A5A12; --hero-eye: #7A5A12;
+  --god-word: #7A5A12; --god-style: normal;
+  --header-line: rgba(122,90,18,0.38);
+  --nav-active: #7A5A12; --nav-active-line: #7A5A12;
+  --prayer-bg: #7A5A12; --prayer-ink: #FFFFFF;
+  --toggle-bg: transparent; --toggle-border: rgba(122,90,18,0.38); --toggle-ink: #7A5A12;
+  --btn-primary-bg: linear-gradient(135deg, #7A5A12, #8E6A18);
+  --btn-secondary-bg: transparent; --btn-secondary-line: #7A5A12;
+  --btn-glow: 0 8px 24px rgba(184,146,46,0.16);
+  --hero-bg: radial-gradient(ellipse at 50% 0%, rgba(184,146,46,0.16), transparent 60%);
+  --videos-bg: #F3ECDD;
+  --player-stage: radial-gradient(circle at 50% 40%, #2a2416 0%, #0b0a08 70%);
+  --chip-bg: transparent; --chip-on-bg: #7A5A12; --chip-on-ink: #FFFFFF;
+  --pill-bg: transparent; --give-bg: #7A5A12; --give-ink: #FFFFFF;
+  --card-title: #7A5A12; --card-body: #1B1710; --tag: #5A5142;
+  --card-hover-line: #7A5A12;
+  --brand-accent: #1B1710;
+}
 
-        .site-footer { position: relative; z-index: 1; text-align: center; padding: 3.5rem 1.5rem 2.5rem; border-top: 1px solid var(--panel-line); }
-        .footer-mark { width: 46px; height: 46px; margin: 0 auto 0.6rem; display: block; }
-        .footer-name { font-family: var(--serif-display); font-size: 1.3rem; letter-spacing: 0.05em; color: var(--cream); margin: 0 0 0.8rem; }
-        .footer-verse { font-family: var(--serif-script); font-style: italic; font-size: 1.15rem; color: var(--cream-soft); margin: 0 0 1.4rem; }
-        .footer-copy { font-size: 0.85rem; color: rgba(247, 241, 227, 0.6); margin: 0; }
+html[data-theme="illuminated"] .brand-name { font-size: 13.5px; letter-spacing: 0.02em; }
+html[data-theme="illuminated"] .prayer-btn { padding: 0 14px; }
+html[data-theme="illuminated"] .hero-layout { text-align: center; }
+html[data-theme="illuminated"] .hero-title { max-width: 16ch; margin-left: auto; margin-right: auto; }
+html[data-theme="parchment"] .hero-break,
+html[data-theme="revival"] .hero-break { display: none; }
+html[data-theme="illuminated"] .disciple-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+html[data-theme="illuminated"] .section-head { text-align: center; }
 
-        .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
+html[data-theme="parchment"] {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-verse: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-ui: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-brand: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-group: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --container: 1200px;
+  --pad-x: 48px;
+  --section-y: 112px;
+  --header-h: 76px;
+  --hero-y: 80px;
+  --hero-yb: 72px;
+  --card-gap: 24px;
+  --card-pad: 26px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 40px; --space-8: 56px; --space-9: 80px;
+  --radius-card: 16px;
+  --radius-player: 16px;
+  --radius-logo: 12px;
+  --radius-btn: 10px;
+  --radius-pill: 8px;
+  --radius-chip: 10px;
+  --radius-control: 12px;
+  --radius-toggle: 12px;
+  --radius-panel: 20px;
+  --radius-video: 16px;
+  --radius-thumb: 8px;
+  --player-pad: 0px;
+  --logo-size: 56px;
+  --brand-mark: 32px;
+  --fs-display: 88px; --lh-display: 0.98; --fw-display: 600; --track-display: -0.01em;
+  --fs-h2: 64px; --lh-h2: 1.00; --fw-h2: 600; --track-h2: 0;
+  --fs-h3: 32px; --fw-h3: 600; --track-h3: 0;
+  --fs-h4: 28px; --lh-h4: 1.10;
+  --fs-verse: 32px; --lh-verse: 1.30; --fw-verse: 500;
+  --fs-verse-panel: 32px;
+  --fs-quote: 88px;
+  --fs-body: 18px; --lh-body: 1.65;
+  --fs-card: 17px; --lh-card: 1.60;
+  --fs-lead: 19px; --lh-lead: 1.60;
+  --fs-eyebrow: 12.5px; --fw-eyebrow: 700; --track-eyebrow: 0.16em;
+  --fs-hero-eye: 12.5px; --track-hero-eye: 0.16em;
+  --fs-nav: 15px; --fw-nav: 500; --track-nav: 0; --nav-transform: none;
+  --fs-btn: 16px; --fw-btn: 600; --track-btn: 0; --btn-transform: none;
+  --fs-brand: 22px; --fw-brand: 600; --track-brand: 0;
+  --fs-tag: 13px; --track-tag: 0.06em;
+  --fs-chip: 14.5px; --fw-chip: 600; --track-chip: 0; --chip-transform: none;
+  --fs-pill: 14.5px; --fw-pill: 600; --track-pill: 0; --pill-transform: none;
+  --fs-ui: 15px;
+  --fs-ref: 13px; --track-ref: 0.14em;
+  --nav-gap: 18px;
+  --filter-justify: flex-start;
+  --focus-width: 3px; --focus-offset: 2px;
+  --motion-btn: 160ms; --ease-btn: ease-out; --lift-btn: 0px;
+  --motion-card: 200ms; --ease-card: ease-out; --lift-card: 0px;
+  --motion-reveal: 500ms; --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1); --reveal-rise: 0px;
+  --motion-menu: 220ms;
+  --motion-theme: 200ms;
+  --cross-ray: #b8922e;
+  --cross-fill: #f3d77c;
+  --player-ink: #F5EFE1;
+  --player-muted: #C8BFA9;
+}
 
-        @media (max-width: 760px) {
-            body { font-size: 1.1rem; }
-            .nav-toggle { display: flex; }
-            .nav-links { position: absolute; top: 100%; right: 0; left: 0; flex-direction: column; gap: 0; background: rgba(0, 0, 0, 0.97); border-bottom: 1px solid var(--panel-line); max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
-            .nav-links.open { max-height: 320px; }
-            .nav-links li { width: 100%; text-align: center; }
-            .nav-links a { display: block; padding: 1rem; border-top: 1px solid rgba(232, 200, 122, 0.12); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            * { animation: none !important; scroll-behavior: auto; }
-            .reveal { opacity: 1; transform: none; }
-            .section-head h2 { opacity: 1; clip-path: none; }
-            .ornament { opacity: 0.85 !important; transform: none !important; }
-        }
+html[data-theme="parchment"][data-mode="light"] {
+  --bg: #F8F5EF; --surface: #FFFFFF; --raised: #EFEAE0;
+  --text: #1A1622; --muted: #564F60; --accent: #6B4E12; --on-accent: #FFFFFF;
+  --plum: #4B3A78; --on-plum: #FFFFFF;
+  --link: #5E3F8F; --line: #D8D0C2; --line-soft: #E6E0D4;
+  --nav-bg: rgba(248,245,239,0.92);
+  --tile: #F3EEE4; --tile-ink: #1A1622;
+  --shadow: 0 10px 30px rgba(40,30,60,0.08);
+  --focus: #4B3A78;
+  --heading: #1A1622; --kicker: #4B3A78; --hero-title: #1A1622; --hero-eye: #4B3A78;
+  --god-word: #1A1622; --god-style: normal;
+  --header-line: #D8D0C2;
+  --nav-active: #1A1622; --nav-active-line: #4B3A78;
+  --prayer-bg: #4B3A78; --prayer-ink: #FFFFFF;
+  --toggle-bg: transparent; --toggle-border: transparent; --toggle-ink: #1A1622;
+  --btn-primary-bg: #4B3A78;
+  --btn-secondary-bg: transparent; --btn-secondary-line: #1A1622;
+  --btn-glow: none;
+  --hero-bg: var(--bg);
+  --videos-bg: var(--bg);
+  --player-stage: radial-gradient(circle at 50% 40%, #2a2416 0%, #0b0a08 70%);
+  --chip-bg: #FFFFFF; --chip-on-bg: #4B3A78; --chip-on-ink: #FFFFFF;
+  --pill-bg: #EFEAE0; --give-bg: #6B4E12; --give-ink: #FFFFFF;
+  --card-title: #1A1622; --card-body: #564F60; --tag: #4B3A78;
+  --card-hover-line: #4B3A78;
+  --brand-accent: #6B4E12;
+  --on-accent: #FFFFFF;
+}
+
+html[data-theme="parchment"][data-mode="dark"] {
+  --bg: #0E0C14; --surface: #17141F; --raised: #211C2C;
+  --text: #F3EEE6; --muted: #BFB6C9; --accent: #C9A24B; --on-accent: #0E0C14;
+  --plum: #B5A6E0; --on-plum: #0E0C14;
+  --link: #E2C27A; --line: #332C40; --line-soft: #282233;
+  --nav-bg: rgba(14,12,20,0.9);
+  --tile: #F3EEE4; --tile-ink: #1A1622;
+  --shadow: 0 16px 40px rgba(0,0,0,0.5);
+  --focus: #B5A6E0;
+  --heading: #F3EEE6; --kicker: #B5A6E0; --hero-title: #F3EEE6; --hero-eye: #B5A6E0;
+  --god-word: #F3EEE6; --god-style: normal;
+  --header-line: #332C40;
+  --nav-active: #F3EEE6; --nav-active-line: #B5A6E0;
+  --prayer-bg: #B5A6E0; --prayer-ink: #0E0C14;
+  --toggle-bg: transparent; --toggle-border: transparent; --toggle-ink: #F3EEE6;
+  --btn-primary-bg: #B5A6E0;
+  --btn-secondary-bg: transparent; --btn-secondary-line: #F3EEE6;
+  --btn-glow: none;
+  --hero-bg: var(--bg);
+  --videos-bg: var(--bg);
+  --player-stage: radial-gradient(circle at 50% 40%, #2a2416 0%, #0b0a08 70%);
+  --chip-bg: #17141F; --chip-on-bg: #B5A6E0; --chip-on-ink: #0E0C14;
+  --pill-bg: #211C2C; --give-bg: #C9A24B; --give-ink: #0E0C14;
+  --card-title: #F3EEE6; --card-body: #BFB6C9; --tag: #B5A6E0;
+  --card-hover-line: #B5A6E0;
+  --brand-accent: #C9A24B;
+}
+
+html[data-theme="parchment"] .hero-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
+  align-items: center;
+  text-align: left;
+}
+html[data-theme="parchment"] .hero-lead { display: block; }
+html[data-theme="parchment"] .hero-rule,
+html[data-theme="parchment"] .hero-verse { display: none; }
+html[data-theme="parchment"] .hero-verse-panel { display: block; }
+html[data-theme="parchment"] .hero-actions,
+html[data-theme="parchment"] .hero-links { justify-content: flex-start; }
+html[data-theme="parchment"] .hero-eyebrow {
+  display: inline-block;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 4px;
+}
+html[data-theme="parchment"] .btn-primary { color: var(--on-plum); background: var(--plum); }
+html[data-theme="parchment"] .section-head { text-align: left; }
+html[data-theme="parchment"] .section-sub { text-align: left; margin-left: 0; }
+html[data-theme="parchment"] .group-rule { display: none; }
+html[data-theme="parchment"] .group-head { border-top: 1px solid var(--line); padding-top: 18px; align-items: baseline; }
+html[data-theme="parchment"] .nav-links a[aria-current="true"] { font-weight: 700; }
+html[data-theme="parchment"] .disciple-links { border-top: 1px solid var(--line-soft); padding-top: 16px; }
+html[data-theme="parchment"] .video-layout { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+
+html[data-theme="revival"] {
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-verse: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-brand: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-group: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --container: 1280px;
+  --pad-x: 40px;
+  --section-y: 104px;
+  --header-h: 68px;
+  --hero-y: 84px;
+  --hero-yb: 40px;
+  --card-gap: 20px;
+  --card-pad: 24px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-7: 32px; --space-8: 40px; --space-9: 56px;
+  --radius-card: 20px;
+  --radius-player: 24px;
+  --radius-logo: 16px;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+  --radius-chip: 999px;
+  --radius-control: 999px;
+  --radius-toggle: 999px;
+  --radius-panel: 20px;
+  --radius-video: 20px;
+  --radius-thumb: 14px;
+  --player-pad: 0px;
+  --logo-size: 64px;
+  --brand-mark: 30px;
+  --fs-display: 92px; --lh-display: 0.96; --fw-display: 600; --track-display: -0.025em;
+  --fs-h2: 68px; --lh-h2: 1.00; --fw-h2: 600; --track-h2: -0.02em;
+  --fs-h3: 22px; --fw-h3: 700; --track-h3: -0.01em;
+  --fs-h4: 30px; --lh-h4: 1.10;
+  --fs-verse: 23px; --lh-verse: 1.45; --fw-verse: 400;
+  --fs-body: 17px; --lh-body: 1.60;
+  --fs-card: 16px; --lh-card: 1.60;
+  --fs-lead: 16px; --lh-lead: 1.55;
+  --fs-eyebrow: 12px; --fw-eyebrow: 700; --track-eyebrow: 0.18em;
+  --fs-hero-eye: 12px; --track-hero-eye: 0.18em;
+  --fs-nav: 13.5px; --fw-nav: 600; --track-nav: 0; --nav-transform: none;
+  --fs-btn: 15px; --fw-btn: 700; --track-btn: 0; --btn-transform: none;
+  --fs-brand: 15px; --fw-brand: 700; --track-brand: -0.01em;
+  --fs-tag: 12.5px; --track-tag: 0.10em;
+  --fs-chip: 13.5px; --fw-chip: 600; --track-chip: 0; --chip-transform: none;
+  --fs-pill: 13.5px; --fw-pill: 600; --track-pill: 0; --pill-transform: none;
+  --fs-ui: 13.5px;
+  --fs-ref: 13px; --track-ref: 0.08em;
+  --nav-gap: 2px;
+  --filter-justify: flex-start;
+  --focus-width: 3px; --focus-offset: 2px;
+  --motion-btn: 180ms; --ease-btn: ease-out; --lift-btn: 0px;
+  --motion-card: 240ms; --ease-card: cubic-bezier(0.2, 0, 0, 1); --lift-card: -6px;
+  --motion-reveal: 650ms; --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1); --reveal-rise: 20px;
+  --motion-menu: 280ms;
+  --motion-theme: 200ms;
+  --cross-ray: #b8922e;
+  --cross-fill: #f3d77c;
+  --player-ink: #F5EFE1;
+  --player-muted: #C8BFA9;
+}
+
+html[data-theme="revival"][data-mode="dark"] {
+  --bg: #0B0B0C; --surface: #151517; --raised: #1F1F22;
+  --text: #F4F2EE; --muted: #B9B6B0; --accent: #E4572E; --on-accent: #0B0B0C;
+  --accent-text: #FF7A52; --gold: #D9A441;
+  --link: #F2B33D; --line: #333336; --line-soft: #26262A;
+  --nav-bg: rgba(11,11,12,0.82);
+  --tile: #F4F2EE; --tile-ink: #141416;
+  --shadow: 0 20px 50px rgba(0,0,0,0.6);
+  --focus: #F2B33D;
+  --heading: #F4F2EE; --kicker: #FF7A52; --hero-title: #F4F2EE; --hero-eye: #D9A441;
+  --god-word: #D9A441; --god-style: italic;
+  --header-line: #26262A;
+  --nav-active: #F4F2EE; --nav-active-line: transparent;
+  --prayer-bg: #E4572E; --prayer-ink: #0B0B0C;
+  --toggle-bg: transparent; --toggle-border: transparent; --toggle-ink: #F4F2EE;
+  --btn-primary-bg: #E4572E;
+  --btn-secondary-bg: #151517; --btn-secondary-line: #333336;
+  --btn-glow: none;
+  --hero-bg: radial-gradient(120% 90% at 80% 10%, rgba(228,87,46,0.28), transparent 55%), radial-gradient(90% 80% at 10% 100%, rgba(217,164,65,0.22), transparent 60%), #0B0B0C;
+  --videos-bg: radial-gradient(80% 60% at 50% 0%, rgba(228,87,46,0.16), transparent 70%);
+  --player-stage: linear-gradient(135deg, #2a1a14, #0b0a08);
+  --chip-bg: transparent; --chip-on-bg: #F4F2EE; --chip-on-ink: #0B0B0C;
+  --pill-bg: #1F1F22; --give-bg: #E4572E; --give-ink: #0B0B0C;
+  --card-title: #F4F2EE; --card-body: #B9B6B0; --tag: #D9A441;
+  --card-hover-line: #E4572E;
+  --brand-accent: #F4F2EE;
+  --band: linear-gradient(120deg, #2a1a14, #151517 60%, #2b2414);
+}
+
+html[data-theme="revival"][data-mode="light"] {
+  --bg: #FAF8F5; --surface: #FFFFFF; --raised: #F0ECE6;
+  --text: #141416; --muted: #55524D; --accent: #B23A18; --on-accent: #FFFFFF;
+  --accent-text: #B23A18; --gold: #7A5A12;
+  --link: #8A4B00; --line: #DCD6CC; --line-soft: #E8E3DB;
+  --nav-bg: rgba(250,248,245,0.88);
+  --tile: #FFFFFF; --tile-ink: #141416;
+  --shadow: 0 14px 36px rgba(20,20,22,0.10);
+  --focus: #B23A18;
+  --heading: #141416; --kicker: #B23A18; --hero-title: #141416; --hero-eye: #7A5A12;
+  --god-word: #7A5A12; --god-style: italic;
+  --header-line: #E8E3DB;
+  --nav-active: #141416; --nav-active-line: transparent;
+  --prayer-bg: #B23A18; --prayer-ink: #FFFFFF;
+  --toggle-bg: transparent; --toggle-border: transparent; --toggle-ink: #141416;
+  --btn-primary-bg: #B23A18;
+  --btn-secondary-bg: #FFFFFF; --btn-secondary-line: #DCD6CC;
+  --btn-glow: none;
+  --hero-bg: radial-gradient(120% 90% at 80% 10%, rgba(178,58,24,0.16), transparent 55%), radial-gradient(90% 80% at 10% 100%, rgba(122,90,18,0.14), transparent 60%), #FAF8F5;
+  --videos-bg: radial-gradient(80% 60% at 50% 0%, rgba(178,58,24,0.08), transparent 70%);
+  --player-stage: linear-gradient(135deg, #2a1a14, #0b0a08);
+  --chip-bg: transparent; --chip-on-bg: #141416; --chip-on-ink: #FAF8F5;
+  --pill-bg: #F0ECE6; --give-bg: #B23A18; --give-ink: #FFFFFF;
+  --card-title: #141416; --card-body: #55524D; --tag: #7A5A12;
+  --card-hover-line: #B23A18;
+  --brand-accent: #141416;
+  --band: linear-gradient(120deg, #F6E3DA, #FFFFFF 60%, #F3EAD4);
+}
+
+html[data-theme="revival"] .nav-links {
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--raised);
+  border: 1px solid var(--line-soft);
+}
+html[data-theme="revival"] .nav-links a {
+  padding: 8px 11px;
+  border-radius: 999px;
+  border-bottom: 0;
+}
+html[data-theme="revival"] .nav-links a[aria-current="true"] {
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+}
+html[data-theme="revival"] .hero-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+  text-align: left;
+  min-height: 600px;
+}
+html[data-theme="revival"] .hero-clip { display: block; }
+html[data-theme="revival"] .hero-rule { display: none; }
+html[data-theme="revival"] .hero-actions,
+html[data-theme="revival"] .hero-links { justify-content: flex-start; }
+html[data-theme="revival"] .hero-links { display: none; }
+html[data-theme="revival"] .hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: min(var(--container), calc(100% - (var(--pad-x) * 2)));
+  margin: 0 auto;
+  padding-bottom: 8px;
+}
+html[data-theme="revival"] .hero-verse { margin-left: 0; max-width: 560px; color: var(--muted); }
+html[data-theme="revival"] .hero-verse .ref { display: inline; margin-left: 8px; color: var(--gold); }
+html[data-theme="revival"] .hero-clip-frame {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  transform: rotate(1.2deg);
+}
+html[data-theme="revival"] .hero-clip-caption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+html[data-theme="revival"] .section-head { text-align: left; }
+html[data-theme="revival"] .section-sub { text-align: left; margin-left: 0; }
+html[data-theme="revival"] .group-rule { display: none; }
+html[data-theme="revival"] .group-title::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--accent);
+  margin-right: 12px;
+}
+html[data-theme="revival"] .disciple-card { padding: 0; }
+html[data-theme="revival"] .disciple-band {
+  display: block;
+  height: 120px;
+  background: var(--band);
+  position: relative;
+}
+html[data-theme="revival"] .disciple-logo {
+  position: absolute;
+  left: 24px;
+  top: 94px;
+  bottom: auto;
+  margin: 0;
+  border: 3px solid var(--surface);
+  z-index: 1;
+}
+html[data-theme="revival"] .disciple-logo.wide {
+  top: 78px;
+  max-width: 180px;
+}
+html[data-theme="revival"] .disciple-card-body { padding: 40px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+html[data-theme="revival"] .videos-section .section-head { text-align: center; }
+html[data-theme="revival"] .video-layout { max-width: 920px; margin: 0 auto; }
+html[data-theme="revival"] .btn-primary:hover { transform: scale(1.02); filter: brightness(1.08); }
+
+.chip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-chip);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+/* Gold card header row */
+html[data-theme="illuminated"] .disciple-card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+html[data-theme="illuminated"] .disciple-logo { margin-bottom: 0; }
+html[data-theme="parchment"] .disciple-card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+@media (min-width: 761px) {
+  .disciple-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .disciple-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  html[data-theme="illuminated"] .video-layout { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+}
+
+@media (max-width: 1180px) {
+  .nav-drawer { display: none; }
+  .header-desktop-only { display: none; }
+  .nav-toggle { display: grid; }
+  .header-tools .theme-select { display: none; }
+  .site-header.menu-open .nav-drawer {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 8px 16px 20px;
+    max-height: calc(100vh - var(--header-h));
+    overflow: auto;
+  }
+  html[data-theme="revival"] .site-header.menu-open .nav-drawer { background: var(--bg); }
+  .site-header.menu-open .nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    border-radius: 0;
+  }
+  .site-header.menu-open .nav-links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 52px;
+    border-bottom: 1px solid var(--line-soft);
+    border-radius: 0;
+    padding: 0;
+    color: var(--text);
+    background: transparent;
+    box-shadow: none;
+    white-space: normal;
+  }
+  .site-header.menu-open .menu-extras {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 16px;
+  }
+  .menu-extras .theme-select { display: block; max-width: none; width: 100%; min-height: 44px; }
+  .menu-actions { display: flex; flex-direction: column; gap: 10px; }
+  .menu-actions .btn { flex: 1; width: 100%; }
+}
+
+@media (max-width: 760px) {
+  html[data-theme="illuminated"],
+  html[data-theme="parchment"],
+  html[data-theme="revival"] {
+    --pad-x: 16px;
+    --header-h: 60px;
+    --brand-mark: 30px;
+  }
+  html[data-theme="illuminated"] {
+    --section-y: 56px; --hero-y: 48px; --hero-yb: 40px; --card-gap: 16px; --card-pad: 20px;
+    --fs-display: 42px; --fs-h2: 32px; --fs-h3: 17px; --fs-h4: 18px;
+    --fs-verse: 20px; --fs-body: 17px; --fs-card: 17px; --fs-lead: 18px;
+    --fs-hero-eye: 11px; --fs-btn: 13px; --fs-brand: 13px; --fs-nav: 15px;
+  }
+  html[data-theme="parchment"] {
+    --section-y: 64px; --hero-y: 40px; --hero-yb: 36px; --card-gap: 14px; --card-pad: 18px;
+    --fs-display: 52px; --fs-h2: 44px; --fs-h3: 26px; --fs-h4: 24px;
+    --fs-verse: 26px; --fs-verse-panel: 26px; --fs-quote: 64px;
+    --fs-body: 17px; --fs-card: 16px; --fs-lead: 17px; --fs-brand: 18px; --fs-btn: 16px;
+  }
+  html[data-theme="revival"] {
+    --section-y: 60px; --hero-y: 44px; --hero-yb: 32px; --card-gap: 14px; --card-pad: 18px;
+    --fs-display: 54px; --fs-h2: 44px; --fs-h3: 18px; --fs-h4: 26px;
+    --fs-verse: 19px; --fs-body: 16px; --fs-card: 15.5px; --fs-lead: 15px;
+    --fs-brand: 13px; --fs-btn: 15px; --radius-player: 16px;
+  }
+  .brand { max-width: calc(100% - 120px); }
+  .prayer-btn.header-desktop-only { display: none; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; }
+  html[data-theme="parchment"] .hero-layout,
+  html[data-theme="revival"] .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    min-height: 0;
+  }
+  html[data-theme="revival"] .hero-clip-frame { transform: none; }
+  html[data-theme="revival"] .disciple-band { height: 96px; }
+  html[data-theme="revival"] .disciple-logo { left: 18px; top: 70px; }
+  html[data-theme="revival"] .disciple-card-body { padding: 38px 18px 18px; }
+  html[data-theme="parchment"] .video-layout,
+  html[data-theme="illuminated"] .video-layout { grid-template-columns: 1fr; }
+  html[data-theme="parchment"] .site-header.menu-open .nav-links a {
+    min-height: 54px;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+  }
+  html[data-theme="revival"] .site-header.menu-open .nav-links a {
+    min-height: 56px;
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .btn:hover, .disciple-card:hover, .step:hover, .belief-card:hover, .disciple-links a:hover {
+    transform: none;
+  }
+  html[data-theme="revival"] .hero-clip-frame { transform: none; }
+}
+
     </style>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0b'/%3E%3Crect x='14.5' y='5' width='3' height='22' rx='1' fill='%23f3d77c'/%3E%3Crect x='9' y='12' width='14' height='3' rx='1' fill='%23f3d77c'/%3E%3C/svg%3E" />
 </head>
 <body>
-    <div class="rays" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
-        <nav class="nav">
+    <header class="site-header" id="site-header">
+        <nav class="nav" aria-label="Primary">
             <a href="#top" class="brand">
                 <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-                    <g transform="translate(20,18)" fill="#b8922e">
+                    <g transform="translate(20,18)" fill="var(--cross-ray)">
                         <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(0)" />
                         <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(30)" />
                         <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(60)" />
@@ -362,53 +1584,116 @@
                         <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(300)" />
                         <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(330)" />
                     </g>
-                    <rect x="17.5" y="6" width="5" height="24" rx="1.5" fill="#f3d77c" />
-                    <rect x="11" y="14" width="18" height="5" rx="1.5" fill="#f3d77c" />
+                    <rect x="17.5" y="6" width="5" height="24" rx="1.5" fill="var(--cross-fill)" />
+                    <rect x="11" y="14" width="18" height="5" rx="1.5" fill="var(--cross-fill)" />
                 </svg>
-                <span class="brand-name">All Glory to God Ministries</span>
+                <span class="brand-name">All Glory to God <span class="brand-accent">Ministries</span></span>
             </a>
-            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
-            <ul class="nav-links">
-                <li><a href="#message">The Message</a></li>
-                <li><a href="#salvation">Steps to Salvation</a></li>
-                <li><a href="#beliefs">What We Believe</a></li>
-                <li><a href="#discipleship">Discipleship</a></li>
-                <li><a href="#connect">Connect</a></li>
-            </ul>
+            <div class="nav-drawer" id="nav-drawer">
+                <ul class="nav-links" id="primary-nav">
+                    <li><a href="#good-person-test">Good Person Test</a></li>
+                    <li><a href="#gospel">The Gospel</a></li>
+                    <li><a href="#salvation">Salvation</a></li>
+                    <li><a href="#beliefs">What We Believe</a></li>
+                    <li><a href="#videos">Videos</a></li>
+                    <li><a href="#discipleship">Discipleship</a></li>
+                    <li><a href="#connect">Connect</a></li>
+                </ul>
+                <div class="menu-extras" id="menu-extras">
+                    <label for="theme-select-mobile">Design direction</label>
+                    <select class="theme-select" id="theme-select-mobile" aria-label="Design direction">
+                        <option value="illuminated">Illuminated Gold</option>
+                        <option value="parchment">Parchment &amp; Plum</option>
+                        <option value="revival">Revival Stage</option>
+                    </select>
+                    <div class="menu-actions">
+                        <a class="btn btn-primary" href="#salvation">How to Be Saved</a>
+                        <a class="btn btn-secondary" href="https://www.dhttraining.com/healing" target="_blank" rel="noopener">Prayer Request<span class="visually-hidden"> (opens in a new tab)</span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="header-tools">
+                <label class="visually-hidden" for="theme-select">Design direction</label>
+                <select class="theme-select" id="theme-select" aria-label="Design direction">
+                    <option value="illuminated">Illuminated Gold</option>
+                    <option value="parchment">Parchment &amp; Plum</option>
+                    <option value="revival">Revival Stage</option>
+                </select>
+                <button type="button" class="mode-toggle" id="mode-toggle" aria-pressed="true" aria-label="Switch to light mode">
+                    <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                </button>
+                <a class="prayer-btn header-desktop-only" href="https://www.dhttraining.com/healing" target="_blank" rel="noopener">Prayer Request<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+                    <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+            </div>
         </nav>
     </header>
 
+    <main id="main">
     <section id="top" class="hero">
-        <div class="hero-inner">
-            <p class="hero-eyebrow"> To God Alone Be the Glory</p>
-            <h1 class="hero-title">All Glory to God<br />Ministries</h1>
-            <p class="hero-verse">
-                &ldquo;For God so loved the world, that he gave his only begotten Son, that
-                whosoever believeth in him should not perish, but have everlasting life.&rdquo;
-                <span class="ref">— John 3:16</span>
-            </p>
-            <div class="hero-actions">
-                <a href="#salvation" class="btn btn-clear">How to Be Saved</a>
-                <a href="#message" class="btn btn-clear">Read the Good News</a>
-                <a href="https://www.dhttraining.com/healing" class="btn btn-primary">Submit Prayer Request</a> 
-                <a href="https://www.youtube.com/watch?v=ESHZ0tQoO5I&t=2806s" class="btn btn-clear">Receive the Baptism of the Holy Spirit</a>
-                <a href="https://www.youtube.com/watch?v=RzdcdUFLoQ0&amp;t=4450s" class="btn btn-clear">I NEED Healing/Deliverance!!!</a>
+        <div class="hero-layout">
+            <div class="hero-copy">
+                <p class="hero-eyebrow">To God Alone Be the Glory</p>
+                <h1 class="hero-title">All Glory to <span class="god-word">God</span><br class="hero-break" /> Ministries</h1>
+                <p class="hero-lead">The good news of salvation through Jesus Christ. Learn the steps to be saved and follow our ministry.</p>
+                <hr class="hero-rule" />
+                <p class="hero-verse">
+                    &ldquo;For God so loved the world, that he gave his only begotten Son, that
+                    whosoever believeth in him should not perish, but have everlasting life.&rdquo;
+                    <span class="ref">— John 3:16</span>
+                </p>
+                <div class="hero-actions">
+                    <a href="#salvation" class="btn btn-primary">How to Be Saved</a>
+                    <a href="#videos" class="btn btn-secondary">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                        Watch Videos
+                    </a>
+                </div>
+                <div class="hero-links">
+                    <a href="#gospel">Read the Good News</a>
+                    <a href="https://www.youtube.com/watch?v=ESHZ0tQoO5I&amp;t=2806s" target="_blank" rel="noopener">Receive the Baptism of the Holy Spirit<span class="visually-hidden"> (opens YouTube in a new tab)</span></a>
+                    <a href="https://www.youtube.com/watch?v=RzdcdUFLoQ0&amp;t=4450s" target="_blank" rel="noopener">I Need Healing / Deliverance<span class="visually-hidden"> (opens YouTube in a new tab)</span></a>
+                </div>
+            </div>
+            <aside class="hero-verse-panel verse-panel" aria-label="John 3:16">
+                <div class="verse-mark" aria-hidden="true">“</div>
+                <blockquote>
+                    For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.
+                </blockquote>
+                <div class="ref">— John 3:16</div>
+            </aside>
+            <div class="hero-clip" id="hero-clip">
+                <div class="hero-clip-frame">
+                    <div class="hero-clip-stage" id="hero-clip-stage">
+                        <div>
+                            <h3>Videos coming soon</h3>
+                            <p>A featured message will play here on this site. Clips are not published yet.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-clip-caption">
+                    <span>Featured clip</span>
+                    <span>Plays on this site</span>
+                </div>
             </div>
         </div>
-        <div class="scroll-cue" aria-hidden="true">⌄</div>
+        <div class="hero-chips">
+            <a class="chip-link" href="#gospel">Read the Good News</a>
+            <a class="chip-link" href="https://www.youtube.com/watch?v=ESHZ0tQoO5I&amp;t=2806s" target="_blank" rel="noopener">Receive the Baptism of the Holy Spirit<span class="visually-hidden"> (opens YouTube in a new tab)</span></a>
+            <a class="chip-link" href="https://www.youtube.com/watch?v=RzdcdUFLoQ0&amp;t=4450s" target="_blank" rel="noopener">I Need Healing / Deliverance<span class="visually-hidden"> (opens YouTube in a new tab)</span></a>
+            <a class="chip-link" href="https://www.dhttraining.com/healing" target="_blank" rel="noopener">Submit Prayer Request<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </div>
     </section>
 
-    <!-- The Main Message — Good Person Test is now interactive -->
-    <section id="goodpersonquestionaire" class="message section">
+    <section id="good-person-test" class="message section">
         <div class="container">
             <div class="section-head">
-                <span class="ornament">✦</span>
+                <p class="section-kicker">Start here</p>
                 <h2>Good Person Test</h2>
-                <span class="ornament">✦</span>
             </div>
-
             <div class="scripture-card reveal" id="quizContainer">
     <!-- Q0: Are you a good person? -->
     <div id="q0" class="quiz-question">
@@ -461,7 +1746,7 @@
         <p>If today was your last day, would you be found innocent or guilty of keeping God’s commandments?</p>
         <button class="quiz-btn" onclick="judgment('Innocent')">Innocent</button>
         <button class="quiz-btn" onclick="judgment('Guilty')">Guilty</button>
-        <div id="innocentReminder" class="hidden" style="margin-top:1rem; color:var(--gold-bright);">
+        <div id="innocentReminder" class="hidden" style="margin-top:1rem; color:var(--heading);">
             <p><strong>Reminder:</strong> You previously answered “Yes” to one or more of the questions above. By your own admission you have broken God’s law, which means the verdict is <strong>Guilty</strong>.</p>
             <button class="quiz-btn" onclick="nextSection('deathSection', 'concernSection')">Continue</button>
         </div>
@@ -489,16 +1774,16 @@
         <p class="scripture">In the Bible, Jesus says: “If anyone is ashamed of Me and My words, the Son of Man will be ashamed of him when He comes in His glory and in the glory of the Father and of the holy angels.” <span class="ref">— Luke 9:26 (BSB)</span></p>
         <p class="source">Berean Study Bible (BSB Publishing, LLC, 2021), Lk 9:26.</p>
     </div>
-</div>
-</section>
-
-<section id="message" class="message section"></section>
-            <div class="section-head">
-                <span class="ornament">✦</span>
-                <h2>The Gospel (Good News)</h2>
-                <span class="ornament">✦</span>
             </div>
-            
+        </div>
+    </section>
+
+    <section id="gospel" class="message section">
+        <div class="container">
+            <div class="section-head">
+                <p class="section-kicker">The Message</p>
+                <h2>The Gospel (Good News)</h2>
+            </div>
             <div class="scripture-card reveal">
                 <p class="lead">
                     <span class="dropcap">G</span>od created man: Adam and then God created his wife Eve.
@@ -525,16 +1810,12 @@
         </div>
     </section>
 
-    <!-- Healing Questionaire -->
-
-    <!-- Evidence -->
-<section id="salvation" class="salvation section">
-    <div class="container">
-        <div class="section-head">
-            <span class="ornament">✦</span>
-            <h2>Evidence</h2>
-            <span class="ornament">✦</span>
-        </div>
+    <section id="evidence" class="salvation section">
+        <div class="container">
+            <div class="section-head">
+                <p class="section-kicker">The Gospel</p>
+                <h2>Evidence</h2>
+            </div>
         <p class="section-sub">How do you know all this is real?</p>
 
         <ol class="steps">
@@ -593,16 +1874,14 @@
                 <span class="step-ref">1 Corinthians 12:8-10 · Acts of the Apostles · Contemporary ministry reports</span>
             </li>
         </ol>
-    </div>
-</section>
+        </div>
+    </section>
 
-    <!-- Steps to Salvation -->
     <section id="salvation" class="salvation section">
         <div class="container">
             <div class="section-head">
-                <span class="ornament">✦</span>
+                <p class="section-kicker">Salvation</p>
                 <h2>Steps to Salvation</h2>
-                <span class="ornament">✦</span>
             </div>
             <p class="section-sub">The way to a new life in Christ — wherever you are, you can come to Him today.</p>
 
@@ -627,15 +1906,17 @@
                 </li>
             </ol>
 
-            <!-- What to do after Salvation -->
-            <section id="aftersalvation" class="salvation section">
-                <div class="container">
-                    <div class="section-head">
-                        <span class="ornament">✦</span>
-                        <h2>What to do After Salvation</h2>
-                        <span class="ornament">✦</span>
-                    </div>
-                    <p class="section-sub">"Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new." 2 Corinthians 5:17</p>
+
+        </div>
+    </section>
+
+    <section id="after-salvation" class="salvation section">
+        <div class="container">
+            <div class="section-head">
+                <p class="section-kicker">Salvation</p>
+                <h2>What to do After Salvation</h2>
+            </div>
+            <p class="section-sub">"Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new." 2 Corinthians 5:17</p>
 
                     <ol class="steps">
                         <li class="step reveal">
@@ -671,17 +1952,15 @@
                         </p>
                         <p class="prayer-note">If you prayed this prayer today, welcome to the family of God. We would love to hear from you — reach out through any of our channels below.</p>
                     </div>
-                </div>
-            </section>
+        </div>
+    </section>
 
-            <!-- What We Believe / Statement of Faith -->
-            <section id="beliefs" class="beliefs section">
-                <div class="container">
-                    <div class="section-head">
-                        <span class="ornament">✦</span>
-                        <h2>What We Believe</h2>
-                        <span class="ornament">✦</span>
-                    </div>
+    <section id="beliefs" class="beliefs section">
+        <div class="container">
+            <div class="section-head">
+                <p class="section-kicker">Statement of Faith</p>
+                <h2>What We Believe</h2>
+            </div>
                     <p class="section-sub">Our Statement of Faith — the foundation of all we teach and live by.</p>
 
                     <div class="belief-grid">
@@ -800,30 +2079,73 @@
                             <span class="belief-ref">2 Peter 3:13 · Revelation 21:1</span>
                         </article>
                     </div>
-                </div>
-            </section>
+        </div>
+    </section>
 
-            <!-- Discipleship Info / Recommended Followings -->
-            <section id="discipleship" class="discipleship section">
-                <div class="container">
-                    <div class="section-head">
-                        <span class="ornament">✦</span>
-                        <h2>Discipleship</h2>
-                        <span class="ornament">✦</span>
+    <section id="videos" class="videos-section section">
+        <div class="container">
+            <div class="section-head">
+                <p class="section-kicker">Watch here on this site</p>
+                <h2>Videos</h2>
+                <p class="section-sub">Messages from All Glory to God Ministries, played right here — no trip to YouTube.</p>
+            </div>
+            <div class="video-layout" id="video-layout">
+                <div>
+                    <div class="video-empty" id="video-empty">
+                        <div class="video-empty-stage">
+                            <div>
+                                <h3>Videos coming soon</h3>
+                                <p>Ministry clips will play here with captions. Nothing is published yet, so there is no sample video.</p>
+                            </div>
+                        </div>
                     </div>
-                    <p class="section-sub">
-                        Grow in the Word and be discipled. Here are ministries and voices we recommend following —
-                        preachers, teachers, evangelists, and revivalists edifying the body of Christ. I recommend looking into LifeTeams to meet a small group of people who go out and are doers of the Word: "But be ye doers of the word, and not hearers only, deceiving your own selves." James 1:22 JKV
-                    </p>
+                    <div class="video-frame" id="video-frame" hidden>
+                        <video class="video-player" id="site-video" controls playsinline preload="metadata" poster="">
+                            <source id="site-video-source" src="" type="video/mp4" />
+                            <track id="site-video-track" kind="captions" srclang="en" label="English" />
+                            Your browser does not support video. <a id="site-video-fallback" href="#videos">Download the video</a>.
+                        </video>
+                    </div>
+                    <div class="video-meta" id="video-meta" hidden>
+                        <h3 id="video-title"></h3>
+                        <p id="video-details"></p>
+                        <p id="video-description"></p>
+                        <div class="disciple-links">
+                            <a class="pill" id="video-transcript-link" href="#video-transcript">Transcript</a>
+                            <a class="pill" id="video-download" href="#videos">Download</a>
+                        </div>
+                    </div>
+                </div>
+                <aside class="video-side" id="video-side">
+                    <h3>More videos</h3>
+                    <p id="video-side-empty">The clip list is empty until videos are added. Each clip can include a source, poster, title, and captions file.</p>
+                    <div id="video-transcript" hidden>
+                        <h3>Transcript</h3>
+                        <p id="video-transcript-text"></p>
+                    </div>
+                    <ul class="clip-list" id="clip-list" hidden></ul>
+                </aside>
+            </div>
+        </div>
+    </section>
 
+    <section id="discipleship" class="discipleship section">
+        <div class="container">
+            <div class="section-head disc-intro">
+                <p class="section-kicker">Grow in the Word</p>
+                <h2>Discipleship</h2>
+            </div>
+            <p class="section-sub">
+                Grow in the Word and be discipled. Here are ministries and voices we recommend following —
+                preachers, teachers, evangelists, and revivalists edifying the body of Christ. I recommend looking into LifeTeams to meet a small group of people who go out and are doers of the Word: "But be ye doers of the word, and not hearers only, deceiving your own selves." James 1:22 KJV
+            </p>
+            <div class="filter-row" id="disciple-filters" role="toolbar" aria-label="Filter ministries by group"></div>
                     <!-- Divine Healing and LifeTeams-->
-                    <div class="disciple-group">
-                        <h3 class="group-title">Divine Healing & LifeTeams</h3>
-                        <div class="disciple-grid">
+                    <div class="disciple-group" data-group="Divine Healing & LifeTeams">
+                        <div class="group-head"><h3 class="group-title">Divine Healing & LifeTeams</h3><hr class="group-rule" /><span class="group-count"></span></div>
+                        <div class="disciple-grid cols-2">
                             <article class="disciple-card reveal">
-                                <span class="disciple-logo wide"><img src="https://www.jglm.org/wp-content/uploads/2016/04/jglm_header_16.png" alt="John G. Lake Ministries logo" loading="lazy" onerror="this.parentNode.classList.remove('wide');this.parentNode.classList.add('mono');this.parentNode.setAttribute('data-mono','JG');this.remove()" /></span>
-                                <h3>John G. Lake Ministries</h3>
-                                <p class="disciple-tag">Curry Blake · JGLM</p>
+                                <div class="disciple-band" aria-hidden="true"></div><div class="disciple-card-body"><div class="disciple-card-top"><span class="disciple-logo wide"><img src="https://www.jglm.org/wp-content/uploads/2016/04/jglm_header_16.png" alt="John G. Lake Ministries logo" loading="lazy" onerror="this.parentNode.classList.remove('wide');this.parentNode.classList.add('mono');this.parentNode.setAttribute('data-mono','JG');this.remove()" /></span><div><h3>John G. Lake Ministries</h3><p class="disciple-tag">Curry Blake · JGLM</p></div></div>
                                 <p>Led by Curry Blake, JGLM trains believers to be doers of the Word — equipping the body of Christ to walk in divine healing and continue the works of Jesus.</p>
                                 <p>Through <strong>LifeTeams</strong>, small, trained groups of believers come together to help one another mature in Christ and fulfill the Great Commission in their local communities.</p>
                                 <div class="disciple-links">
@@ -833,12 +2155,10 @@
                                     <a href="https://www.startlifeteams.com/" target="_blank" rel="noopener">Join LifeTeams</a>
                                     <a class="give" href="https://www.jglm.org/" target="_blank" rel="noopener">Give</a>
                                 </div>
-                            </article>
+                            </div></article>
                             <!-- Joel Crumpton !-->
                             <article class="disciple-card reveal">
-                                <span class="disciple-logo wide"><img src="https://yt3.googleusercontent.com/WHRauFFwNvUpg96XwKcZ0QIvDcErmMJsEDZiJUFXFRBXgPkW585Qe0A2fnu8V5itXHILeLot6A=s160-c-k-c0x00ffffff-no-rj" alt="Joel Crumpton Ministries" loading="lazy" onerror="this.parentNode.classList.remove('wide');this.parentNode.classList.add('mono');this.parentNode.setAttribute('data-mono','JC');this.remove()" /></span>
-                                <h3>Joel Crumpton Ministries</h3>
-                                <p class="disciple-tag">Joel Crumpton</p>
+                                <div class="disciple-band" aria-hidden="true"></div><div class="disciple-card-body"><div class="disciple-card-top"><span class="disciple-logo wide"><img src="https://yt3.googleusercontent.com/WHRauFFwNvUpg96XwKcZ0QIvDcErmMJsEDZiJUFXFRBXgPkW585Qe0A2fnu8V5itXHILeLot6A=s160-c-k-c0x00ffffff-no-rj" alt="Joel Crumpton Ministries" loading="lazy" onerror="this.parentNode.classList.remove('wide');this.parentNode.classList.add('mono');this.parentNode.setAttribute('data-mono','JC');this.remove()" /></span><div><h3>Joel Crumpton Ministries</h3><p class="disciple-tag">Joel Crumpton</p></div></div>
                                 <p>Joel Crumpton has spent decades pursuing one question: Why does the Bible promise power, but most believers never walk in it?
 After more than 25 years of seeing only occasional miracles, everything changed through a revelation from Scripture. What followed was not theory—but real demonstrations of God’s power in everyday life.
 
@@ -850,57 +2170,49 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
                                     <a href="https://www.youtube.com/@thatjoelguy1" target="_blank" rel="noopener">YouTube</a>
                                     <a class="give" href="https://subsplash.com/u/fireinternational/media/d/wt6dbg2-crumpton-joel-and-pat" target="_blank" rel="noopener">Give</a>
                                 </div>
-                            </article>
+                            </div></article>
                         </div>
                     </div>
 
                     <!-- Dominion & Deliverance -->
-                    <div class="disciple-group">
-                        <h3 class="group-title">Dominion &amp; Deliverance</h3>
-                        <div class="disciple-grid">
+                    <div class="disciple-group" data-group="Dominion & Deliverance">
+                        <div class="group-head"><h3 class="group-title">Dominion &amp; Deliverance</h3><hr class="group-rule" /><span class="group-count"></span></div>
+                        <div class="disciple-grid cols-2">
                            <!-- <article class="disciple-card reveal">
-                                <span class="disciple-logo" data-mono="LC"><img src="https://www.google.com/s2/favicons?domain=lionheartchurch.org&amp;sz=128" alt="Lionheart Church logo" loading="lazy" onerror="this.remove()" /></span>
-                                <h3>Lionheart Church</h3>
-                                <p class="disciple-tag">lionheartchurch.org</p>
+                                <div class="disciple-band" aria-hidden="true"></div><div class="disciple-card-body"><div class="disciple-card-top"><span class="disciple-logo" data-mono="LC"><img src="https://www.google.com/s2/favicons?domain=lionheartchurch.org&amp;sz=128" alt="Lionheart Church logo" loading="lazy" onerror="this.remove()" /></span><div><h3>Lionheart Church</h3><p class="disciple-tag">lionheartchurch.org</p></div></div>
                                 <p>A church family pursuing revival and discipleship — making disciples, restoring the broken, and equipping believers to live boldly for Jesus and reach their community.</p>
                                 <div class="disciple-links">
                                     <a href="https://lionheartchurch.org/" target="_blank" rel="noopener">Website</a>
                                     <a class="give" href="https://pushpay.com/g/lionheartchurch" target="_blank" rel="noopener">Give</a>
                                 </div>
-                            </article>
+                            </div></article>
 -->
                             <article class="disciple-card reveal">
-                                <span class="disciple-logo" data-mono="VS"><img src="https://www.google.com/s2/favicons?domain=pastorvlad.org&amp;sz=128" alt="Vlad Savchuk logo" loading="lazy" onerror="this.remove()" /></span>
-                                <h3>Vlad Savchuk</h3>
-                                <p class="disciple-tag">HungryGen</p>
+                                <div class="disciple-band" aria-hidden="true"></div><div class="disciple-card-body"><div class="disciple-card-top"><span class="disciple-logo" data-mono="VS"><img src="https://www.google.com/s2/favicons?domain=pastorvlad.org&amp;sz=128" alt="Vlad Savchuk logo" loading="lazy" onerror="this.remove()" /></span><div><h3>Vlad Savchuk</h3><p class="disciple-tag">HungryGen</p></div></div>
                                 <p>Lead pastor of HungryGen Church, Vlad Savchuk ministers in healing and deliverance and releases free resources, books, and teaching to equip believers worldwide.</p>
                                 <div class="disciple-links">
                                     <a href="https://pastorvlad.org/" target="_blank" rel="noopener">Website</a>
                                     <a href="https://hungrygen.com/" target="_blank" rel="noopener">Church</a>
                                     <a class="give" href="https://b.pastorvlad.org/donate/" target="_blank" rel="noopener">Give</a>
                                 </div>
-                            </article>
+                            </div></article>
                         </div>
                     </div>
 
                     <!-- Watchman & Prophetic -->
-                    <div class="disciple-group">
-                        <h3 class="group-title">Watchman &amp; Prophetic</h3>
-                        <div class="disciple-grid">
+                    <div class="disciple-group" data-group="Watchman & Prophetic">
+                        <div class="group-head"><h3 class="group-title">Watchman &amp; Prophetic</h3><hr class="group-rule" /><span class="group-count"></span></div>
+                        <div class="disciple-grid cols-2">
                             <article class="disciple-card reveal">
-                                <span class="disciple-logo" data-mono="BB"><img src="https://www.google.com/s2/favicons?domain=youtube.com&amp;sz=128" alt="Brandon Biggs YouTube logo" loading="lazy" onerror="this.remove()" /></span>
-                                <h3>Brandon Biggs</h3>
-                                <p class="disciple-tag">Last Days · LastDays247</p>
+                                <div class="disciple-band" aria-hidden="true"></div><div class="disciple-card-body"><div class="disciple-card-top"><span class="disciple-logo" data-mono="BB"><img src="https://www.google.com/s2/favicons?domain=youtube.com&amp;sz=128" alt="Brandon Biggs YouTube logo" loading="lazy" onerror="this.remove()" /></span><div><h3>Brandon Biggs</h3><p class="disciple-tag">Last Days · LastDays247</p></div></div>
                                 <p>Shares prophetic words, visions, and teaching on prayer and preparing for the days ahead — encouraging believers to draw near to Jesus and seek Him first.</p>
                                 <div class="disciple-links">
                                     <a href="https://www.youtube.com/&#64lastdays247" target="_blank" rel="noopener">YouTube</a>
                                 </div>
-                            </article>
+                            </div></article>
 
                             <article class="disciple-card reveal">
-                                <span class="disciple-logo" data-mono="RN"><img src="https://www.google.com/s2/favicons?domain=revivalnation.com&amp;sz=128" alt="Revival Nation logo" loading="lazy" onerror="this.remove()" /></span>
-                                <h3>Revival Nation</h3>
-                                <p class="disciple-tag">Bishop Alan DiDio · Revival Nation Church</p>
+                                <div class="disciple-band" aria-hidden="true"></div><div class="disciple-card-body"><div class="disciple-card-top"><span class="disciple-logo" data-mono="RN"><img src="https://www.google.com/s2/favicons?domain=revivalnation.com&amp;sz=128" alt="Revival Nation logo" loading="lazy" onerror="this.remove()" /></span><div><h3>Revival Nation</h3><p class="disciple-tag">Bishop Alan DiDio · Revival Nation Church</p></div></div>
                                 <p>Revival Nation (formerly Encounter Today) is an outreach of Encounter Ministries and Revival Nation Church, based in North Carolina with Bishop Alan DiDio. Weekly interviews and prophetic teaching focused on equipping believers and building faith.</p>
                                 <div class="disciple-links">
                                     <a href="https://revivalnation.com/" target="_blank" rel="noopener">Website</a>
@@ -910,18 +2222,16 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
                                     <a href="https://instagram.com/alandidio/" target="_blank" rel="noopener">Instagram</a>
                                     <a class="give" href="https://revivalnation.com/give/" target="_blank" rel="noopener">Give</a>
                                 </div>
-                            </article>
+                            </div></article>
                         </div>
                     </div>
 
                     <!-- Evangelism -->
-                    <div class="disciple-group">
-                        <h3 class="group-title">Evangelism</h3>
-                        <div class="disciple-grid">
+                    <div class="disciple-group" data-group="Evangelism">
+                        <div class="group-head"><h3 class="group-title">Evangelism</h3><hr class="group-rule" /><span class="group-count"></span></div>
+                        <div class="disciple-grid cols-3">
                             <article class="disciple-card reveal">
-                                <span class="disciple-logo"><img src="https://images.squarespace-cdn.com/content/v1/6235fe2e2792092e671692bc/5bd982e6-f337-4731-aa5e-b7b5fde75f8f/rroc+logo-2.png?format=300w" alt="Remnant Revival Outreach Center logo" loading="lazy" onerror="this.parentNode.classList.add('mono');this.parentNode.setAttribute('data-mono','RR');this.remove()" /></span>
-                                <h3>Remnant Revival Outreach Center</h3>
-                                <p class="disciple-tag">RROC · Orlando, FL</p>
+                                <div class="disciple-band" aria-hidden="true"></div><div class="disciple-card-body"><div class="disciple-card-top"><span class="disciple-logo"><img src="https://images.squarespace-cdn.com/content/v1/6235fe2e2792092e671692bc/5bd982e6-f337-4731-aa5e-b7b5fde75f8f/rroc+logo-2.png?format=300w" alt="Remnant Revival Outreach Center logo" loading="lazy" onerror="this.parentNode.classList.add('mono');this.parentNode.setAttribute('data-mono','RR');this.remove()" /></span><div><h3>Remnant Revival Outreach Center</h3><p class="disciple-tag">RROC · Orlando, FL</p></div></div>
                                 <p>A church family and global digital community taking the Gospel to the streets through bold evangelism and Spirit-led ministry, training believers in holiness and the gifts of the Spirit.</p>
                                 <div class="disciple-links">
                                     <a href="https://www.therrocfamily.org/" target="_blank" rel="noopener">Website</a>
@@ -929,12 +2239,10 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
                                     <a href="https://www.youtube.com/@LetsChopItUpRichPodcast" target="_blank" rel="noopener">Let's Chop It Up Rich! Podcast </a>
                                     <a href="https://www.youtube.com/@RROC-International" target="_blank" rel="noopener">RROC International</a>
                                 </div>
-                            </article>
+                            </div></article>
 
                             <article class="disciple-card reveal">
-                                <span class="disciple-logo" data-mono="ME"><img src="https://yt3.googleusercontent.com/LZBPpxTZtm2UA2Pth4zTomqx_yqQYWWwzLkE5mqY9kfL097qAfJ0aB53TbvYL7kzVFB9Isvbdg=s160-c-k-c0x00ffffff-no-rj" alt="Mario Esparza logo" loading="lazy" onerror="this.remove()" /></span>
-                                <h3>Mario Esparza</h3>
-                                <p class="disciple-tag">MarioEsparza1</p>
+                                <div class="disciple-band" aria-hidden="true"></div><div class="disciple-card-body"><div class="disciple-card-top"><span class="disciple-logo" data-mono="ME"><img src="https://yt3.googleusercontent.com/LZBPpxTZtm2UA2Pth4zTomqx_yqQYWWwzLkE5mqY9kfL097qAfJ0aB53TbvYL7kzVFB9Isvbdg=s160-c-k-c0x00ffffff-no-rj" alt="Mario Esparza logo" loading="lazy" onerror="this.remove()" /></span><div><h3>Mario Esparza</h3><p class="disciple-tag">MarioEsparza1</p></div></div>
                                 <p>An evangelist and minister of the Gospel. A man of God reaching people with the Gospel, laying hands on the sick, and deliverance out and about in the public. Mario has a documentary out about Santa Muerta as he asks them questions about what they believe and leads some of them into prayer and deliverance. A powerful must watch documentary!!! </p>
                                 <div class="disciple-links">
                                     <a href="https://marioesparzajr.com/" target="_blank" rel="noopener">Website</a>
@@ -942,309 +2250,514 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
                                     <a href="https://www.youtube.com/watch?v=SzaMW0zr2OU" target="_blank" rel="noopener">Documentary</a>
                                     <a class="give" href="https://www.youtube.com/redirect?event=video_description&redir_token=QUZZTVljRVhzb0tfbG5URk5kV0piU0V3bkFmRXxBTl9pYzRmT3E0eWJ3bTVOV0VQYTFKMFZfZVNRdmdIWDFpY0FoRlZtY2ZSVWdtakZ4dGkzS19UMTZfRW90RlFMRFNOdFZSUjE5cll2b0h2S2N2cWt2TWh6eXdTRXFLdGFZaVk2&q=https%3A%2F%2Fwww.marioesparzajr.com%2Fgive&v=C1zeC6HMtcs" target="_blank" rel="noopener">Give</a>
                                 </div>
-                            </article>
+                            </div></article>
 
 
                             <article class="disciple-card reveal">
-                                <span class="disciple-logo" data-mono="NB"><img src="https://www.google.com/s2/favicons?domain=nicholasbowling.com&amp;sz=128" alt="Nicholas Bowling logo" loading="lazy" onerror="this.remove()" /></span>
-                                <h3>Nicholas Bowling</h3>
-                                <p class="disciple-tag">Nicholas Bowling Ministries</p>
+                                <div class="disciple-band" aria-hidden="true"></div><div class="disciple-card-body"><div class="disciple-card-top"><span class="disciple-logo" data-mono="NB"><img src="https://www.google.com/s2/favicons?domain=nicholasbowling.com&amp;sz=128" alt="Nicholas Bowling logo" loading="lazy" onerror="this.remove()" /></span><div><h3>Nicholas Bowling</h3><p class="disciple-tag">Nicholas Bowling Ministries</p></div></div>
                                 <p>An evangelist sharing the love of Jesus through street preaching and bold Gospel teaching across the United States, calling believers to walk as Jesus walked.</p>
                                 <div class="disciple-links">
                                     <a href="https://www.nicholasbowling.com/" target="_blank" rel="noopener">Website</a>
                                     <a href="https://www.youtube.com/&#64NicholasBowling" target="_blank" rel="noopener">YouTube</a>
                                     <a class="give" href="https://www.nicholasbowling.com/waystogive" target="_blank" rel="noopener">Give</a>
                                 </div>
-                            </article>
+                            </div></article>
 
                             <article class="disciple-card reveal">
-                                <span class="disciple-logo" data-mono="BC"><img src="https://www.google.com/s2/favicons?domain=brycecrawford.org&amp;sz=128" alt="Bryce Crawford Podcast logo" loading="lazy" onerror="this.remove()" /></span>
-                                <h3>Bryce Crawford Podcast</h3>
-                                <p class="disciple-tag">Bryce Crawford</p>
+                                <div class="disciple-band" aria-hidden="true"></div><div class="disciple-card-body"><div class="disciple-card-top"><span class="disciple-logo" data-mono="BC"><img src="https://www.google.com/s2/favicons?domain=brycecrawford.org&amp;sz=128" alt="Bryce Crawford Podcast logo" loading="lazy" onerror="this.remove()" /></span><div><h3>Bryce Crawford Podcast</h3><p class="disciple-tag">Bryce Crawford</p></div></div>
                                 <p>A Gen-Z evangelist preaching the Gospel in the streets and online; his podcast tackles the major topics facing Christianity and the culture today.</p>
                                 <div class="disciple-links">
                                     <a href="https://brycecrawford.org/" target="_blank" rel="noopener">Website</a>
                                     <a href="https://www.youtube.com/&#64BryceCrawfordPodcast" target="_blank" rel="noopener">YouTube</a>
                                     <a class="give" href="https://brycecrawford.org/" target="_blank" rel="noopener">Give</a>
                                 </div>
-                            </article>
+                            </div></article>
                         </div>
                     </div>
 
                     <!-- Testimonies, Near-Death Experiences & Podcasts -->
-                    <div class="disciple-group">
-                        <h3 class="group-title">Testimonies, Near-Death Experiences &amp; Podcasts</h3>
-                        <div class="disciple-grid">
+                    <div class="disciple-group" data-group="Testimonies, Near-Death Experiences & Podcasts">
+                        <div class="group-head"><h3 class="group-title">Testimonies, Near-Death Experiences &amp; Podcasts</h3><hr class="group-rule" /><span class="group-count"></span></div>
+                        <div class="disciple-grid cols-3">
                             <article class="disciple-card reveal">
-                                <span class="disciple-logo" data-mono="DL"><img src="https://www.google.com/s2/favicons?domain=kapchatfield.com&amp;sz=128" alt="Directed Life logo" loading="lazy" onerror="this.remove()" /></span>
-                                <h3>Directed Life</h3>
-                                <p class="disciple-tag">Kap Chatfield</p>
+                                <div class="disciple-band" aria-hidden="true"></div><div class="disciple-card-body"><div class="disciple-card-top"><span class="disciple-logo" data-mono="DL"><img src="https://www.google.com/s2/favicons?domain=kapchatfield.com&amp;sz=128" alt="Directed Life logo" loading="lazy" onerror="this.remove()" /></span><div><h3>Directed Life</h3><p class="disciple-tag">Kap Chatfield</p></div></div>
                                 <p>A podcast and ministry exploring faith, culture, and calling from a Kingdom perspective — equipping this generation to find, fund, and fulfill their God-given purpose.</p>
                                 <div class="disciple-links">
                                     <a href="https://www.kapchatfield.com/" target="_blank" rel="noopener">Website</a>
                                     <a href="https://www.youtube.com/&#64directedlifepodcast" target="_blank" rel="noopener">YouTube</a>
                                     <a class="give" href="https://www.kapchatfield.com/give" target="_blank" rel="noopener">Give</a>
                                 </div>
-                            </article>
+                            </div></article>
 
                             <article class="disciple-card reveal">
-                                <span class="disciple-logo" data-mono="WT"><img src="https://www.google.com/s2/favicons?domain=youtube.com&amp;sz=128" alt="We Need To Talk YouTube logo" loading="lazy" onerror="this.remove()" /></span>
-                                <h3>We Need To Talk</h3>
-                                <p class="disciple-tag">Podcast</p>
+                                <div class="disciple-band" aria-hidden="true"></div><div class="disciple-card-body"><div class="disciple-card-top"><span class="disciple-logo" data-mono="WT"><img src="https://www.google.com/s2/favicons?domain=youtube.com&amp;sz=128" alt="We Need To Talk YouTube logo" loading="lazy" onerror="this.remove()" /></span><div><h3>We Need To Talk</h3><p class="disciple-tag">Podcast</p></div></div>
                                 <p>A conversation-driven podcast sharing testimonies and honest talk on faith, life, and relationships — stories that point to the reality and goodness of God.</p>
                                 <div class="disciple-links">
                                     <a href="https://www.youtube.com/&#64Weneed2talktv" target="_blank" rel="noopener">YouTube</a>
                                 </div>
-                            </article>
+                            </div></article>
 
                             <article class="disciple-card reveal">
-                                <span class="disciple-logo" data-mono="DF"><img src="https://www.google.com/s2/favicons?domain=missiondelafe.org&amp;sz=128" alt="Delafé Testimonies logo" loading="lazy" onerror="this.remove()" /></span>
-                                <h3>Delafé Testimonies</h3>
-                                <p class="disciple-tag">Mission Delafé</p>
+                                <div class="disciple-band" aria-hidden="true"></div><div class="disciple-card-body"><div class="disciple-card-top"><span class="disciple-logo" data-mono="DF"><img src="https://www.google.com/s2/favicons?domain=missiondelafe.org&amp;sz=128" alt="Delafé Testimonies logo" loading="lazy" onerror="this.remove()" /></span><div><h3>Delafé Testimonies</h3><p class="disciple-tag">Mission Delafé</p></div></div>
                                 <p>A nonprofit on a mission to build the world's largest archive of Jesus testimonies — capturing powerful stories of changed lives until His return.</p>
                                 <div class="disciple-links">
                                     <a href="https://www.missiondelafe.org/" target="_blank" rel="noopener">Website</a>
                                     <a href="https://www.youtube.com/channel/UCbgW7Cztc6LDdf3bQPHtM2w" target="_blank" rel="noopener">YouTube</a>
                                     <a class="give" href="https://www.missiondelafe.org/" target="_blank" rel="noopener">Give</a>
                                 </div>
-                            </article>
+                            </div></article>
 
                             <article class="disciple-card reveal">
-                                <span class="disciple-logo" data-mono="GV"><img src="https://www.google.com/s2/favicons?domain=youtube.com&amp;sz=128" alt="God's Voice Today YouTube logo" loading="lazy" onerror="this.remove()" /></span>
-                                <h3>God's Voice Today</h3>
-                                <p class="disciple-tag">Testimonies &amp; Encounters</p>
+                                <div class="disciple-band" aria-hidden="true"></div><div class="disciple-card-body"><div class="disciple-card-top"><span class="disciple-logo" data-mono="GV"><img src="https://www.google.com/s2/favicons?domain=youtube.com&amp;sz=128" alt="God's Voice Today YouTube logo" loading="lazy" onerror="this.remove()" /></span><div><h3>God's Voice Today</h3><p class="disciple-tag">Testimonies &amp; Encounters</p></div></div>
                                 <p>Shares firsthand testimonies of near-death experiences and supernatural encounters with God — heaven, hell, and the miraculous — all pointing people to Jesus.</p>
                                 <div class="disciple-links">
                                     <a href="https://www.youtube.com/channel/UCCWp6bVXgponFJ_3LqEKfdA" target="_blank" rel="noopener">YouTube</a>
                                 </div>
-                            </article>
+                            </div></article>
                         </div>
                     </div>
 
                     <!-- Apologetics -->
-                    <div class="disciple-group">
-                        <h3 class="group-title">Apologetics</h3>
-                        <div class="disciple-grid">
+                    <div class="disciple-group" data-group="Apologetics">
+                        <div class="group-head"><h3 class="group-title">Apologetics</h3><hr class="group-rule" /><span class="group-count"></span></div>
+                        <div class="disciple-grid cols-2">
                             <article class="disciple-card reveal">
-                                <span class="disciple-logo" data-mono="GL"><img src="~/GodLogic_ProfilePicture.jpg" alt="GodLogic Apologetics logo" loading="lazy" onerror="this.remove()"></span>
-                                <h3>GodLogic Apologetics</h3>
-                                <p class="disciple-tag">Avery Austin Jr.</p>
+                                <div class="disciple-band" aria-hidden="true"></div><div class="disciple-card-body"><div class="disciple-card-top"><span class="disciple-logo mono" data-mono="GL" role="img" aria-label="GodLogic Apologetics"></span><div><h3>GodLogic Apologetics</h3><p class="disciple-tag">Avery Austin Jr.</p></div></div>
                                 <p>Defends the Christian faith through live interfaith dialogue and apologetics — equipping believers to give an answer and sharing the Gospel with skeptics.</p>
                                 <div class="disciple-links">
                                     <a href="https://godlogicapologetics.com/" target="_blank" rel="noopener">Website</a>
                                     <a href="https://www.youtube.com/channel/UCfTJJ9hIy6Us3JVJV_4eKzg" target="_blank" rel="noopener">YouTube</a>
                                     <a class="give" href="https://godlogicapologetics.com/donate-gl" target="_blank" rel="noopener">Give</a>
                                 </div>
-                            </article>
+                            </div></article>
                         </div>
                     </div>
 
-                    <p class="disciple-note">
-                        These ministries are independent of "All Glory to God Ministries"; we share them as encouragement
-                        and are not responsible for their content. Always test what you hear against the Word of God.
-                        <span class="ref">— Acts 17:11</span>
-                    </p>
+
+            <p class="disciple-note">
+                These ministries are independent of "All Glory to God Ministries"; we share them as encouragement
+                and are not responsible for their content. Always test what you hear against the Word of God.
+                <span class="ref">— Acts 17:11</span>
+            </p>
+        </div>
+    </section>
+
+    <section id="connect" class="connect section">
+        <div class="container">
+            <div class="section-head">
+                <p class="section-kicker">Reach out</p>
+                <h2>Connect With Us</h2>
+            </div>
+            <p class="section-sub">Follow along, be encouraged, and share the good news.</p>
+
+            <article class="contact-card disciple-card reveal">
+                <span class="disciple-logo mono" data-mono="AGTG" role="img" aria-label="All Glory To God Ministries"></span>
+                <h3>All Glory To God Ministries</h3>
+                <p class="disciple-tag">Brother Newman</p>
+                <p>Website to reach people with the Gospel digitally and provide discipleship references to help believers with tools that edify and exhort. Helping to advance the Kingdom of God and giving ALL GLORY TO GOD!!!</p>
+                <div class="disciple-links">
+                    <a class="give" href="mailto:AllGloryToGod.Ministries@Outlook.com">Email</a>
+                    <a href="sms:+19106898637?body=Hello,%20I%20met%20you%20from%20Uber%20or%20Lyft,%20my%20name%20is%20">Text</a>
                 </div>
-            </section>
+            </article>
 
-            
-            <section id="connect" class="connect section">
-                <div class="container">
-                    <div class="section-head">
-                        <span class="ornament">✦</span>
-                        <h2>Connect With Us</h2>
-                        <span class="ornament">✦</span>
-                    </div>
-                    <!--<p class="section-sub">Follow along, be encouraged, and share the good news.</p> -->
+            <div class="social-row">
+                <a class="social-card yt" href="https://www.youtube.com/@Brother_Newman" target="_blank" rel="noopener" aria-label="YouTube, Brother Newman (opens in a new tab)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z" /></svg>
+                    <span>YouTube</span>
+                </a>
+                <a class="social-card fb" href="https://www.facebook.com/profile.php?id=61591148255990" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z" /></svg>
+                    <span>Facebook</span>
+                </a>
+                <a class="social-card tt" href="https://www.tiktok.com/@brother_newman" target="_blank" rel="noopener" aria-label="TikTok, brother_newman (opens in a new tab)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.06-2.82h-3.2v12.9a2.59 2.59 0 0 1-2.6 2.5 2.59 2.59 0 0 1 0-5.18c.27 0 .53.05.78.12V9.98a5.85 5.85 0 0 0-.78-.05A5.78 5.78 0 1 0 15.3 15.7V9.01a7.5 7.5 0 0 0 4.37 1.4V7.2a4.28 4.28 0 0 1-3.07-1.38z" /></svg>
+                    <span>TikTok</span>
+                </a>
+                <a class="social-card ig" href="https://www.instagram.com/ryansrt10/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58 0-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 1.95c-3.15 0-3.52.01-4.76.07-.97.04-1.5.21-1.85.34-.46.18-.8.4-1.15.74-.34.35-.56.69-.74 1.15-.13.35-.3.88-.34 1.85-.06 1.24-.07 1.61-.07 4.76s.01 3.52.07 4.76c.04.97.21 1.5.34 1.85.18.46.4.8.74 1.15.35.34.69.56 1.15.74.35.13.88.3 1.85.34 1.24.06 1.61.07 4.76.07s3.52-.01 4.76-.07c.97-.04 1.5-.21 1.85-.34.46-.18.8-.4 1.15-.74.34-.35.56-.69.74-1.15.13-.35.3-.88.34-1.85.06-1.24.07-1.61.07-4.76s-.01-3.52-.07-4.76c-.04-.97-.21-1.5-.34-1.85a3.1 3.1 0 0 0-.74-1.15 3.1 3.1 0 0 0-1.15-.74c-.35-.13-.88-.3-1.85-.34-1.24-.06-1.61-.07-4.76-.07zm0 3.32a4.57 4.57 0 1 1 0 9.14 4.57 4.57 0 0 1 0-9.14zm0 7.54a2.97 2.97 0 1 0 0-5.94 2.97 2.97 0 0 0 0 5.94zm5.82-7.74a1.07 1.07 0 1 1-2.14 0 1.07 1.07 0 0 1 2.14 0z" /></svg>
+                    <span>Instagram</span>
+                </a>
+                <a class="social-card x" href="https://x.com/RyanACR10" target="_blank" rel="noopener" aria-label="X (opens in a new tab)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.69l7.73-8.84L1.27 2.25h6.82l4.71 6.23 5.44-6.23zm-1.16 17.52h1.83L7.01 4.13H5.05l12.03 15.64z" /></svg>
+                    <span>X</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    </main>
 
-<!-- Contact Information -->
-                    <div class="disciple-group">
-                        <h3 class="group-title">Contact Information</h3>
-                        <div class="disciple-grid">
-                            <article class="disciple-card reveal">
-                                <span class="disciple-logo" data-mono="AGTG"></span>
-                                <h3>All Glory To God Ministries</h3>
-                                <p class="disciple-tag">Brother Newman</p>
-                                <p>Website to reach people with the Gospel digitally and provide discipleship references to help believers with tools that edify and exhort. Helping to advance the Kingdom of God and giving ALL GLORY TO GOD!!!</p>
-                                <div class="disciple-links">
-                                	<a class="give" href="mailto:AllGloryToGod.Ministries@Outlook.com">Email</a>
-                                    <a href="sms:+19106898637?body=Hello,%20I%20met%20you%20from%20Uber%20or%20Lyft,%20my%20name%20is%20">Text</a>
-                                </div>
-                            </article>
-                        </div>
-                    </div>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <svg class="footer-mark" viewBox="0 0 40 40" aria-hidden="true">
+                    <g transform="translate(20,18)" fill="var(--cross-ray)">
+                        <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(0)" />
+                        <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(30)" />
+                        <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(60)" />
+                        <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(90)" />
+                        <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(120)" />
+                        <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(150)" />
+                        <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(180)" />
+                        <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(210)" />
+                        <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(240)" />
+                        <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(270)" />
+                        <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(300)" />
+                        <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(330)" />
+                    </g>
+                    <rect x="17.5" y="6" width="5" height="24" rx="1.5" fill="var(--cross-fill)" />
+                    <rect x="11" y="14" width="18" height="5" rx="1.5" fill="var(--cross-fill)" />
+                </svg>
+            <p class="footer-name">All Glory to God Ministries</p>
+            <p class="footer-verse">&ldquo;Whatsoever ye do, do all to the glory of God.&rdquo; — 1 Corinthians 10:31</p>
+            <p class="footer-copy">&copy; <span id="year"></span> All Glory to God Ministries. To God be the glory.</p>
+        </div>
+    </footer>
 
-                    <!--<a class="social-card yt" href="https://www.youtube.com/&#64Brother_Newman" target="_blank" rel="noopener" aria-label="YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z" /></svg>
-        <span>YouTube</span>
-    </a>
-    <a class="social-card fb" href="https://www.facebook.com/profile.php?id=61591148255990" target="_blank" rel="noopener" aria-label="Facebook">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z" /></svg>
-        <span>Facebook</span>
-    </a>
-    <a class="social-card tt" href="https://www.tiktok.com/&#64brother_newman" target="_blank" rel="noopener" aria-label="TikTok">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.06-2.82h-3.2v12.9a2.59 2.59 0 0 1-2.6 2.5 2.59 2.59 0 0 1 0-5.18c.27 0 .53.05.78.12V9.98a5.85 5.85 0 0 0-.78-.05A5.78 5.78 0 1 0 15.3 15.7V9.01a7.5 7.5 0 0 0 4.37 1.4V7.2a4.28 4.28 0 0 1-3.07-1.38z" /></svg>
-        <span>TikTok</span>
-    </a>
-    <a class="social-card ig" href="https://www.instagram.com/ryansrt10/" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58 0-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 1.95c-3.15 0-3.52.01-4.76.07-.97.04-1.5.21-1.85.34-.46.18-.8.4-1.15.74-.34.35-.56.69-.74 1.15-.13.35-.3.88-.34 1.85-.06 1.24-.07 1.61-.07 4.76s.01 3.52.07 4.76c.04.97.21 1.5.34 1.85.18.46.4.8.74 1.15.35.34.69.56 1.15.74.35.13.88.3 1.85.34 1.24.06 1.61.07 4.76.07s3.52-.01 4.76-.07c.97-.04 1.5-.21 1.85-.34.46-.18.8-.4 1.15-.74.34-.35.56-.69.74-1.15.13-.35.3-.88.34-1.85.06-1.24.07-1.61.07-4.76s-.01-3.52-.07-4.76c-.04-.97-.21-1.5-.34-1.85a3.1 3.1 0 0 0-.74-1.15 3.1 3.1 0 0 0-1.15-.74c-.35-.13-.88-.3-1.85-.34-1.24-.06-1.61-.07-4.76-.07zm0 3.32a4.57 4.57 0 1 1 0 9.14 4.57 4.57 0 0 1 0-9.14zm0 7.54a2.97 2.97 0 1 0 0-5.94 2.97 2.97 0 0 0 0 5.94zm5.82-7.74a1.07 1.07 0 1 1-2.14 0 1.07 1.07 0 0 1 2.14 0z" /></svg>
-        <span>Instagram</span>
-    </a>
-    <a class="social-card x" href="https://x.com/RyanACR10" target="_blank" rel="noopener" aria-label="X">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.69l7.73-8.84L1.27 2.25h6.82l4.71 6.23 5.44-6.23zm-1.16 17.52h1.83L7.01 4.13H5.05l12.03 15.64z" /></svg>
-        <span>X</span>
-    </a>-->
-                    
-            
-            <!-- Footer -->
-            <footer class="site-footer">
-                <div class="container footer-inner">
-                    <svg class="footer-mark" viewBox="0 0 40 40" aria-hidden="true">
-                        <g transform="translate(20,18)" fill="#b8922e">
-                            <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(0)" />
-                            <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(30)" />
-                            <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(60)" />
-                            <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(90)" />
-                            <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(120)" />
-                            <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(150)" />
-                            <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(180)" />
-                            <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(210)" />
-                            <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(240)" />
-                            <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(270)" />
-                            <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(300)" />
-                            <polygon points="-1.4,-9 1.4,-9 0,-25" transform="rotate(330)" />
-                        </g>
-                        <rect x="17.5" y="6" width="5" height="24" rx="1.5" fill="#f3d77c" />
-                        <rect x="11" y="14" width="18" height="5" rx="1.5" fill="#f3d77c" />
-                    </svg>
-                    <p class="footer-name">All Glory to God Ministries</p>
-                    <p class="footer-verse">&ldquo;Whatsoever ye do, do all to the glory of God.&rdquo; — 1 Corinthians 10:31</p>
-                    <p class="footer-copy">&copy; <span id="year"></span> All Glory to God Ministries. To God be the glory.</p>
-                </div>
-            </footer>
+    <script>
+    /* Clip list: add objects when Azure Blob Storage (v-edit) URLs exist.
+       Shape: { src, poster, title, description, captions, transcript, duration, download }
+       Leave empty until real clips are published. Do not add sample videos. */
+    const VIDEO_CLIPS = [];
+    const FEATURED_CLIP = null;
 
-            <script>
-        /* All Glory to God Ministries — interactions (inlined) */
-        (function () {
-          "use strict";
-          var yearEl = document.getElementById("year");
-          if (yearEl) yearEl.textContent = new Date().getFullYear();
+    (function () {
+      "use strict";
+      var THEME_DEFAULTS = { illuminated: "dark", parchment: "light", revival: "dark" };
+      var root = document.documentElement;
+      var yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-          var toggle = document.querySelector(".nav-toggle");
-          var links = document.querySelector(".nav-links");
-          if (toggle && links) {
-            toggle.addEventListener("click", function () {
-              var open = links.classList.toggle("open");
-              toggle.setAttribute("aria-expanded", String(open));
-            });
-            links.addEventListener("click", function (e) {
-              if (e.target.tagName === "A") {
-                links.classList.remove("open");
-                toggle.setAttribute("aria-expanded", "false");
-              }
-            });
+      function currentTheme() { return root.getAttribute("data-theme") || "illuminated"; }
+      function currentMode() { return root.getAttribute("data-mode") || "dark"; }
+
+      function applyTheme(theme, mode, persist) {
+        if (!THEME_DEFAULTS[theme]) theme = "illuminated";
+        if (mode !== "light" && mode !== "dark") mode = THEME_DEFAULTS[theme];
+        root.setAttribute("data-theme", theme);
+        root.setAttribute("data-mode", mode);
+        root.style.colorScheme = mode;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", getComputedStyle(root).getPropertyValue("--bg").trim() || "#0A0907");
+        document.querySelectorAll(".theme-select").forEach(function (el) { el.value = theme; });
+        var toggle = document.getElementById("mode-toggle");
+        if (toggle) {
+          toggle.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
+          toggle.setAttribute("aria-label", mode === "dark" ? "Switch to light mode" : "Switch to dark mode");
+          toggle.querySelector(".icon-sun").hidden = mode !== "dark";
+          toggle.querySelector(".icon-moon").hidden = mode !== "light";
+        }
+        if (persist) {
+          localStorage.setItem("agtg-theme", theme);
+          localStorage.setItem("agtg-mode", mode);
+        }
+      }
+
+      applyTheme(currentTheme(), currentMode(), false);
+
+      document.querySelectorAll(".theme-select").forEach(function (el) {
+        el.addEventListener("change", function () {
+          var theme = el.value;
+          var explicit = localStorage.getItem("agtg-mode-explicit") === "1";
+          var mode = explicit ? currentMode() : THEME_DEFAULTS[theme];
+          applyTheme(theme, mode, true);
+        });
+      });
+
+      var modeToggle = document.getElementById("mode-toggle");
+      if (modeToggle) {
+        modeToggle.addEventListener("click", function () {
+          var next = currentMode() === "dark" ? "light" : "dark";
+          localStorage.setItem("agtg-mode-explicit", "1");
+          applyTheme(currentTheme(), next, true);
+        });
+      }
+
+      var header = document.getElementById("site-header");
+      var toggle = document.getElementById("nav-toggle");
+      var nav = document.getElementById("nav-drawer");
+      function setMenu(open) {
+        header.classList.toggle("menu-open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        var menuIcon = toggle.querySelector(".icon-menu");
+        var closeIcon = toggle.querySelector(".icon-close");
+        if (open) {
+          menuIcon.setAttribute("hidden", "");
+          closeIcon.removeAttribute("hidden");
+        } else {
+          menuIcon.removeAttribute("hidden");
+          closeIcon.setAttribute("hidden", "");
+        }
+        if (open) {
+          var first = nav.querySelector("a");
+          if (first) first.focus();
+        }
+      }
+      if (toggle && nav) {
+        toggle.addEventListener("click", function () {
+          setMenu(!header.classList.contains("menu-open"));
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) setMenu(false);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && header.classList.contains("menu-open")) {
+            setMenu(false);
+            toggle.focus();
           }
+        });
+      }
 
-          var revealEls = document.querySelectorAll(".reveal");
-          var headEls = document.querySelectorAll(".section-head");
+      var navMap = {
+        "good-person-test": "#good-person-test",
+        gospel: "#gospel",
+        evidence: "#gospel",
+        salvation: "#salvation",
+        "after-salvation": "#salvation",
+        beliefs: "#beliefs",
+        videos: "#videos",
+        discipleship: "#discipleship",
+        connect: "#connect"
+      };
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+      function setActive(href) {
+        navLinks.forEach(function (a) {
+          if (href && a.getAttribute("href") === href) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+      }
+      setActive("");
+      if ("IntersectionObserver" in window) {
+        var spy = new IntersectionObserver(function (entries) {
+          var visible = entries.filter(function (en) { return en.isIntersecting; })
+            .sort(function (a, b) { return b.intersectionRatio - a.intersectionRatio; })[0];
+          if (!visible) return;
+          var id = visible.target.id;
+          if (id === "top") setActive("");
+          else if (navMap[id]) setActive(navMap[id]);
+        }, { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.25, 0.5] });
+        ["top","good-person-test","gospel","evidence","salvation","after-salvation","beliefs","videos","discipleship","connect"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) spy.observe(el);
+        });
+      }
 
-          if ("IntersectionObserver" in window) {
-            var io = new IntersectionObserver(function (entries) {
-              entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                  entry.target.classList.add("visible");
-                  io.unobserve(entry.target);
-                }
-              });
-            }, { threshold: 0.15 });
-            revealEls.forEach(function (el) { io.observe(el); });
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var revealEls = document.querySelectorAll(".reveal");
+      if (reduce || !("IntersectionObserver" in window)) {
+        revealEls.forEach(function (el) { el.classList.add("visible"); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        revealEls.forEach(function (el) { io.observe(el); });
+      }
 
-            var headIo = new IntersectionObserver(function (entries) {
-              entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                  entry.target.classList.add("in");
-                  headIo.unobserve(entry.target);
-                }
-              });
-            }, { threshold: 0.4 });
-            headEls.forEach(function (el) { headIo.observe(el); });
+      var groups = Array.prototype.slice.call(document.querySelectorAll(".disciple-group"));
+      var filterRow = document.getElementById("disciple-filters");
+      function groupName(g) {
+        return (g.getAttribute("data-group") || g.querySelector(".group-title").textContent).trim();
+      }
+      groups.forEach(function (g) {
+        var n = g.querySelectorAll(".disciple-card").length;
+        var count = g.querySelector(".group-count");
+        if (count) count.textContent = n + (n === 1 ? " ministry" : " ministries");
+      });
+      function renderFilters() {
+        var theme = currentTheme();
+        var names = groups.map(groupName);
+        var chips = theme === "illuminated" ? names : ["All"].concat(names);
+        filterRow.innerHTML = "";
+        chips.forEach(function (name, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "filter-chip";
+          btn.textContent = name;
+          btn.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
+          btn.addEventListener("click", function () {
+            filterRow.querySelectorAll(".filter-chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+            btn.setAttribute("aria-pressed", "true");
+            groups.forEach(function (g) {
+              g.hidden = !(name === "All" || groupName(g) === name);
+            });
+          });
+          filterRow.appendChild(btn);
+        });
+        groups.forEach(function (g, i) {
+          g.hidden = theme === "illuminated" ? i !== 0 && false : false;
+        });
+        groups.forEach(function (g) { g.hidden = false; });
+        if (theme === "illuminated") {
+          filterRow.querySelectorAll(".filter-chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+        }
+      }
+      renderFilters();
+      document.querySelectorAll(".theme-select").forEach(function (el) {
+        el.addEventListener("change", renderFilters);
+      });
+
+      function clipReady(clip) {
+        return clip && clip.src;
+      }
+      function mountClip(clip, video, source, track, fallback) {
+        source.src = clip.src;
+        video.poster = clip.poster || "";
+        fallback.href = clip.src;
+        if (clip.captions) {
+          track.src = clip.captions;
+          track.default = true;
+        } else {
+          track.removeAttribute("src");
+        }
+        video.load();
+      }
+      function renderVideos() {
+        var clips = VIDEO_CLIPS.filter(clipReady);
+        var empty = document.getElementById("video-empty");
+        var frame = document.getElementById("video-frame");
+        var meta = document.getElementById("video-meta");
+        var list = document.getElementById("clip-list");
+        var sideEmpty = document.getElementById("video-side-empty");
+        if (!clips.length) {
+          empty.hidden = false;
+          frame.hidden = true;
+          meta.hidden = true;
+          list.hidden = true;
+          sideEmpty.hidden = false;
+          return;
+        }
+        empty.hidden = true;
+        frame.hidden = false;
+        meta.hidden = false;
+        sideEmpty.hidden = true;
+        function show(clip) {
+          mountClip(clip, document.getElementById("site-video"), document.getElementById("site-video-source"), document.getElementById("site-video-track"), document.getElementById("site-video-fallback"));
+          document.getElementById("video-title").textContent = clip.title || "";
+          document.getElementById("video-details").textContent = [clip.duration, clip.captions ? "Captions available" : ""].filter(Boolean).join(" · ");
+          document.getElementById("video-description").textContent = clip.description || "";
+          document.getElementById("video-download").href = clip.download || clip.src;
+          var transcript = document.getElementById("video-transcript");
+          if (clip.transcript) {
+            transcript.hidden = false;
+            document.getElementById("video-transcript-text").textContent = clip.transcript;
           } else {
-            revealEls.forEach(function (el) { el.classList.add("visible"); });
-            headEls.forEach(function (el) { el.classList.add("in"); });
+            transcript.hidden = true;
           }
-        })();
+        }
+        show(clips[0]);
+        list.hidden = clips.length < 2;
+        list.innerHTML = "";
+        clips.forEach(function (clip) {
+          var li = document.createElement("li");
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.innerHTML = '<span class="clip-thumb" aria-hidden="true"></span><span></span>';
+          btn.lastChild.textContent = clip.title || "Untitled clip";
+          btn.addEventListener("click", function () { show(clip); });
+          li.appendChild(btn);
+          list.appendChild(li);
+        });
+      }
+      renderVideos();
 
-        /* Good Person Test Quiz Logic */
-const answers = { liar: null, thief: null, adulterer: null, blasphemer: null };
-const labels = { liar: 'liar', thief: 'thief', adulterer: 'adulterer', blasphemer: 'blasphemer' };
+      var featured = FEATURED_CLIP && FEATURED_CLIP.src ? FEATURED_CLIP : (VIDEO_CLIPS.filter(clipReady)[0] || null);
+      if (featured) {
+        var stage = document.getElementById("hero-clip-stage");
+        stage.innerHTML = "";
+        var hv = document.createElement("video");
+        hv.controls = true;
+        hv.playsInline = true;
+        hv.preload = "metadata";
+        hv.poster = featured.poster || "";
+        hv.className = "video-player";
+        var hs = document.createElement("source");
+        hs.src = featured.src;
+        hs.type = "video/mp4";
+        var ht = document.createElement("track");
+        ht.kind = "captions";
+        ht.srclang = "en";
+        ht.label = "English";
+        if (featured.captions) { ht.src = featured.captions; ht.default = true; }
+        hv.appendChild(hs);
+        hv.appendChild(ht);
+        stage.appendChild(hv);
+      }
+    })();
 
-function startQuiz(isGoodPerson) {
-  document.getElementById('q0').classList.add('hidden');
-  if (isGoodPerson) {
-    // Yes → ask the four questions
-    document.getElementById('q1').classList.remove('hidden');
-  } else {
-    // No → skip straight to death statistics
-    document.getElementById('deathSection').classList.remove('hidden');
-  }
-}
+    /* Good Person Test Quiz Logic */
+    const answers = { liar: null, thief: null, adulterer: null, blasphemer: null };
+    const labels = { liar: 'liar', thief: 'thief', adulterer: 'adulterer', blasphemer: 'blasphemer' };
 
-function answer(key, value, currentId, nextId) {
-  answers[key] = value;
-  document.getElementById(currentId).classList.add('hidden');
-  if (nextId === 'statusSection') {
-    showStatus();
-  } else {
-    document.getElementById(nextId).classList.remove('hidden');
-  }
-}
-
-function showStatus() {
-  const admitted = Object.keys(answers).filter(k => answers[k] === true).map(k => labels[k]);
-  let msg = '';
-  if (admitted.length === 0) {
-    msg = 'You claimed to have never done any of these things.';
-  } else if (admitted.length === 1) {
-    msg = `By YOUR own admission, you are a ${admitted[0]}.`;
-  } else {
-    const last = admitted.pop();
-    msg = `By YOUR own admission, you are a ${admitted.join(', ')} and ${last}.`;
-  }
-  document.getElementById('statusMessage').textContent = msg;
-  document.getElementById('statusSection').classList.remove('hidden');
-}
-
-function nextSection(currentId, nextId) {
-  document.getElementById(currentId).classList.add('hidden');
-  document.getElementById(nextId).classList.remove('hidden');
-}
-
-function judgment(choice) {
-  if (choice === 'Innocent') {
-    const hasAdmission = Object.values(answers).some(v => v === true);
-    if (hasAdmission) {
-      document.getElementById('innocentReminder').classList.remove('hidden');
-      document.querySelectorAll('#deathSection > button').forEach(btn => btn.classList.add('hidden'));
-    } else {
-      nextSection('deathSection', 'concernSection');
+    function startQuiz(isGoodPerson) {
+      document.getElementById('q0').classList.add('hidden');
+      if (isGoodPerson) {
+        document.getElementById('q1').classList.remove('hidden');
+      } else {
+        document.getElementById('deathSection').classList.remove('hidden');
+      }
     }
-  } else {
-    nextSection('deathSection', 'concernSection');
-  }
-}
 
-function response(choice) {
-  document.getElementById('concernSection').classList.add('hidden');
-  document.getElementById('confirmNoSection').classList.add('hidden');
-  if (choice === 'yes' || choice === 'changed') {
-    document.getElementById('finalSection').classList.remove('hidden');
-  } else if (choice === 'no') {
-    document.getElementById('confirmNoSection').classList.remove('hidden');
-  } else if (choice === 'sure') {
-    document.getElementById('finalSection').innerHTML = '<p>You have chosen not to accept the gift at this time. Remember, your next breath is not guaranteed.</p>';
-    document.getElementById('finalSection').classList.remove('hidden');
-  }
-}
-            </script>
+    function answer(key, value, currentId, nextId) {
+      answers[key] = value;
+      document.getElementById(currentId).classList.add('hidden');
+      if (nextId === 'statusSection') {
+        showStatus();
+      } else {
+        document.getElementById(nextId).classList.remove('hidden');
+      }
+    }
+
+    function showStatus() {
+      const admitted = Object.keys(answers).filter(k => answers[k] === true).map(k => labels[k]);
+      let msg = '';
+      if (admitted.length === 0) {
+        msg = 'You claimed to have never done any of these things.';
+      } else if (admitted.length === 1) {
+        msg = `By YOUR own admission, you are a ${admitted[0]}.`;
+      } else {
+        const last = admitted.pop();
+        msg = `By YOUR own admission, you are a ${admitted.join(', ')} and ${last}.`;
+      }
+      document.getElementById('statusMessage').textContent = msg;
+      document.getElementById('statusSection').classList.remove('hidden');
+    }
+
+    function nextSection(currentId, nextId) {
+      document.getElementById(currentId).classList.add('hidden');
+      document.getElementById(nextId).classList.remove('hidden');
+    }
+
+    function judgment(choice) {
+      if (choice === 'Innocent') {
+        const hasAdmission = Object.values(answers).some(v => v === true);
+        if (hasAdmission) {
+          document.getElementById('innocentReminder').classList.remove('hidden');
+          document.querySelectorAll('#deathSection > button').forEach(btn => btn.classList.add('hidden'));
+        } else {
+          nextSection('deathSection', 'concernSection');
+        }
+      } else {
+        nextSection('deathSection', 'concernSection');
+      }
+    }
+
+    function response(choice) {
+      document.getElementById('concernSection').classList.add('hidden');
+      document.getElementById('confirmNoSection').classList.add('hidden');
+      if (choice === 'yes' || choice === 'changed') {
+        document.getElementById('finalSection').classList.remove('hidden');
+      } else if (choice === 'no') {
+        document.getElementById('confirmNoSection').classList.remove('hidden');
+      } else if (choice === 'sure') {
+        document.getElementById('finalSection').innerHTML = '<p>You have chosen not to accept the gift at this time. Remember, your next breath is not guaranteed.</p>';
+        document.getElementById('finalSection').classList.remove('hidden');
+      }
+    }
+    </script>
 </body>
 </html>
