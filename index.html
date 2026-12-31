@@ -1678,6 +1678,206 @@ html[data-theme="parchment"] .disciple-card-top {
   html[data-theme="revival"] .hero-clip-frame { transform: none; }
 }
 
+
+/* ---------- Scripture expanders ---------- */
+.scripture-cite {
+  display: inline;
+}
+.scripture-ref {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dotted currentColor;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.ref .scripture-ref,
+.step-ref .scripture-ref,
+.belief-ref .scripture-ref,
+.footer-verse .scripture-ref,
+.hero-verse .scripture-ref {
+  color: inherit;
+}
+.scripture-ref:hover { color: var(--text); }
+.scripture-panel { display: none; }
+.scripture-panel.is-open {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.scripture-panel.is-open .scripture-panel-body {
+  animation: scripture-expand 220ms var(--ease-reveal, ease);
+}
+@keyframes scripture-expand {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+.scripture-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+.scripture-panel-body {
+  margin: var(--space-2) 0 var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  font-family: var(--font-verse);
+  font-style: italic;
+  font-size: 1.05em;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+}
+.scripture-panel-ref {
+  display: block;
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: var(--fs-ref);
+  letter-spacing: var(--track-ref);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.scripture-panel-text { display: block; }
+.scripture-panel-text p { margin: 0 0 0.55em; }
+.scripture-panel-text p:last-child { margin-bottom: 0; }
+.scripture-verse-num {
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: 0.78em;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin-right: 0.35em;
+}
+
+/* ---------- Joel photo ---------- */
+.disciple-logo.photo {
+  width: 112px;
+  height: 112px;
+  max-width: none;
+  background: var(--tile);
+}
+.disciple-logo.photo img {
+  object-fit: contain;
+  object-position: center;
+  padding: 0;
+  background: var(--tile);
+}
+html[data-theme="revival"] .disciple-logo.photo {
+  width: 112px;
+  height: 112px;
+  top: 64px;
+  max-width: none;
+}
+html[data-theme="revival"] .disciple-card:has(.disciple-logo.photo) .disciple-card-body {
+  padding-top: 64px;
+}
+
+/* ---------- Healing video modal ---------- */
+.hero-links button.hero-text-btn {
+  color: var(--link);
+  text-decoration: underline;
+  padding: var(--space-2) 0;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.hero-links button.hero-text-btn:hover { color: var(--text); }
+button.chip-link {
+  cursor: pointer;
+  font-family: var(--font-ui);
+}
+.video-modal[hidden] { display: none !important; }
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+}
+.video-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+}
+.video-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(960px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-player);
+  box-shadow: var(--shadow);
+  padding: var(--space-4);
+}
+.video-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.video-modal-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  color: var(--heading);
+}
+.video-modal-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--toggle-border);
+  border-radius: var(--radius-toggle);
+  background: var(--toggle-bg);
+  color: var(--toggle-ink);
+  cursor: pointer;
+}
+.video-modal video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(70vh, 720px);
+  background: #000;
+  border-radius: var(--radius-video);
+}
+body.modal-open { overflow: hidden; }
+
+@media (max-width: 760px) {
+  .disciple-logo.photo { width: 96px; height: 96px; }
+  html[data-theme="revival"] .disciple-logo.photo {
+    width: 96px;
+    height: 96px;
+    top: 52px;
+  }
+  html[data-theme="revival"] .disciple-card:has(.disciple-logo.photo) .disciple-card-body {
+    padding-top: 56px;
+  }
+  .video-modal { padding: 12px; }
+  .video-modal-dialog { padding: var(--space-3); }
+}
+
     </style>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0b'/%3E%3Crect x='14.5' y='5' width='3' height='22' rx='1' fill='%23f3d77c'/%3E%3Crect x='9' y='12' width='14' height='3' rx='1' fill='%23f3d77c'/%3E%3C/svg%3E" />
 </head>
@@ -1774,7 +1974,7 @@ html[data-theme="parchment"] .disciple-card-top {
                 <div class="hero-links">
                     <a href="#gospel">Read the Good News</a>
                     <a href="https://www.youtube.com/watch?v=ESHZ0tQoO5I&amp;t=2806s" target="_blank" rel="noopener">Receive the Baptism of the Holy Spirit<span class="visually-hidden"> (opens YouTube in a new tab)</span></a>
-                    <a href="https://www.youtube.com/watch?v=RzdcdUFLoQ0&amp;t=4450s" target="_blank" rel="noopener">I Need Healing / Deliverance<span class="visually-hidden"> (opens YouTube in a new tab)</span></a>
+                    <button type="button" class="hero-text-btn" data-open-healing-video>I Need Healing / Deliverance</button>
                 </div>
             </div>
             <aside class="hero-verse-panel verse-panel" aria-label="John 3:16">
@@ -1802,7 +2002,7 @@ html[data-theme="parchment"] .disciple-card-top {
         <div class="hero-chips">
             <a class="chip-link" href="#gospel">Read the Good News</a>
             <a class="chip-link" href="https://www.youtube.com/watch?v=ESHZ0tQoO5I&amp;t=2806s" target="_blank" rel="noopener">Receive the Baptism of the Holy Spirit<span class="visually-hidden"> (opens YouTube in a new tab)</span></a>
-            <a class="chip-link" href="https://www.youtube.com/watch?v=RzdcdUFLoQ0&amp;t=4450s" target="_blank" rel="noopener">I Need Healing / Deliverance<span class="visually-hidden"> (opens YouTube in a new tab)</span></a>
+            <button type="button" class="chip-link" data-open-healing-video>I Need Healing / Deliverance</button>
             <a class="chip-link" href="https://www.dhttraining.com/healing" target="_blank" rel="noopener">Submit Prayer Request<span class="visually-hidden"> (opens in a new tab)</span></a>
         </div>
     </section>
@@ -1907,7 +2107,7 @@ html[data-theme="parchment"] .disciple-card-top {
                 <p class="lead">
                     <span class="dropcap">G</span>od created man: Adam and then God created his wife Eve.
                     Adam and Eve sinned in the Garden of Eden after listening to the
-                    serpent; he convinced them to eat the forbidden fruit of the knowledge of good and evil. 
+                    serpent; the serpent convinced Eve to eat the forbidden fruit of the knowledge of good and evil and then Adam ate the fruit. (Genesis 3:1-6) 
                     What is Sin? Sin is defined as Unrighteousness (1 John 5:17), Foolish thoughts (Proverbs 24:9), or anything not of faith (Romans 14:23)
                 </p>
                 <p>
@@ -2297,7 +2497,7 @@ html[data-theme="parchment"] .disciple-card-top {
                             </div></article>
                             <!-- Joel Crumpton !-->
                             <article class="disciple-card reveal">
-                                <div class="disciple-band" aria-hidden="true"></div><div class="disciple-card-body"><div class="disciple-card-top"><span class="disciple-logo wide"><img src="https://yt3.googleusercontent.com/WHRauFFwNvUpg96XwKcZ0QIvDcErmMJsEDZiJUFXFRBXgPkW585Qe0A2fnu8V5itXHILeLot6A=s160-c-k-c0x00ffffff-no-rj" alt="Joel Crumpton Ministries" loading="lazy" onerror="this.parentNode.classList.remove('wide');this.parentNode.classList.add('mono');this.parentNode.setAttribute('data-mono','JC');this.remove()" /></span><div><h3>Joel Crumpton Ministries</h3><p class="disciple-tag">Joel Crumpton</p></div></div>
+                                <div class="disciple-band" aria-hidden="true"></div><div class="disciple-card-body"><div class="disciple-card-top"><span class="disciple-logo photo"><img src="https://yt3.googleusercontent.com/WHRauFFwNvUpg96XwKcZ0QIvDcErmMJsEDZiJUFXFRBXgPkW585Qe0A2fnu8V5itXHILeLot6A=s400-k-c0x00ffffff-no-rj" alt="Joel Crumpton carrying a wooden cross" loading="lazy" onerror="this.parentNode.classList.remove('photo');this.parentNode.classList.add('mono');this.parentNode.setAttribute('data-mono','JC');this.remove()" /></span><div><h3>Joel Crumpton Ministries</h3><p class="disciple-tag">Joel Crumpton</p></div></div>
                                 <p>Joel Crumpton has spent decades pursuing one question: Why does the Bible promise power, but most believers never walk in it?
 After more than 25 years of seeing only occasional miracles, everything changed through a revelation from Scripture. What followed was not theory—but real demonstrations of God’s power in everyday life.
 
@@ -2526,6 +2726,22 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
     </section>
     </main>
 
+
+    <div class="video-modal" id="healing-video-modal" hidden>
+        <div class="video-modal-backdrop" data-close-healing-video></div>
+        <div class="video-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="healing-video-title" tabindex="-1">
+            <div class="video-modal-head">
+                <h2 id="healing-video-title">Healing &amp; Deliverance Prayer, Pastors Rich and Mario</h2>
+                <button type="button" class="video-modal-close" data-close-healing-video aria-label="Close video">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+            </div>
+            <video id="healing-video" controls playsinline preload="metadata" aria-label="Healing and Deliverance Prayer, Pastors Rich and Mario">
+                Your browser does not support video.
+            </video>
+        </div>
+    </div>
+
     <footer class="site-footer">
         <div class="container footer-inner">
             <svg class="footer-mark" viewBox="0 0 40 40" aria-hidden="true">
@@ -2553,11 +2769,168 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
     </footer>
 
     <script>
+    /* Healing & Deliverance clip. Swap src/poster here when the lighter
+       _web.mp4 and _poster.jpg files are published. Poster is empty until then. */
+    const HEALING_DELIVERANCE_VIDEO = {
+      src: "https://veditweb.blob.core.windows.net/videos/Pastors_Rich_and_Mario_Prayer_Healing_Deliverance.mp4",
+      poster: "",
+      title: "Healing & Deliverance Prayer, Pastors Rich and Mario"
+    };
+
     /* Clip list: add objects when Azure Blob Storage (v-edit) URLs exist.
        Shape: { src, poster, title, description, captions, transcript, duration, download }
-       Leave empty until real clips are published. Do not add sample videos. */
-    const VIDEO_CLIPS = [];
+       The empty state shows only when this list is empty. */
+    const VIDEO_CLIPS = [
+      {
+        src: HEALING_DELIVERANCE_VIDEO.src,
+        poster: HEALING_DELIVERANCE_VIDEO.poster,
+        title: HEALING_DELIVERANCE_VIDEO.title,
+        description: "Pastors Rich and Mario pray for healing and deliverance."
+      }
+    ];
     const FEATURED_CLIP = null;
+
+    const KJV_VERSES = {
+      "Genesis 1:26": "And God said, Let us make man in our image, after our likeness: and let them have dominion over the fish of the sea, and over the fowl of the air, and over the cattle, and over all the earth, and over every creeping thing that creepeth upon the earth.",
+      "Genesis 2:24": "Therefore shall a man leave his father and his mother, and shall cleave unto his wife: and they shall be one flesh.",
+      "Genesis 3:1": "Now the serpent was more subtil than any beast of the field which the LORD God had made. And he said unto the woman, Yea, hath God said, Ye shall not eat of every tree of the garden?",
+      "Genesis 3:2": "And the woman said unto the serpent, We may eat of the fruit of the trees of the garden:",
+      "Genesis 3:3": "But of the fruit of the tree which is in the midst of the garden, God hath said, Ye shall not eat of it, neither shall ye touch it, lest ye die.",
+      "Genesis 3:4": "And the serpent said unto the woman, Ye shall not surely die:",
+      "Genesis 3:5": "For God doth know that in the day ye eat thereof, then your eyes shall be opened, and ye shall be as gods, knowing good and evil.",
+      "Genesis 3:6": "And when the woman saw that the tree was good for food, and that it was pleasant to the eyes, and a tree to be desired to make one wise, she took of the fruit thereof, and did eat, and gave also unto her husband with her; and he did eat.",
+      "Genesis 19:24": "Then the LORD rained upon Sodom and upon Gomorrah brimstone and fire from the LORD out of heaven;",
+      "Genesis 19:26": "But his wife looked back from behind him, and she became a pillar of salt.",
+      "Exodus 20:7": "Thou shalt not take the name of the LORD thy God in vain; for the LORD will not hold him guiltless that taketh his name in vain.",
+      "Psalm 119:105": "Thy word is a lamp unto my feet, and a light unto my path.",
+      "Proverbs 24:9": "The thought of foolishness is sin: and the scorner is an abomination to men.",
+      "Isaiah 7:14": "Therefore the Lord himself shall give you a sign; Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel.",
+      "Isaiah 66:8": "Who hath heard such a thing? who hath seen such things? Shall the earth be made to bring forth in one day? or shall a nation be born at once? for as soon as Zion travailed, she brought forth her children.",
+      "Matthew 1:18": "Now the birth of Jesus Christ was on this wise: When as his mother Mary was espoused to Joseph, before they came together, she was found with child of the Holy Ghost.",
+      "Matthew 1:19": "Then Joseph her husband, being a just man, and not willing to make her a publick example, was minded to put her away privily.",
+      "Matthew 1:20": "But while he thought on these things, behold, the angel of the Lord appeared unto him in a dream, saying, Joseph, thou son of David, fear not to take unto thee Mary thy wife: for that which is conceived in her is of the Holy Ghost.",
+      "Matthew 1:21": "And she shall bring forth a son, and thou shalt call his name JESUS: for he shall save his people from their sins.",
+      "Matthew 1:22": "Now all this was done, that it might be fulfilled which was spoken of the Lord by the prophet, saying,",
+      "Matthew 1:23": "Behold, a virgin shall be with child, and shall bring forth a son, and they shall call his name Emmanuel, which being interpreted is, God with us.",
+      "Matthew 12:40": "For as Jonas was three days and three nights in the whale's belly; so shall the Son of man be three days and three nights in the heart of the earth.",
+      "Matthew 22:37": "Jesus said unto him, Thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind.",
+      "Matthew 22:38": "This is the first and great commandment.",
+      "Matthew 22:39": "And the second is like unto it, Thou shalt love thy neighbour as thyself.",
+      "Matthew 22:40": "On these two commandments hang all the law and the prophets.",
+      "Matthew 24:2": "And Jesus said unto them, See ye not all these things? verily I say unto you, There shall not be left here one stone upon another, that shall not be thrown down.",
+      "Matthew 25:46": "And these shall go away into everlasting punishment: but the righteous into life eternal.",
+      "Matthew 27:59": "And when Joseph had taken the body, he wrapped it in a clean linen cloth,",
+      "Matthew 28:18": "And Jesus came and spake unto them, saying, All power is given unto me in heaven and in earth.",
+      "Matthew 28:19": "Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost:",
+      "Matthew 28:20": "Teaching them to observe all things whatsoever I have commanded you: and, lo, I am with you alway, even unto the end of the world. Amen.",
+      "Mark 13:2": "And Jesus answering said unto him, Seest thou these great buildings? there shall not be left one stone upon another, that shall not be thrown down.",
+      "Mark 16:15": "And he said unto them, Go ye into all the world, and preach the gospel to every creature.",
+      "Mark 16:16": "He that believeth and is baptized shall be saved; but he that believeth not shall be damned.",
+      "Mark 16:17": "And these signs shall follow them that believe; In my name shall they cast out devils; they shall speak with new tongues;",
+      "Mark 16:18": "They shall take up serpents; and if they drink any deadly thing, it shall not hurt them; they shall lay hands on the sick, and they shall recover.",
+      "Luke 9:26": "For whosoever shall be ashamed of me and of my words, of him shall the Son of man be ashamed, when he shall come in his own glory, and in his Father's, and of the holy angels.",
+      "Luke 21:6": "As for these things which ye behold, the days will come, in the which there shall not be left one stone upon another, that shall not be thrown down.",
+      "Luke 22:19": "And he took bread, and gave thanks, and brake it, and gave unto them, saying, This is my body which is given for you: this do in remembrance of me.",
+      "Luke 22:20": "Likewise also the cup after supper, saying, This cup is the new testament in my blood, which is shed for you.",
+      "John 1:1": "In the beginning was the Word, and the Word was with God, and the Word was God.",
+      "John 1:2": "The same was in the beginning with God.",
+      "John 1:3": "All things were made by him; and without him was not any thing made that was made.",
+      "John 1:4": "In him was life; and the life was the light of men.",
+      "John 1:5": "And the light shineth in darkness; and the darkness comprehended it not.",
+      "John 3:16": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+      "John 14:6": "Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me.",
+      "John 14:16": "And I will pray the Father, and he shall give you another Comforter, that he may abide with you for ever;",
+      "John 14:17": "Even the Spirit of truth; whom the world cannot receive, because it seeth him not, neither knoweth him: but ye know him; for he dwelleth with you, and shall be in you.",
+      "John 14:26": "But the Comforter, which is the Holy Ghost, whom the Father will send in my name, he shall teach you all things, and bring all things to your remembrance, whatsoever I have said unto you.",
+      "John 16:7": "Nevertheless I tell you the truth; It is expedient for you that I go away: for if I go not away, the Comforter will not come unto you; but if I depart, I will send him unto you.",
+      "John 16:8": "And when he is come, he will reprove the world of sin, and of righteousness, and of judgment:",
+      "Acts 1:4": "And, being assembled together with them, commanded them that they should not depart from Jerusalem, but wait for the promise of the Father, which, saith he, ye have heard of me.",
+      "Acts 1:5": "For John truly baptized with water; but ye shall be baptized with the Holy Ghost not many days hence.",
+      "Acts 1:6": "When they therefore were come together, they asked of him, saying, Lord, wilt thou at this time restore again the kingdom to Israel?",
+      "Acts 1:7": "And he said unto them, It is not for you to know the times or the seasons, which the Father hath put in his own power.",
+      "Acts 1:8": "But ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth.",
+      "Acts 2:1": "And when the day of Pentecost was fully come, they were all with one accord in one place.",
+      "Acts 2:2": "And suddenly there came a sound from heaven as of a rushing mighty wind, and it filled all the house where they were sitting.",
+      "Acts 2:3": "And there appeared unto them cloven tongues like as of fire, and it sat upon each of them.",
+      "Acts 2:4": "And they were all filled with the Holy Ghost, and began to speak with other tongues, as the Spirit gave them utterance.",
+      "Acts 2:38": "Then Peter said unto them, Repent, and be baptized every one of you in the name of Jesus Christ for the remission of sins, and ye shall receive the gift of the Holy Ghost.",
+      "Acts 3:19": "Repent ye therefore, and be converted, that your sins may be blotted out, when the times of refreshing shall come from the presence of the Lord;",
+      "Acts 17:11": "These were more noble than those in Thessalonica, in that they received the word with all readiness of mind, and searched the scriptures daily, whether those things were so.",
+      "Romans 3:10": "As it is written, There is none righteous, no, not one:",
+      "Romans 6:3": "Know ye not, that so many of us as were baptized into Jesus Christ were baptized into his death?",
+      "Romans 6:4": "Therefore we are buried with him by baptism into death: that like as Christ was raised up from the dead by the glory of the Father, even so we also should walk in newness of life.",
+      "Romans 6:5": "For if we have been planted together in the likeness of his death, we shall be also in the likeness of his resurrection:",
+      "Romans 6:6": "Knowing this, that our old man is crucified with him, that the body of sin might be destroyed, that henceforth we should not serve sin.",
+      "Romans 6:7": "For he that is dead is freed from sin.",
+      "Romans 6:8": "Now if we be dead with Christ, we believe that we shall also live with him:",
+      "Romans 6:9": "Knowing that Christ being raised from the dead dieth no more; death hath no more dominion over him.",
+      "Romans 6:10": "For in that he died, he died unto sin once: but in that he liveth, he liveth unto God.",
+      "Romans 6:11": "Likewise reckon ye also yourselves to be dead indeed unto sin, but alive unto God through Jesus Christ our Lord.",
+      "Romans 8:15": "For ye have not received the spirit of bondage again to fear; but ye have received the Spirit of adoption, whereby we cry, Abba, Father.",
+      "Romans 8:16": "The Spirit itself beareth witness with our spirit, that we are the children of God:",
+      "Romans 8:17": "And if children, then heirs; heirs of God, and joint-heirs with Christ; if so be that we suffer with him, that we may be also glorified together.",
+      "Romans 8:34": "Who is he that condemneth? It is Christ that died, yea rather, that is risen again, who is even at the right hand of God, who also maketh intercession for us.",
+      "Romans 10:9": "That if thou shalt confess with thy mouth the Lord Jesus, and shalt believe in thine heart that God hath raised him from the dead, thou shalt be saved.",
+      "Romans 10:10": "For with the heart man believeth unto righteousness; and with the mouth confession is made unto salvation.",
+      "Romans 12:1": "I beseech you therefore, brethren, by the mercies of God, that ye present your bodies a living sacrifice, holy, acceptable unto God, which is your reasonable service.",
+      "Romans 12:2": "And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God.",
+      "Romans 12:6": "Having then gifts differing according to the grace that is given to us, whether prophecy, let us prophesy according to the proportion of faith;",
+      "Romans 12:7": "Or ministry, let us wait on our ministering: or he that teacheth, on teaching;",
+      "Romans 12:8": "Or he that exhorteth, on exhortation: he that giveth, let him do it with simplicity; he that ruleth, with diligence; he that sheweth mercy, with cheerfulness.",
+      "Romans 14:23": "And he that doubteth is damned if he eat, because he eateth not of faith: for whatsoever is not of faith is sin.",
+      "1 Corinthians 10:16": "The cup of blessing which we bless, is it not the communion of the blood of Christ? The bread which we break, is it not the communion of the body of Christ?",
+      "1 Corinthians 10:17": "For we being many are one bread, and one body: for we are all partakers of that one bread.",
+      "1 Corinthians 10:31": "Whether therefore ye eat, or drink, or whatsoever ye do, do all to the glory of God.",
+      "1 Corinthians 12:7": "But the manifestation of the Spirit is given to every man to profit withal.",
+      "1 Corinthians 12:8": "For to one is given by the Spirit the word of wisdom; to another the word of knowledge by the same Spirit;",
+      "1 Corinthians 12:9": "To another faith by the same Spirit; to another the gifts of healing by the same Spirit;",
+      "1 Corinthians 12:10": "To another the working of miracles; to another prophecy; to another discerning of spirits; to another divers kinds of tongues; to another the interpretation of tongues:",
+      "1 Corinthians 12:11": "But all these worketh that one and the selfsame Spirit, dividing to every man severally as he will.",
+      "1 Corinthians 15:51": "Behold, I shew you a mystery; We shall not all sleep, but we shall all be changed,",
+      "1 Corinthians 15:52": "In a moment, in the twinkling of an eye, at the last trump: for the trumpet shall sound, and the dead shall be raised incorruptible, and we shall be changed.",
+      "1 Corinthians 15:53": "For this corruptible must put on incorruption, and this mortal must put on immortality.",
+      "1 Corinthians 15:54": "So when this corruptible shall have put on incorruption, and this mortal shall have put on immortality, then shall be brought to pass the saying that is written, Death is swallowed up in victory.",
+      "1 Corinthians 15:55": "O death, where is thy sting? O grave, where is thy victory?",
+      "2 Corinthians 5:17": "Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.",
+      "2 Corinthians 13:14": "The grace of the Lord Jesus Christ, and the love of God, and the communion of the Holy Ghost, be with you all. Amen.",
+      "Galatians 5:22": "But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith,",
+      "Galatians 5:23": "Meekness, temperance: against such there is no law.",
+      "Ephesians 1:22": "And hath put all things under his feet, and gave him to be the head over all things to the church,",
+      "Ephesians 1:23": "Which is his body, the fulness of him that filleth all in all.",
+      "Ephesians 2:8": "For by grace are ye saved through faith; and that not of yourselves: it is the gift of God:",
+      "Ephesians 2:9": "Not of works, lest any man should boast.",
+      "Ephesians 4:11": "And he gave some, apostles; and some, prophets; and some, evangelists; and some, pastors and teachers;",
+      "Ephesians 4:12": "For the perfecting of the saints, for the work of the ministry, for the edifying of the body of Christ:",
+      "Ephesians 4:13": "Till we all come in the unity of the faith, and of the knowledge of the Son of God, unto a perfect man, unto the measure of the stature of the fulness of Christ:",
+      "Ephesians 4:14": "That we henceforth be no more children, tossed to and fro, and carried about with every wind of doctrine, by the sleight of men, and cunning craftiness, whereby they lie in wait to deceive;",
+      "Ephesians 4:15": "But speaking the truth in love, may grow up into him in all things, which is the head, even Christ:",
+      "Colossians 1:14": "In whom we have redemption through his blood, even the forgiveness of sins:",
+      "1 Thessalonians 4:16": "For the Lord himself shall descend from heaven with a shout, with the voice of the archangel, and with the trump of God: and the dead in Christ shall rise first:",
+      "1 Thessalonians 4:17": "Then we which are alive and remain shall be caught up together with them in the clouds, to meet the Lord in the air: and so shall we ever be with the Lord.",
+      "1 Thessalonians 5:23": "And the very God of peace sanctify you wholly; and I pray God your whole spirit and soul and body be preserved blameless unto the coming of our Lord Jesus Christ.",
+      "2 Timothy 3:16": "All scripture is given by inspiration of God, and is profitable for doctrine, for reproof, for correction, for instruction in righteousness:",
+      "2 Timothy 3:17": "That the man of God may be perfect, throughly furnished unto all good works.",
+      "Hebrews 4:12": "For the word of God is quick, and powerful, and sharper than any twoedged sword, piercing even to the dividing asunder of soul and spirit, and of the joints and marrow, and is a discerner of the thoughts and intents of the heart.",
+      "Hebrews 9:22": "And almost all things are by the law purged with blood; and without shedding of blood is no remission.",
+      "Hebrews 13:4": "Marriage is honourable in all, and the bed undefiled: but whoremongers and adulterers God will judge.",
+      "Hebrews 13:12": "Wherefore Jesus also, that he might sanctify the people with his own blood, suffered without the gate.",
+      "James 1:22": "But be ye doers of the word, and not hearers only, deceiving your own selves.",
+      "1 Peter 1:15": "But as he which hath called you is holy, so be ye holy in all manner of conversation;",
+      "1 Peter 1:16": "Because it is written, Be ye holy; for I am holy.",
+      "2 Peter 1:20": "Knowing this first, that no prophecy of the scripture is of any private interpretation.",
+      "2 Peter 1:21": "For the prophecy came not in old time by the will of man: but holy men of God spake as they were moved by the Holy Ghost.",
+      "2 Peter 3:13": "Nevertheless we, according to his promise, look for new heavens and a new earth, wherein dwelleth righteousness.",
+      "1 John 3:1": "Behold, what manner of love the Father hath bestowed upon us, that we should be called the sons of God: therefore the world knoweth us not, because it knew him not.",
+      "1 John 4:7": "Beloved, let us love one another: for love is of God; and every one that loveth is born of God, and knoweth God.",
+      "1 John 4:8": "He that loveth not knoweth not God; for God is love.",
+      "1 John 5:17": "All unrighteousness is sin: and there is a sin not unto death.",
+      "Revelation 20:11": "And I saw a great white throne, and him that sat on it, from whose face the earth and the heaven fled away; and there was found no place for them.",
+      "Revelation 20:12": "And I saw the dead, small and great, stand before God; and the books were opened: and another book was opened, which is the book of life: and the dead were judged out of those things which were written in the books, according to their works.",
+      "Revelation 20:13": "And the sea gave up the dead which were in it; and death and hell delivered up the dead which were in them: and they were judged every man according to their works.",
+      "Revelation 20:14": "And death and hell were cast into the lake of fire. This is the second death.",
+      "Revelation 20:15": "And whosoever was not found written in the book of life was cast into the lake of fire.",
+      "Revelation 21:1": "And I saw a new heaven and a new earth: for the first heaven and the first earth were passed away; and there was no more sea."
+    };
 
     /* Apps: flip status to "available" and add real store URLs when an app ships.
        Shape: { name, description, status: "coming-soon" | "available", monogram, glyph, appStore, googlePlay }
@@ -2921,11 +3294,14 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
           document.getElementById("video-description").textContent = clip.description || "";
           document.getElementById("video-download").href = clip.download || clip.src;
           var transcript = document.getElementById("video-transcript");
+          var transcriptLink = document.getElementById("video-transcript-link");
           if (clip.transcript) {
             transcript.hidden = false;
+            if (transcriptLink) transcriptLink.hidden = false;
             document.getElementById("video-transcript-text").textContent = clip.transcript;
           } else {
             transcript.hidden = true;
+            if (transcriptLink) transcriptLink.hidden = true;
           }
         }
         show(clips[0]);
@@ -2965,6 +3341,197 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
         hv.appendChild(hs);
         hv.appendChild(ht);
         stage.appendChild(hv);
+      }
+
+      function verseText(book, chapter, verse) {
+        return KJV_VERSES[book + " " + chapter + ":" + verse] || "";
+      }
+      function expandVerseSpec(spec) {
+        var verses = [];
+        spec.split(",").forEach(function (part) {
+          part = part.trim();
+          var range = part.split(/\s*[-–]\s*/);
+          var start = parseInt(range[0], 10);
+          var end = range.length > 1 ? parseInt(range[1], 10) : start;
+          if (!start || !end || end < start) return;
+          for (var n = start; n <= end; n++) verses.push(n);
+        });
+        return verses;
+      }
+      function canonicalBook(book) {
+        var cleaned = book.replace(/\s+/g, " ").trim();
+        if (/^lk$/i.test(cleaned)) return "Luke";
+        if (/^psalms$/i.test(cleaned)) return "Psalm";
+        return cleaned.replace(/\b\w/g, function (ch) { return ch.toUpperCase(); })
+          .replace(/^1 /, "1 ").replace(/^2 /, "2 ").replace(/^3 /, "3 ");
+      }
+      var SCRIPTURE_RE = /\b((?:[1-3]\s)?(?:Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|Samuel|Kings|Chronicles|Ezra|Nehemiah|Esther|Job|Psalms?|Proverbs|Ecclesiastes|Song of Solomon|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|Corinthians|Galatians|Ephesians|Philippians|Colossians|Thessalonians|Timothy|Titus|Philemon|Hebrews|James|Peter|Jude|Revelation)|Lk)\s+(\d+):(\d+(?:\s*[-–]\s*\d+)?(?:\s*,\s*\d+(?:\s*[-–]\s*\d+)?)*)\b/gi;
+      var scriptureSeq = 0;
+      function buildCitation(matchText, book, chapter, spec) {
+        var canon = canonicalBook(book);
+        var nums = expandVerseSpec(spec);
+        var parts = [];
+        for (var i = 0; i < nums.length; i++) {
+          var text = verseText(canon, chapter, nums[i]);
+          if (!text) return null;
+          parts.push({ n: nums[i], text: text });
+        }
+        scriptureSeq += 1;
+        var panelId = "scripture-panel-" + scriptureSeq;
+        var wrap = document.createElement("span");
+        wrap.className = "scripture-cite";
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "scripture-ref";
+        btn.textContent = matchText;
+        btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-controls", panelId);
+        var panel = document.createElement("span");
+        panel.className = "scripture-panel";
+        panel.id = panelId;
+        panel.setAttribute("aria-hidden", "true");
+        var inner = document.createElement("span");
+        inner.className = "scripture-panel-inner";
+        var body = document.createElement("span");
+        body.className = "scripture-panel-body";
+        var refLine = document.createElement("span");
+        refLine.className = "scripture-panel-ref";
+        refLine.textContent = canon + " " + chapter + ":" + spec.replace(/\s+/g, "") + " · KJV";
+        var textWrap = document.createElement("span");
+        textWrap.className = "scripture-panel-text";
+        parts.forEach(function (part) {
+          var p = document.createElement("p");
+          if (parts.length > 1) {
+            var num = document.createElement("span");
+            num.className = "scripture-verse-num";
+            num.textContent = String(part.n);
+            p.appendChild(num);
+          }
+          p.appendChild(document.createTextNode(part.text));
+          textWrap.appendChild(p);
+        });
+        body.appendChild(refLine);
+        body.appendChild(textWrap);
+        inner.appendChild(body);
+        panel.appendChild(inner);
+        wrap.appendChild(btn);
+        wrap.appendChild(panel);
+        btn.addEventListener("click", function () {
+          var open = btn.getAttribute("aria-expanded") === "true";
+          if (!open) {
+            var host = btn.closest("p, li, h3, .step-ref, .belief-ref, .ref, .footer-verse, .section-sub, .scripture, .closing-line, .disciple-note, .source") || wrap.parentElement;
+            if (panel.parentElement !== host) host.appendChild(panel);
+          }
+          btn.setAttribute("aria-expanded", open ? "false" : "true");
+          panel.classList.toggle("is-open", !open);
+          panel.setAttribute("aria-hidden", open ? "true" : "false");
+        });
+        btn.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+            btn.setAttribute("aria-expanded", "false");
+            panel.classList.remove("is-open");
+            panel.setAttribute("aria-hidden", "true");
+          }
+        });
+        return wrap;
+      }
+      function enhanceScripture(root) {
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (node) {
+            if (!node.nodeValue || !SCRIPTURE_RE.test(node.nodeValue)) {
+              SCRIPTURE_RE.lastIndex = 0;
+              return NodeFilter.FILTER_REJECT;
+            }
+            SCRIPTURE_RE.lastIndex = 0;
+            var parent = node.parentElement;
+            if (!parent) return NodeFilter.FILTER_REJECT;
+            if (parent.closest("script, style, textarea, .scripture-cite, .video-modal")) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        var nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(function (node) {
+          var text = node.nodeValue;
+          SCRIPTURE_RE.lastIndex = 0;
+          var frag = document.createDocumentFragment();
+          var last = 0;
+          var match;
+          var changed = false;
+          while ((match = SCRIPTURE_RE.exec(text))) {
+            var cite = buildCitation(match[0], match[1], match[2], match[3]);
+            if (!cite) continue;
+            changed = true;
+            if (match.index > last) frag.appendChild(document.createTextNode(text.slice(last, match.index)));
+            frag.appendChild(cite);
+            last = match.index + match[0].length;
+          }
+          if (!changed) return;
+          if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+          node.parentNode.replaceChild(frag, node);
+        });
+      }
+      enhanceScripture(document.body);
+
+      var healingModal = document.getElementById("healing-video-modal");
+      var healingVideo = document.getElementById("healing-video");
+      var healingDialog = healingModal ? healingModal.querySelector(".video-modal-dialog") : null;
+      var healingLastFocus = null;
+      function healingFocusables() {
+        return Array.prototype.slice.call(healingDialog.querySelectorAll('button, video, [href], [tabindex]:not([tabindex="-1"])'))
+          .filter(function (el) { return !el.hasAttribute("disabled") && el.offsetParent !== null; });
+      }
+      function openHealingVideo(trigger) {
+        if (!healingModal || !healingVideo) return;
+        healingLastFocus = trigger || document.activeElement;
+        healingVideo.src = HEALING_DELIVERANCE_VIDEO.src;
+        if (HEALING_DELIVERANCE_VIDEO.poster) healingVideo.poster = HEALING_DELIVERANCE_VIDEO.poster;
+        else healingVideo.removeAttribute("poster");
+        healingModal.hidden = false;
+        document.body.classList.add("modal-open");
+        var siteVideo = document.getElementById("site-video");
+        if (siteVideo && !siteVideo.paused) siteVideo.pause();
+        var closeBtn = healingModal.querySelector(".video-modal-close");
+        if (closeBtn) closeBtn.focus();
+        var playAttempt = healingVideo.play();
+        if (playAttempt && playAttempt.catch) playAttempt.catch(function () {});
+      }
+      function closeHealingVideo() {
+        if (!healingModal || healingModal.hidden) return;
+        if (healingVideo) {
+          healingVideo.pause();
+        }
+        healingModal.hidden = true;
+        document.body.classList.remove("modal-open");
+        if (healingLastFocus && healingLastFocus.focus) healingLastFocus.focus();
+      }
+      document.querySelectorAll("[data-open-healing-video]").forEach(function (el) {
+        el.addEventListener("click", function () { openHealingVideo(el); });
+      });
+      if (healingModal) {
+        healingModal.addEventListener("click", function (e) {
+          if (e.target.closest("[data-close-healing-video]")) closeHealingVideo();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (healingModal.hidden) return;
+          if (e.key === "Escape") {
+            e.preventDefault();
+            closeHealingVideo();
+            return;
+          }
+          if (e.key !== "Tab") return;
+          var items = healingFocusables();
+          if (!items.length) return;
+          var first = items[0];
+          var last = items[items.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        });
       }
     })();
 
