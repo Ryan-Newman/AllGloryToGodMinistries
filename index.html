@@ -1706,52 +1706,76 @@ html[data-theme="parchment"] .disciple-card-top {
   color: inherit;
 }
 .scripture-ref:hover { color: var(--text); }
-.scripture-panel { display: none; }
-.scripture-panel.is-open {
+.scripture-modal[hidden] { display: none !important; }
+.scripture-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
   display: grid;
-  grid-template-rows: 1fr;
+  place-items: center;
+  padding: var(--space-4);
 }
-.scripture-panel.is-open .scripture-panel-body {
-  animation: scripture-expand 220ms var(--ease-reveal, ease);
+.scripture-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
 }
-@keyframes scripture-expand {
-  from { opacity: 0; transform: translateY(-4px); }
+.scripture-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(40rem, 100%);
+  max-height: min(80vh, 720px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  animation: scripture-modal-in 200ms var(--ease-reveal, ease);
+}
+@keyframes scripture-modal-in {
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
-.scripture-panel-inner {
-  overflow: hidden;
-  min-height: 0;
+.scripture-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  border-bottom: 1px solid var(--line);
 }
-.scripture-panel-body {
-  margin: var(--space-2) 0 var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  background: var(--raised);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  border-radius: var(--radius-control);
-  color: var(--text);
-  font-family: var(--font-verse);
-  font-style: italic;
-  font-size: 1.05em;
-  font-weight: 500;
-  line-height: 1.55;
-  letter-spacing: 0;
-  text-transform: none;
-  text-align: left;
-}
-.scripture-panel-ref {
-  display: block;
-  margin: 0 0 var(--space-2);
+.scripture-modal-kicker {
+  margin: 0 0 var(--space-1);
   font-family: var(--font-ui);
-  font-style: normal;
   font-size: var(--fs-ref);
   letter-spacing: var(--track-ref);
   text-transform: uppercase;
   color: var(--accent);
 }
-.scripture-panel-text { display: block; }
-.scripture-panel-text p { margin: 0 0 0.55em; }
-.scripture-panel-text p:last-child { margin-bottom: 0; }
+.scripture-modal-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  color: var(--heading);
+}
+.scripture-modal-body {
+  overflow: auto;
+  padding: var(--space-4);
+  font-family: var(--font-verse);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+.scripture-modal-body:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: -2px;
+}
+.scripture-modal-body p { margin: 0 0 0.7em; }
+.scripture-modal-body p:last-child { margin-bottom: 0; }
 .scripture-verse-num {
   font-family: var(--font-ui);
   font-style: normal;
@@ -1876,6 +1900,20 @@ body.modal-open { overflow: hidden; }
   }
   .video-modal { padding: 12px; }
   .video-modal-dialog { padding: var(--space-3); }
+  .scripture-modal {
+    place-items: end center;
+    padding: 0;
+  }
+  .scripture-modal-dialog {
+    width: 100%;
+    max-height: min(86vh, 760px);
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    animation-name: scripture-sheet-in;
+  }
+  @keyframes scripture-sheet-in {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
 }
 
     </style>
@@ -1973,8 +2011,8 @@ body.modal-open { overflow: hidden; }
                 </div>
                 <div class="hero-links">
                     <a href="#gospel">Read the Good News</a>
-                    <a href="https://www.youtube.com/watch?v=ESHZ0tQoO5I&amp;t=2806s" target="_blank" rel="noopener">Receive the Baptism of the Holy Spirit<span class="visually-hidden"> (opens YouTube in a new tab)</span></a>
-                    <button type="button" class="hero-text-btn" data-open-healing-video>I Need Healing / Deliverance</button>
+                    <button type="button" class="hero-text-btn" data-open-site-video="baptism">Receive the Baptism of the Holy Spirit</button>
+                    <button type="button" class="hero-text-btn" data-open-site-video="healing">I Need Healing / Deliverance</button>
                 </div>
             </div>
             <aside class="hero-verse-panel verse-panel" aria-label="John 3:16">
@@ -2001,8 +2039,8 @@ body.modal-open { overflow: hidden; }
         </div>
         <div class="hero-chips">
             <a class="chip-link" href="#gospel">Read the Good News</a>
-            <a class="chip-link" href="https://www.youtube.com/watch?v=ESHZ0tQoO5I&amp;t=2806s" target="_blank" rel="noopener">Receive the Baptism of the Holy Spirit<span class="visually-hidden"> (opens YouTube in a new tab)</span></a>
-            <button type="button" class="chip-link" data-open-healing-video>I Need Healing / Deliverance</button>
+            <button type="button" class="chip-link" data-open-site-video="baptism">Receive the Baptism of the Holy Spirit</button>
+            <button type="button" class="chip-link" data-open-site-video="healing">I Need Healing / Deliverance</button>
             <a class="chip-link" href="https://www.dhttraining.com/healing" target="_blank" rel="noopener">Submit Prayer Request<span class="visually-hidden"> (opens in a new tab)</span></a>
         </div>
     </section>
@@ -2727,18 +2765,34 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
     </main>
 
 
-    <div class="video-modal" id="healing-video-modal" hidden>
-        <div class="video-modal-backdrop" data-close-healing-video></div>
-        <div class="video-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="healing-video-title" tabindex="-1">
+    <div class="video-modal" id="site-video-modal" hidden>
+        <div class="video-modal-backdrop" data-close-site-video></div>
+        <div class="video-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="site-video-modal-title" tabindex="-1">
             <div class="video-modal-head">
-                <h2 id="healing-video-title">Healing &amp; Deliverance Prayer, Pastors Rich and Mario</h2>
-                <button type="button" class="video-modal-close" data-close-healing-video aria-label="Close video">
+                <h2 id="site-video-modal-title">Video</h2>
+                <button type="button" class="video-modal-close" data-close-site-video aria-label="Close video">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                 </button>
             </div>
-            <video id="healing-video" controls playsinline preload="metadata" aria-label="Healing and Deliverance Prayer, Pastors Rich and Mario">
+            <video id="modal-video" controls playsinline preload="metadata">
                 Your browser does not support video.
             </video>
+        </div>
+    </div>
+
+    <div class="scripture-modal" id="scripture-modal" hidden>
+        <div class="scripture-modal-backdrop" data-close-scripture></div>
+        <div class="scripture-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="scripture-modal-title" tabindex="-1">
+            <div class="scripture-modal-head">
+                <div>
+                    <p class="scripture-modal-kicker" id="scripture-modal-kjv">KJV</p>
+                    <h2 id="scripture-modal-title">Scripture</h2>
+                </div>
+                <button type="button" class="video-modal-close" data-close-scripture aria-label="Close scripture">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+            </div>
+            <div class="scripture-modal-body" id="scripture-modal-body" tabindex="0"></div>
         </div>
     </div>
 
@@ -2777,6 +2831,14 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
       title: "Healing & Deliverance Prayer, Pastors Rich and Mario"
     };
 
+    /* Baptism of the Holy Spirit clip. Swap src/poster here when the lighter
+       _web.mp4 and _poster.jpg files are published. Poster is empty until then. */
+    const BAPTISM_HOLY_SPIRIT_VIDEO = {
+      src: "https://veditweb.blob.core.windows.net/videos/CurryBlake_RecieveTheBaptismOfTheHolySpirit_Prayer.mp4",
+      poster: "",
+      title: "Receive the Baptism of the Holy Spirit, Brother Curry Blake"
+    };
+
     /* Clip list: add objects when Azure Blob Storage (v-edit) URLs exist.
        Shape: { src, poster, title, description, captions, transcript, duration, download }
        The empty state shows only when this list is empty. */
@@ -2786,6 +2848,12 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
         poster: HEALING_DELIVERANCE_VIDEO.poster,
         title: HEALING_DELIVERANCE_VIDEO.title,
         description: "Pastors Rich and Mario pray for healing and deliverance."
+      },
+      {
+        src: BAPTISM_HOLY_SPIRIT_VIDEO.src,
+        poster: BAPTISM_HOLY_SPIRIT_VIDEO.poster,
+        title: BAPTISM_HOLY_SPIRIT_VIDEO.title,
+        description: "Brother Curry Blake prays for the baptism of the Holy Spirit."
       }
     ];
     const FEATURED_CLIP = null;
@@ -3376,63 +3444,18 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
           if (!text) return null;
           parts.push({ n: nums[i], text: text });
         }
-        scriptureSeq += 1;
-        var panelId = "scripture-panel-" + scriptureSeq;
         var wrap = document.createElement("span");
         wrap.className = "scripture-cite";
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "scripture-ref";
         btn.textContent = matchText;
-        btn.setAttribute("aria-expanded", "false");
-        btn.setAttribute("aria-controls", panelId);
-        var panel = document.createElement("span");
-        panel.className = "scripture-panel";
-        panel.id = panelId;
-        panel.setAttribute("aria-hidden", "true");
-        var inner = document.createElement("span");
-        inner.className = "scripture-panel-inner";
-        var body = document.createElement("span");
-        body.className = "scripture-panel-body";
-        var refLine = document.createElement("span");
-        refLine.className = "scripture-panel-ref";
-        refLine.textContent = canon + " " + chapter + ":" + spec.replace(/\s+/g, "") + " · KJV";
-        var textWrap = document.createElement("span");
-        textWrap.className = "scripture-panel-text";
-        parts.forEach(function (part) {
-          var p = document.createElement("p");
-          if (parts.length > 1) {
-            var num = document.createElement("span");
-            num.className = "scripture-verse-num";
-            num.textContent = String(part.n);
-            p.appendChild(num);
-          }
-          p.appendChild(document.createTextNode(part.text));
-          textWrap.appendChild(p);
-        });
-        body.appendChild(refLine);
-        body.appendChild(textWrap);
-        inner.appendChild(body);
-        panel.appendChild(inner);
-        wrap.appendChild(btn);
-        wrap.appendChild(panel);
+        btn.setAttribute("aria-haspopup", "dialog");
+        btn.setAttribute("aria-controls", "scripture-modal");
         btn.addEventListener("click", function () {
-          var open = btn.getAttribute("aria-expanded") === "true";
-          if (!open) {
-            var host = btn.closest("p, li, h3, .step-ref, .belief-ref, .ref, .footer-verse, .section-sub, .scripture, .closing-line, .disciple-note, .source") || wrap.parentElement;
-            if (panel.parentElement !== host) host.appendChild(panel);
-          }
-          btn.setAttribute("aria-expanded", open ? "false" : "true");
-          panel.classList.toggle("is-open", !open);
-          panel.setAttribute("aria-hidden", open ? "true" : "false");
+          openScriptureModal(btn, canon + " " + chapter + ":" + spec.replace(/\s+/g, ""), parts);
         });
-        btn.addEventListener("keydown", function (e) {
-          if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
-            btn.setAttribute("aria-expanded", "false");
-            panel.classList.remove("is-open");
-            panel.setAttribute("aria-hidden", "true");
-          }
-        });
+        wrap.appendChild(btn);
         return wrap;
       }
       function enhanceScripture(root) {
@@ -3445,7 +3468,7 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
             SCRIPTURE_RE.lastIndex = 0;
             var parent = node.parentElement;
             if (!parent) return NodeFilter.FILTER_REJECT;
-            if (parent.closest("script, style, textarea, .scripture-cite, .video-modal")) return NodeFilter.FILTER_REJECT;
+            if (parent.closest("script, style, textarea, .scripture-cite, .video-modal, .scripture-modal")) return NodeFilter.FILTER_REJECT;
             return NodeFilter.FILTER_ACCEPT;
           }
         });
@@ -3473,66 +3496,132 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
       }
       enhanceScripture(document.body);
 
-      var healingModal = document.getElementById("healing-video-modal");
-      var healingVideo = document.getElementById("healing-video");
-      var healingDialog = healingModal ? healingModal.querySelector(".video-modal-dialog") : null;
-      var healingLastFocus = null;
-      function healingFocusables() {
-        return Array.prototype.slice.call(healingDialog.querySelectorAll('button, video, [href], [tabindex]:not([tabindex="-1"])'))
+      var SITE_VIDEOS = {
+        healing: HEALING_DELIVERANCE_VIDEO,
+        baptism: BAPTISM_HOLY_SPIRIT_VIDEO
+      };
+      var videoModal = document.getElementById("site-video-modal");
+      var modalVideo = document.getElementById("modal-video");
+      var videoDialog = videoModal ? videoModal.querySelector(".video-modal-dialog") : null;
+      var videoLastFocus = null;
+      var scriptureModal = document.getElementById("scripture-modal");
+      var scriptureDialog = scriptureModal ? scriptureModal.querySelector(".scripture-modal-dialog") : null;
+      var scriptureLastFocus = null;
+
+      function focusables(dialog) {
+        return Array.prototype.slice.call(dialog.querySelectorAll('button, video, [href], [tabindex]:not([tabindex="-1"])'))
           .filter(function (el) { return !el.hasAttribute("disabled") && el.offsetParent !== null; });
       }
-      function openHealingVideo(trigger) {
-        if (!healingModal || !healingVideo) return;
-        healingLastFocus = trigger || document.activeElement;
-        healingVideo.src = HEALING_DELIVERANCE_VIDEO.src;
-        if (HEALING_DELIVERANCE_VIDEO.poster) healingVideo.poster = HEALING_DELIVERANCE_VIDEO.poster;
-        else healingVideo.removeAttribute("poster");
-        healingModal.hidden = false;
-        document.body.classList.add("modal-open");
+      function trapTab(e, dialog) {
+        if (e.key !== "Tab" || !dialog) return;
+        var items = focusables(dialog);
+        if (!items.length) return;
+        var first = items[0];
+        var last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+      function syncScrollLock() {
+        var locked = (videoModal && !videoModal.hidden) || (scriptureModal && !scriptureModal.hidden);
+        document.body.classList.toggle("modal-open", !!locked);
+      }
+      function openSiteVideo(trigger, key) {
+        var clip = SITE_VIDEOS[key];
+        if (!videoModal || !modalVideo || !clip) return;
+        if (scriptureModal && !scriptureModal.hidden) closeScriptureModal(false);
+        videoLastFocus = trigger || document.activeElement;
+        var title = document.getElementById("site-video-modal-title");
+        if (title) title.textContent = clip.title;
+        modalVideo.setAttribute("aria-label", clip.title);
+        modalVideo.src = clip.src;
+        if (clip.poster) modalVideo.poster = clip.poster;
+        else modalVideo.removeAttribute("poster");
+        videoModal.hidden = false;
+        syncScrollLock();
         var siteVideo = document.getElementById("site-video");
         if (siteVideo && !siteVideo.paused) siteVideo.pause();
-        var closeBtn = healingModal.querySelector(".video-modal-close");
+        var heroVideo = document.querySelector("#hero-clip-stage video");
+        if (heroVideo && !heroVideo.paused) heroVideo.pause();
+        var closeBtn = videoModal.querySelector(".video-modal-close");
         if (closeBtn) closeBtn.focus();
-        var playAttempt = healingVideo.play();
+        var playAttempt = modalVideo.play();
         if (playAttempt && playAttempt.catch) playAttempt.catch(function () {});
       }
-      function closeHealingVideo() {
-        if (!healingModal || healingModal.hidden) return;
-        if (healingVideo) {
-          healingVideo.pause();
-        }
-        healingModal.hidden = true;
-        document.body.classList.remove("modal-open");
-        if (healingLastFocus && healingLastFocus.focus) healingLastFocus.focus();
+      function closeSiteVideo() {
+        if (!videoModal || videoModal.hidden) return;
+        if (modalVideo) modalVideo.pause();
+        videoModal.hidden = true;
+        syncScrollLock();
+        if (videoLastFocus && videoLastFocus.focus) videoLastFocus.focus();
       }
-      document.querySelectorAll("[data-open-healing-video]").forEach(function (el) {
-        el.addEventListener("click", function () { openHealingVideo(el); });
-      });
-      if (healingModal) {
-        healingModal.addEventListener("click", function (e) {
-          if (e.target.closest("[data-close-healing-video]")) closeHealingVideo();
+      function openScriptureModal(trigger, reference, parts) {
+        if (!scriptureModal) return;
+        if (videoModal && !videoModal.hidden) closeSiteVideo();
+        scriptureLastFocus = trigger || document.activeElement;
+        document.getElementById("scripture-modal-title").textContent = reference;
+        document.getElementById("scripture-modal-kjv").textContent = "KJV";
+        var body = document.getElementById("scripture-modal-body");
+        body.innerHTML = "";
+        parts.forEach(function (part) {
+          var para = document.createElement("p");
+          if (parts.length > 1) {
+            var num = document.createElement("span");
+            num.className = "scripture-verse-num";
+            num.textContent = String(part.n);
+            para.appendChild(num);
+          }
+          para.appendChild(document.createTextNode(part.text));
+          body.appendChild(para);
         });
-        document.addEventListener("keydown", function (e) {
-          if (healingModal.hidden) return;
+        scriptureModal.hidden = false;
+        syncScrollLock();
+        var closeBtn = scriptureModal.querySelector(".video-modal-close");
+        if (closeBtn) closeBtn.focus();
+      }
+      function closeScriptureModal(restoreFocus) {
+        if (!scriptureModal || scriptureModal.hidden) return;
+        scriptureModal.hidden = true;
+        syncScrollLock();
+        if (restoreFocus !== false && scriptureLastFocus && scriptureLastFocus.focus) scriptureLastFocus.focus();
+      }
+
+      document.querySelectorAll("[data-open-site-video]").forEach(function (el) {
+        el.addEventListener("click", function () { openSiteVideo(el, el.getAttribute("data-open-site-video")); });
+      });
+      if (videoModal) {
+        videoModal.addEventListener("click", function (e) {
+          if (e.target.closest("[data-close-site-video]")) closeSiteVideo();
+        });
+      }
+      if (scriptureModal) {
+        scriptureModal.addEventListener("click", function (e) {
+          if (e.target.closest("[data-close-scripture]")) closeScriptureModal(true);
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (scriptureModal && !scriptureModal.hidden) {
           if (e.key === "Escape") {
             e.preventDefault();
-            closeHealingVideo();
+            closeScriptureModal(true);
             return;
           }
-          if (e.key !== "Tab") return;
-          var items = healingFocusables();
-          if (!items.length) return;
-          var first = items[0];
-          var last = items[items.length - 1];
-          if (e.shiftKey && document.activeElement === first) {
-            e.preventDefault();
-            last.focus();
-          } else if (!e.shiftKey && document.activeElement === last) {
-            e.preventDefault();
-            first.focus();
-          }
-        });
-      }
+          trapTab(e, scriptureDialog);
+          return;
+        }
+        if (!videoModal || videoModal.hidden) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeSiteVideo();
+          return;
+        }
+        trapTab(e, videoDialog);
+      });
+
     })();
 
     /* Good Person Test Quiz Logic */
