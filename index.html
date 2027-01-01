@@ -956,6 +956,38 @@ a:hover { color: var(--text); }
   background: var(--player-stage);
   flex: none;
 }
+.video-youtube-more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+.video-youtube-more a {
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.35;
+  padding-block: var(--space-2);
+}
+.video-youtube-more svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex: none;
+}
+.video-youtube-more .yt-name { white-space: nowrap; }
+@media (max-width: 760px) {
+  .video-youtube-more a {
+    width: 100%;
+    padding-inline: var(--space-3);
+  }
+  html[data-theme="illuminated"] .video-youtube-more a {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  html[data-theme="revival"] .video-youtube-more a {
+    font-size: 14px;
+  }
+}
 
 /* ---------- Connect ---------- */
 .social-row {
@@ -1304,6 +1336,7 @@ html[data-theme="parchment"] .nav-links a[aria-current="true"] { font-weight: 70
 html[data-theme="parchment"] .disciple-links { border-top: 1px solid var(--line-soft); padding-top: 16px; }
 html[data-theme="parchment"] .app-card-foot { border-top: 1px solid var(--line-soft); padding-top: 16px; }
 html[data-theme="parchment"] .video-layout { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+html[data-theme="parchment"] .video-youtube-more { justify-content: flex-start; }
 
 html[data-theme="revival"] {
   --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
@@ -1513,6 +1546,7 @@ html[data-theme="revival"] .disciple-logo.wide {
 html[data-theme="revival"] .disciple-card-body { padding: 40px 24px 24px; display: flex; flex-direction: column; flex: 1; }
 html[data-theme="revival"] .videos-section .section-head { text-align: center; }
 html[data-theme="revival"] .video-layout { max-width: 920px; margin: 0 auto; }
+html[data-theme="revival"] .video-youtube-more { max-width: 920px; margin-left: auto; margin-right: auto; }
 html[data-theme="revival"] .btn-primary:hover { transform: scale(1.02); filter: brightness(1.08); }
 
 .chip-link {
@@ -2482,6 +2516,13 @@ body.modal-open { overflow: hidden; }
                     </div>
                     <ul class="clip-list" id="clip-list" hidden></ul>
                 </aside>
+            </div>
+            <div class="video-youtube-more">
+                <a class="btn btn-secondary" href="https://www.youtube.com/@Brother_Newman" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z" /></svg>
+                    <span>More videos on YouTube: <span class="yt-name">Brother Newman</span></span>
+                    <span class="visually-hidden"> (opens in a new tab)</span>
+                </a>
             </div>
         </div>
     </section>
