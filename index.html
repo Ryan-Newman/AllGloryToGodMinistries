@@ -439,6 +439,7 @@ a:hover { color: var(--text); }
 .disciple-card,
 .app-card,
 .contact-card,
+.give-card,
 .video-empty,
 .video-frame {
   background: var(--surface);
@@ -1020,6 +1021,69 @@ html[data-theme="revival"] .contact-card .disciple-logo {
   border-width: 1px;
 }
 
+/* ---------- Give ---------- */
+.give-card {
+  position: relative;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: var(--space-8) clamp(var(--space-5), 5vw, var(--space-8));
+}
+.give-card p { margin: 0 0 var(--space-5); }
+.give-card .lead {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--text);
+}
+.give-verse {
+  margin: 0 0 var(--space-6);
+  padding: var(--space-5) 0 0;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-verse);
+  font-style: italic;
+  font-weight: var(--fw-verse);
+  font-size: var(--fs-verse);
+  line-height: var(--lh-verse);
+  color: var(--text);
+}
+.give-verse .ref { color: var(--accent); }
+.give-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+}
+.give-actions .btn { min-width: 10.5rem; }
+.give-note {
+  margin: var(--space-5) 0 0 !important;
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+html[data-theme="illuminated"] .give-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+html[data-theme="parchment"] .give-card,
+html[data-theme="revival"] .give-card {
+  margin-left: 0;
+  margin-right: 0;
+}
+html[data-theme="parchment"] .give-actions,
+html[data-theme="revival"] .give-actions {
+  justify-content: flex-start;
+}
+html[data-theme="parchment"] .give-note,
+html[data-theme="revival"] .give-note {
+  text-align: left;
+}
+html[data-theme="revival"] .give-verse .ref { color: var(--gold); }
+html[data-theme="parchment"] .give-verse .ref { color: var(--plum); }
+
 /* ---------- Footer ---------- */
 .site-footer {
   position: relative;
@@ -1095,7 +1159,7 @@ html[data-theme="illuminated"] {
   --fs-lead: 21px; --lh-lead: 1.50;
   --fs-eyebrow: 12px; --fw-eyebrow: 500; --track-eyebrow: 0.28em;
   --fs-hero-eye: 13px; --track-hero-eye: 0.32em;
-  --fs-nav: 12.5px; --fw-nav: 600; --track-nav: 0.08em; --nav-transform: uppercase;
+  --fs-nav: 12px; --fw-nav: 600; --track-nav: 0.05em; --nav-transform: uppercase;
   --fs-btn: 13.5px; --fw-btn: 600; --track-btn: 0.08em; --btn-transform: uppercase;
   --fs-brand: 16px; --fw-brand: 600; --track-brand: 0.04em;
   --fs-tag: 11.5px; --track-tag: 0.08em;
@@ -1103,7 +1167,7 @@ html[data-theme="illuminated"] {
   --fs-pill: 12px; --fw-pill: 500; --track-pill: 0.06em; --pill-transform: uppercase;
   --fs-ui: 12.5px;
   --fs-ref: 14px; --track-ref: 0.12em;
-  --nav-gap: 8px;
+  --nav-gap: 6px;
   --filter-justify: center;
   --focus-width: 3px; --focus-offset: 2px;
   --motion-btn: 180ms; --ease-btn: cubic-bezier(0.2, 0, 0, 1); --lift-btn: -2px;
@@ -1238,7 +1302,7 @@ html[data-theme="parchment"] {
   --fs-pill: 14.5px; --fw-pill: 600; --track-pill: 0; --pill-transform: none;
   --fs-ui: 15px;
   --fs-ref: 13px; --track-ref: 0.14em;
-  --nav-gap: 18px;
+  --nav-gap: 14px;
   --filter-justify: flex-start;
   --focus-width: 3px; --focus-offset: 2px;
   --motion-btn: 160ms; --ease-btn: ease-out; --lift-btn: 0px;
@@ -1466,7 +1530,7 @@ html[data-theme="revival"] .nav-links {
   border: 1px solid var(--line-soft);
 }
 html[data-theme="revival"] .nav-links a {
-  padding: 8px 11px;
+  padding: 8px 9px;
   border-radius: 999px;
   border-bottom: 0;
 }
@@ -1589,7 +1653,7 @@ html[data-theme="parchment"] .disciple-card-top {
   .app-grid { grid-template-columns: 1fr 1fr 1fr; }
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1439px) {
   .nav-drawer { display: none; }
   .header-desktop-only { display: none; }
   .nav-toggle { display: grid; }
@@ -1673,6 +1737,10 @@ html[data-theme="parchment"] .disciple-card-top {
   .prayer-btn.header-desktop-only { display: none; }
   .hero-actions { flex-direction: column; }
   .hero-actions .btn { width: 100%; }
+  .give-card { padding: var(--space-6) var(--space-5); }
+  .give-actions { flex-direction: column; }
+  .give-actions .btn { width: 100%; min-width: 0; }
+  .give-verse { font-size: calc(var(--fs-verse) * 0.92); }
   html[data-theme="parchment"] .hero-layout,
   html[data-theme="revival"] .hero-layout {
     grid-template-columns: 1fr;
@@ -1988,6 +2056,7 @@ body.modal-open { overflow: hidden; }
                     <li><a href="#videos">Videos</a></li>
                     <li><a href="#apps">Apps</a></li>
                     <li><a href="#discipleship">Discipleship</a></li>
+                    <li><a href="#give">Give</a></li>
                     <li><a href="#connect">Connect</a></li>
                 </ul>
                 <div class="menu-extras" id="menu-extras">
@@ -2760,6 +2829,28 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
         </div>
     </section>
 
+    <section id="give" class="give-section section">
+        <div class="container">
+            <div class="section-head">
+                <p class="section-kicker">Support the ministry</p>
+                <h2>Give</h2>
+            </div>
+            <p class="section-sub">Your gifts help spread the Gospel and provide free discipleship resources.</p>
+            <article class="give-card reveal">
+                <p class="lead">Thank you for standing with this work. Every gift is received with gratitude and used to share the good news of Jesus Christ and to offer discipleship resources freely.</p>
+                <blockquote class="give-verse">
+                    &ldquo;Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver.&rdquo;
+                    <span class="ref">&mdash; 2 Corinthians 9:7</span>
+                </blockquote>
+                <div class="give-actions">
+                    <a class="btn btn-primary" href="https://donate.stripe.com/7sY3cu2zZ07h3X4bUJc7u02" target="_blank" rel="noopener">Give once<span class="visually-hidden"> (opens in a new tab)</span></a>
+                    <a class="btn btn-secondary" href="https://buy.stripe.com/7sYeVccaz1bl5187Etc7u03" target="_blank" rel="noopener">Give monthly<span class="visually-hidden"> (opens in a new tab)</span></a>
+                </div>
+                <p class="give-note">Secure checkout by Stripe. Card, Apple Pay and Google Pay accepted. You'll receive an email receipt.</p>
+            </article>
+        </div>
+    </section>
+
     <section id="connect" class="connect section">
         <div class="container">
             <div class="section-head">
@@ -3001,6 +3092,7 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
       "1 Corinthians 15:54": "So when this corruptible shall have put on incorruption, and this mortal shall have put on immortality, then shall be brought to pass the saying that is written, Death is swallowed up in victory.",
       "1 Corinthians 15:55": "O death, where is thy sting? O grave, where is thy victory?",
       "2 Corinthians 5:17": "Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.",
+      "2 Corinthians 9:7": "Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver.",
       "2 Corinthians 13:14": "The grace of the Lord Jesus Christ, and the love of God, and the communion of the Holy Ghost, be with you all. Amen.",
       "Galatians 5:22": "But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith,",
       "Galatians 5:23": "Meekness, temperance: against such there is no law.",
@@ -3199,6 +3291,7 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
         videos: "#videos",
         apps: "#apps",
         discipleship: "#discipleship",
+        give: "#give",
         connect: "#connect"
       };
       var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
@@ -3218,7 +3311,7 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
           if (id === "top") setActive("");
           else if (navMap[id]) setActive(navMap[id]);
         }, { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.25, 0.5] });
-        ["top","good-person-test","gospel","evidence","salvation","after-salvation","beliefs","videos","apps","discipleship","connect"].forEach(function (id) {
+        ["top","good-person-test","gospel","evidence","salvation","after-salvation","beliefs","videos","apps","discipleship","give","connect"].forEach(function (id) {
           var el = document.getElementById(id);
           if (el) spy.observe(el);
         });
