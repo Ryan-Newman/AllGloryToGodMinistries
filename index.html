@@ -1083,6 +1083,45 @@ html[data-theme="revival"] .give-note {
 }
 html[data-theme="revival"] .give-verse .ref { color: var(--gold); }
 html[data-theme="parchment"] .give-verse .ref { color: var(--plum); }
+.give-disclosure {
+  max-width: 42rem;
+  margin: var(--space-5) auto 0;
+  padding: var(--space-5) clamp(var(--space-5), 4vw, var(--space-6));
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-card);
+  color: var(--text);
+}
+.give-disclosure h3 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  font-weight: var(--fw-h3);
+  letter-spacing: var(--track-h3);
+  color: var(--heading);
+}
+.give-disclosure p {
+  margin: 0;
+  font-size: var(--fs-card);
+  line-height: var(--lh-card);
+  color: var(--text);
+}
+.give-disclosure a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.give-disclosure a:hover { color: var(--text); }
+html[data-theme="parchment"] .give-disclosure,
+html[data-theme="revival"] .give-disclosure {
+  margin-left: 0;
+  margin-right: 0;
+}
+html[data-theme="revival"] .give-disclosure {
+  border-left-color: var(--gold);
+}
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -1741,6 +1780,7 @@ html[data-theme="parchment"] .disciple-card-top {
   .give-actions { flex-direction: column; }
   .give-actions .btn { width: 100%; min-width: 0; }
   .give-verse { font-size: calc(var(--fs-verse) * 0.92); }
+  .give-disclosure { padding: var(--space-5); }
   html[data-theme="parchment"] .hero-layout,
   html[data-theme="revival"] .hero-layout {
     grid-template-columns: 1fr;
@@ -2848,6 +2888,10 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
                 </div>
                 <p class="give-note">Secure checkout by Stripe. Card, Apple Pay and Google Pay accepted. You'll receive an email receipt.</p>
             </article>
+            <aside class="give-disclosure reveal" aria-labelledby="give-disclosure-heading">
+                <h3 id="give-disclosure-heading">A note about giving</h3>
+                <p>All Glory to God Ministries is not yet a registered 501(c)(3) nonprofit, so gifts are not tax-deductible. Gifts are received by Ryan Newman (Brother Newman), the evangelist and developer behind this ministry. As an evangelist, I'm reaching people with the Gospel in obedience to the Great Commission (Mark 16:15-18; Matthew 28:19), and your gift directly supports that work. This website is the hub for all of <a href="#apps">the ministry's apps</a>.</p>
+            </aside>
         </div>
     </section>
 
