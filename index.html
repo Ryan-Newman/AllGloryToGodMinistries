@@ -1074,6 +1074,8 @@ a:hover { color: var(--text); }
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-thumb);
   background: var(--player-stage);
+  background-size: cover;
+  background-position: center;
   flex: none;
 }
 .video-youtube-more {
@@ -3144,22 +3146,18 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
     </footer>
 
     <script>
-    /* Healing & Deliverance clip. Swap src/poster here when the lighter
-       _web.mp4 and _poster.jpg files are published. Poster is empty until then. */
+    /* Healing & Deliverance clip. src/poster are the published web files. */
     const HEALING_DELIVERANCE_VIDEO = {
-      src: "https://veditweb.blob.core.windows.net/videos/Pastors_Rich_and_Mario_Prayer_Healing_Deliverance.mp4",
-      poster: "",
+      src: "https://veditweb.blob.core.windows.net/videos/Pastors_Rich_and_Mario_Prayer_Healing_Deliverance_web.mp4",
+      poster: "https://veditweb.blob.core.windows.net/videos/Pastors_Rich_and_Mario_Prayer_Healing_Deliverance_poster.jpg",
       title: "Healing & Deliverance Prayer, Pastors Rich and Mario"
     };
 
-    /* Baptism of the Holy Spirit clip. Swap src/poster here when the lighter
-       _web.mp4 and _poster.jpg files are published. Poster is empty until then.
-       Later swap example:
-       src: ".../CurryBlake_RecieveTheBaptismOfTheHolySpirit_Prayer_web.mp4"
-       poster: ".../CurryBlake_RecieveTheBaptismOfTheHolySpirit_Prayer_poster.jpg" */
+    /* Baptism of the Holy Spirit clip. src/poster are the published web files.
+       Used by the Baptism links, Videos section, and Tongues block. */
     const BAPTISM_HOLY_SPIRIT_VIDEO = {
-      src: "https://veditweb.blob.core.windows.net/videos/CurryBlake_RecieveTheBaptismOfTheHolySpirit_Prayer.mp4",
-      poster: "",
+      src: "https://veditweb.blob.core.windows.net/videos/CurryBlake_RecieveTheBaptismOfTheHolySpirit_Prayer_web.mp4",
+      poster: "https://veditweb.blob.core.windows.net/videos/CurryBlake_RecieveTheBaptismOfTheHolySpirit_Prayer_poster.jpg",
       title: "Receive the Baptism of the Holy Spirit, Brother Curry Blake"
     };
 
@@ -3716,6 +3714,7 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
           var btn = document.createElement("button");
           btn.type = "button";
           btn.innerHTML = '<span class="clip-thumb" aria-hidden="true"></span><span></span>';
+          if (clip.poster) btn.firstChild.style.backgroundImage = 'url("' + clip.poster + '")';
           btn.lastChild.textContent = clip.title || "Untitled clip";
           btn.addEventListener("click", function () { show(clip); });
           li.appendChild(btn);
