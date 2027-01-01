@@ -878,6 +878,125 @@ a:hover { color: var(--text); }
   color: var(--link);
   transform: translateY(var(--lift-btn));
 }
+.app-card-foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--pill-bg);
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: var(--fs-pill);
+  font-weight: var(--fw-pill);
+  letter-spacing: var(--track-pill);
+  text-transform: var(--pill-transform);
+  transition: transform var(--motion-btn) var(--ease-btn), border-color var(--motion-btn) var(--ease-btn), color var(--motion-btn) var(--ease-btn);
+}
+.app-card-foot a:hover {
+  border-color: var(--accent);
+  color: var(--link);
+  transform: translateY(var(--lift-btn));
+}
+.app-feature {
+  margin-top: var(--space-8);
+  padding: var(--card-pad);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  scroll-margin-top: var(--header-h);
+}
+.app-feature-kicker {
+  font-family: var(--font-ui);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-eyebrow);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--kicker);
+  margin: 0 0 var(--space-3);
+}
+.app-feature h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  color: var(--heading);
+  margin: 0 0 var(--space-4);
+}
+.app-feature-intro {
+  color: var(--card-body);
+  font-size: var(--fs-card);
+  line-height: var(--lh-card);
+  margin: 0 0 var(--space-5);
+  max-width: 46rem;
+}
+.app-feature-layout {
+  display: grid;
+  gap: var(--space-5);
+}
+.tongues-poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-video);
+  overflow: hidden;
+  background: var(--player-stage);
+  cursor: pointer;
+  aspect-ratio: 16 / 9;
+  color: var(--player-ink);
+}
+.tongues-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tongues-poster-fallback {
+  position: absolute;
+  inset: 0;
+  background: var(--player-stage);
+}
+.tongues-poster-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--shadow);
+}
+.tongues-poster-play svg { width: 26px; height: 26px; display: block; }
+.tongues-poster:hover .tongues-poster-play { transform: scale(1.04); }
+.tongues-poster:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+.app-feature-credit {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-tag);
+  letter-spacing: var(--track-tag);
+  text-transform: uppercase;
+  color: var(--tag);
+}
+.app-feature-verse {
+  margin: 0;
+  font-family: var(--font-verse);
+  font-style: italic;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--text);
+}
+.app-feature-verse .ref { color: var(--accent); }
 
 /* ---------- Videos ---------- */
 .videos-section { background: var(--videos-bg); }
@@ -955,6 +1074,8 @@ a:hover { color: var(--text); }
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-thumb);
   background: var(--player-stage);
+  background-size: cover;
+  background-position: center;
   flex: none;
 }
 .video-youtube-more {
@@ -1438,6 +1559,9 @@ html[data-theme="parchment"] .group-head { border-top: 1px solid var(--line); pa
 html[data-theme="parchment"] .nav-links a[aria-current="true"] { font-weight: 700; }
 html[data-theme="parchment"] .disciple-links { border-top: 1px solid var(--line-soft); padding-top: 16px; }
 html[data-theme="parchment"] .app-card-foot { border-top: 1px solid var(--line-soft); padding-top: 16px; }
+html[data-theme="parchment"] .app-feature { margin-left: 0; }
+html[data-theme="parchment"] .app-feature h3,
+html[data-theme="parchment"] .app-feature-intro { text-align: left; }
 html[data-theme="parchment"] .video-layout { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
 html[data-theme="parchment"] .video-youtube-more { justify-content: flex-start; }
 
@@ -1685,6 +1809,7 @@ html[data-theme="parchment"] .disciple-card-top {
   .disciple-grid.cols-2 { grid-template-columns: 1fr 1fr; }
   .disciple-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
   .app-grid { grid-template-columns: 1fr 1fr; }
+  .app-feature-layout { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; }
   html[data-theme="illuminated"] .video-layout { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
 }
 
@@ -1814,7 +1939,7 @@ html[data-theme="parchment"] .disciple-card-top {
     transition: none !important;
   }
   .reveal { opacity: 1; transform: none; }
-  .btn:hover, .disciple-card:hover, .app-card:hover, .step:hover, .belief-card:hover, .disciple-links a:hover, .app-links a:hover {
+  .btn:hover, .disciple-card:hover, .app-card:hover, .step:hover, .belief-card:hover, .disciple-links a:hover, .app-links a:hover, .app-card-foot a:hover, .tongues-poster:hover .tongues-poster-play {
     transform: none;
   }
   html[data-theme="revival"] .hero-clip-frame { transform: none; }
@@ -2649,10 +2774,32 @@ body.modal-open { overflow: hidden; }
                     <article class="app-card"><span class="app-icon app-icon-mono" role="img" aria-label="Bible Mobile Game">BG</span><h3>Bible Mobile Game</h3><p>A Bible game for your phone.</p><div class="app-card-foot"><span class="app-badge">Coming soon</span></div></article>
                     <article class="app-card"><span class="app-icon app-icon-mono" role="img" aria-label="Fasting and Communion App">FC</span><h3>Fasting and Communion App</h3><p>Guidance and tracking for fasting and communion.</p><div class="app-card-foot"><span class="app-badge">Coming soon</span></div></article>
                     <article class="app-card"><span class="app-icon app-icon-mono" role="img" aria-label="Dan 222 App">222</span><h3>Dan 222 App</h3><p>Coming to iPhone and Android.</p><div class="app-card-foot"><span class="app-badge">Coming soon</span></div></article>
-                    <article class="app-card"><span class="app-icon app-icon-mono" role="img" aria-label="Ultimate Treasure Hunt App">TH</span><h3>Ultimate Treasure Hunt App</h3><p>A treasure hunt adventure app.</p><div class="app-card-foot"><span class="app-badge">Coming soon</span></div></article>
+                    <article class="app-card" id="ultimate-treasure-hunt-app"><span class="app-icon app-icon-mono" role="img" aria-label="Ultimate Treasure Hunt App">TH</span><h3>Ultimate Treasure Hunt App</h3><p>A treasure hunt adventure app.</p><div class="app-card-foot"><span class="app-badge">Coming soon</span><a href="#how-to-pray-in-tongues">Watch: How to Pray in Tongues</a></div></article>
                     <article class="app-card"><span class="app-icon app-icon-mono" role="img" aria-label="V-Edit">VE</span><h3>V-Edit</h3><p>A video editing app.</p><div class="app-card-foot"><span class="app-badge">Coming soon</span></div></article>
                 </noscript>
             </div>
+            <article class="app-feature reveal" id="how-to-pray-in-tongues" aria-labelledby="how-to-pray-in-tongues-heading">
+                <p class="app-feature-kicker">Ultimate Treasure Hunt</p>
+                <h3 id="how-to-pray-in-tongues-heading">Ultimate Treasure Hunt — How to Pray in Tongues</h3>
+                <p class="app-feature-intro">Pray along as Brother Curry Blake leads a prayer to receive the baptism of the Holy Spirit.</p>
+                <div class="app-feature-layout">
+                    <div>
+                        <button type="button" class="tongues-poster" data-open-site-video="baptism" aria-haspopup="dialog" aria-controls="site-video-modal">
+                            <img id="tongues-poster-img" alt="" hidden />
+                            <span class="tongues-poster-fallback" id="tongues-poster-fallback" aria-hidden="true"></span>
+                            <span class="tongues-poster-play" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                            </span>
+                            <span class="visually-hidden">Play Curry Blake — Receive the Baptism of the Holy Spirit</span>
+                        </button>
+                        <p class="app-feature-credit">Curry Blake — Receive the Baptism of the Holy Spirit</p>
+                    </div>
+                    <p class="app-feature-verse">
+                        &ldquo;And they were all filled with the Holy Ghost, and began to speak with other tongues, as the Spirit gave them utterance.&rdquo;
+                        <span class="ref">— Acts 2:4</span>
+                    </p>
+                </div>
+            </article>
         </div>
     </section>
 
@@ -2849,7 +2996,7 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
                         <div class="group-head"><h3 class="group-title">Apologetics</h3><hr class="group-rule" /><span class="group-count"></span></div>
                         <div class="disciple-grid cols-2">
                             <article class="disciple-card reveal">
-                                <div class="disciple-band" aria-hidden="true"></div><div class="disciple-card-body"><div class="disciple-card-top"><span class="disciple-logo mono" data-mono="GL" role="img" aria-label="GodLogic Apologetics"></span><div><h3>GodLogic Apologetics</h3><p class="disciple-tag">Avery Austin Jr.</p></div></div>
+                                <div class="disciple-band" aria-hidden="true"></div><div class="disciple-card-body"><div class="disciple-card-top"><span class="disciple-logo photo"><img src="assets/godlogic.webp" alt="GodLogic Apologetics logo with interlocking GL letters and the word GODLOGIC" width="512" height="512" loading="lazy" onerror="this.parentNode.classList.remove('photo');this.parentNode.classList.add('mono');this.parentNode.setAttribute('data-mono','GL');this.parentNode.setAttribute('role','img');this.parentNode.setAttribute('aria-label','GodLogic Apologetics');this.remove()" /></span><div><h3>GodLogic Apologetics</h3><p class="disciple-tag">Avery Austin Jr.</p></div></div>
                                 <p>Defends the Christian faith through live interfaith dialogue and apologetics — equipping believers to give an answer and sharing the Gospel with skeptics.</p>
                                 <div class="disciple-links">
                                     <a href="https://godlogicapologetics.com/" target="_blank" rel="noopener">Website</a>
@@ -2999,19 +3146,18 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
     </footer>
 
     <script>
-    /* Healing & Deliverance clip. Swap src/poster here when the lighter
-       _web.mp4 and _poster.jpg files are published. Poster is empty until then. */
+    /* Healing & Deliverance clip. src/poster are the published web files. */
     const HEALING_DELIVERANCE_VIDEO = {
-      src: "https://veditweb.blob.core.windows.net/videos/Pastors_Rich_and_Mario_Prayer_Healing_Deliverance.mp4",
-      poster: "",
+      src: "https://veditweb.blob.core.windows.net/videos/Pastors_Rich_and_Mario_Prayer_Healing_Deliverance_web.mp4",
+      poster: "https://veditweb.blob.core.windows.net/videos/Pastors_Rich_and_Mario_Prayer_Healing_Deliverance_poster.jpg",
       title: "Healing & Deliverance Prayer, Pastors Rich and Mario"
     };
 
-    /* Baptism of the Holy Spirit clip. Swap src/poster here when the lighter
-       _web.mp4 and _poster.jpg files are published. Poster is empty until then. */
+    /* Baptism of the Holy Spirit clip. src/poster are the published web files.
+       Used by the Baptism links, Videos section, and Tongues block. */
     const BAPTISM_HOLY_SPIRIT_VIDEO = {
-      src: "https://veditweb.blob.core.windows.net/videos/CurryBlake_RecieveTheBaptismOfTheHolySpirit_Prayer.mp4",
-      poster: "",
+      src: "https://veditweb.blob.core.windows.net/videos/CurryBlake_RecieveTheBaptismOfTheHolySpirit_Prayer_web.mp4",
+      poster: "https://veditweb.blob.core.windows.net/videos/CurryBlake_RecieveTheBaptismOfTheHolySpirit_Prayer_poster.jpg",
       title: "Receive the Baptism of the Holy Spirit, Brother Curry Blake"
     };
 
@@ -3224,7 +3370,9 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
         monogram: "TH",
         glyph: "compass",
         appStore: "",
-        googlePlay: ""
+        googlePlay: "",
+        featureHref: "#how-to-pray-in-tongues",
+        featureLabel: "Watch: How to Pray in Tongues"
       },
       {
         name: "V-Edit",
@@ -3381,6 +3529,7 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
           var card = document.createElement("article");
           card.className = "app-card reveal";
           card.setAttribute("data-status", app.status === "available" ? "available" : "coming-soon");
+          if (app.featureHref) card.id = "ultimate-treasure-hunt-app";
 
           var icon = document.createElement("span");
           icon.className = "app-icon";
@@ -3429,6 +3578,13 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
             badge.className = "app-badge";
             badge.textContent = "Coming soon";
             foot.appendChild(badge);
+          }
+
+          if (app.featureHref && app.featureLabel) {
+            var featureLink = document.createElement("a");
+            featureLink.href = app.featureHref;
+            featureLink.textContent = app.featureLabel;
+            foot.appendChild(featureLink);
           }
 
           card.appendChild(icon);
@@ -3558,6 +3714,7 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
           var btn = document.createElement("button");
           btn.type = "button";
           btn.innerHTML = '<span class="clip-thumb" aria-hidden="true"></span><span></span>';
+          if (clip.poster) btn.firstChild.style.backgroundImage = 'url("' + clip.poster + '")';
           btn.lastChild.textContent = clip.title || "Untitled clip";
           btn.addEventListener("click", function () { show(clip); });
           li.appendChild(btn);
@@ -3678,6 +3835,14 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
         healing: HEALING_DELIVERANCE_VIDEO,
         baptism: BAPTISM_HOLY_SPIRIT_VIDEO
       };
+      var tonguesPosterImg = document.getElementById("tongues-poster-img");
+      var tonguesPosterFallback = document.getElementById("tongues-poster-fallback");
+      if (tonguesPosterImg && BAPTISM_HOLY_SPIRIT_VIDEO.poster) {
+        tonguesPosterImg.src = BAPTISM_HOLY_SPIRIT_VIDEO.poster;
+        tonguesPosterImg.alt = BAPTISM_HOLY_SPIRIT_VIDEO.title;
+        tonguesPosterImg.hidden = false;
+        if (tonguesPosterFallback) tonguesPosterFallback.hidden = true;
+      }
       var videoModal = document.getElementById("site-video-modal");
       var modalVideo = document.getElementById("modal-video");
       var videoDialog = videoModal ? videoModal.querySelector(".video-modal-dialog") : null;
