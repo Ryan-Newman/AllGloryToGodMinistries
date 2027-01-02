@@ -1266,6 +1266,19 @@ html[data-theme="revival"] .give-disclosure {
   margin: 0 0 var(--space-4);
 }
 .footer-copy { font-size: 0.9rem; color: var(--muted); margin: 0; }
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3) var(--space-5);
+  margin: 0 0 var(--space-4);
+}
+.footer-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--link);
+}
 
 .reveal {
   opacity: 0;
@@ -3183,6 +3196,10 @@ This ministry exists to equip believers to do the works of Jesus—not just beli
                 </svg>
             <p class="footer-name">All Glory to God Ministries</p>
             <p class="footer-verse">&ldquo;Whatsoever ye do, do all to the glory of God.&rdquo; — 1 Corinthians 10:31</p>
+            <nav class="footer-links" aria-label="Legal">
+                <a href="/privacy">Privacy</a>
+                <a href="/support">Support</a>
+            </nav>
             <p class="footer-copy">&copy; <span id="year"></span> All Glory to God Ministries. To God be the glory.</p>
         </div>
     </footer>
