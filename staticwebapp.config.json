@@ -1,6 +1,14 @@
 {
   "routes": [
     {
+      "route": "/privacy",
+      "rewrite": "/privacy/index.html"
+    },
+    {
+      "route": "/support",
+      "rewrite": "/support/index.html"
+    },
+    {
       "route": "/bible-study-rpg/privacy",
       "rewrite": "/bible-study-rpg/privacy/index.html"
     },
